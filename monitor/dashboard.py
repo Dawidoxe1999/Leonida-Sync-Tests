@@ -143,7 +143,7 @@ for panel in panels:
     if panel["title"] in descriptions:
         panel["description"] = descriptions[panel["title"]]
 
-pages = {"live": "Diagnostics", "sync": "Synchronizacja", "sync220": "Diagnostyka 220", "clients": "Client activity",
+pages = {"live": "Diagnostics", "sync": "Synchronization", "sync220": "Diagnostics 220", "clients": "Client activity",
          "capacity": "VPS capacity", "monitor": "Monitoring health"}
 
 
@@ -178,202 +178,202 @@ for panel in panels:
         panel["gridPos"]["y"] += 8
 player_history(4)
 def replica_charts(y):
-    chart("Auta NPC · różnice pozycji",0,y,12,[
-        ("Odczyt kopii", "leonida_sync_peak_m",aqua),
-        ("Przed korektą silnika", "leonida_sync_recovery_m",pink)],
-        "Maksimum w minucie. Odczyt kopii mierzy odległość poziomą od odcinka między dwiema próbkami właściciela. "
-        "Korekta silnika pochodzi z vehicle_recover. Oba pomiary mogą dotyczyć różnych aut. Brak danych zostawia przerwę.",unit="lengthm",dec=1)
-    chart("Bliskie rejestracje · w kadrze",12,y,12,[
-        ("Auta do 18 m","leonida_sync_frame",blue),("Miejsca pieszych do 10 m","leonida_sync_footframe",amber)],
-        "Liczba odczytów w kadrze po rejestracji blisko innego gracza. Przy aucie sprawdzamy kopię, przy pieszym punkt z serwera. "
-        "Przeszkoda może zasłaniać obiekt. Wynik nie określa pierwszej wyrenderowanej klatki.")
-    chart("Celowanie · punkt u obserwatora",0,y+8,12,[
-        ("Odczyty","leonida_sync_aim",aqua),("Brak punktu","leonida_sync_missing",pink),("Nieczytelne","leonida_sync_unknown",muted)],
-        "Próbki po dwóch odczytach celowania w odstępie pół sekundy, dla obserwatora do 35 m na zbliżonej wysokości. "
-        "Odczyty obejmują odpowiedzi z punktem i bez niego. Nieczytelne pokazano osobno.")
-    chart("Uszkodzenia · różnice między siedzeniami",12,y+8,12,[
-        ("Szyby","leonida_sync_bits",amber),("Drzwi","leonida_sync_doors",violet),("Karoseria","leonida_sync_body",pink)],
-        "Próbki kierowcy i pasażera różne dwukrotnie na tym samym elemencie lub o ≥8 punktów procentowych stanu nadwozia. "
-        "Jedno uszkodzenie może wystąpić w kilku odczytach. Zmiana właściciela resetuje parę.")
+    chart("NPC vehicles · position differences",0,y,12,[
+        ("Replica deviation", "leonida_sync_peak_m",aqua),
+        ("Before engine correction", "leonida_sync_recovery_m",pink)],
+        "Peak values per minute. Replica deviation measures the horizontal distance to the line segment between two owner samples. "
+        "The engine reports the pre-correction distance in vehicle_recover. The two measurements may refer to different vehicles. Gaps indicate missing data.",unit="lengthm",dec=1)
+    chart("Nearby spawns · in view",12,y,12,[
+        ("Vehicles within 18 m","leonida_sync_frame",blue),("Pedestrian locations within 10 m","leonida_sync_footframe",amber)],
+        "In-view samples taken after an entity registers near another player. The check uses the vehicle replica or the pedestrian position reported by the server. "
+        "Obstacles can obscure the entity. The sample cannot identify the first rendered frame.")
+    chart("Aiming · observer’s view",0,y+8,12,[
+        ("Readings","leonida_sync_aim",aqua),("Missing aim point","leonida_sync_missing",pink),("Unreadable","leonida_sync_unknown",muted)],
+        "The observer must be within 35 m at a similar elevation. The client checks aim twice, half a second apart. "
+        "Readings include responses with and without an aim point. Unreadable samples appear separately.")
+    chart("Damage · driver and passenger discrepancies",12,y+8,12,[
+        ("Windows","leonida_sync_bits",amber),("Doors","leonida_sync_doors",violet),("Body","leonida_sync_body",pink)],
+        "The driver and passenger disagree twice on the same part or report body health values at least 8 percentage points apart. "
+        "The same damage may appear in multiple readings. An ownership change resets the pair.")
 
 # Keep all established panel IDs and links unchanged.
 end_y = max(p["gridPos"]["y"] + p["gridPos"]["h"] for p in panels)
-row("07    /    Synchronizacja · auta, piesi i gracze",end_y)
+row("07    /    Synchronization · vehicles, pedestrians and players",end_y)
 replica_charts(end_y+1)
 panels.sort(key=lambda panel: panel["gridPos"]["y"])
 publish("live", dashboard["description"])
 panels = []
-guide("Synchronizacja świata i graczy",
-      "**Ostatnia pełna minuta** · Dane poniżej pochodzą z serwera oraz z dostępnych klientów. "
-      "Zero przy liczbie porównań oznacza brak próbki do oceny. Kreska oznacza brak pomiaru. "
-      "Ten sam wynik może powtórzyć się przy odświeżaniu co 30 sekund.\n\n"
-      "Najpierw sprawdź liczbę porównań. Najedź na wykres, aby porównać ten sam moment w pozostałych panelach.")
-stat("Gracze online",0,4,"leonida_players_online","Ostatni odczyt liczby połączeń.")
-stat("Porównania aut",4,4,"leonida_sync_same","Poprawne próbki z różnicą wysokości poniżej 4 m.")
-stat("Porównania szyb",8,4,"leonida_sync_glass","Pary z odczytem car.windows po obu stronach.")
-stat("Odczyty celowania",12,4,"leonida_sync_aim","Odpowiedzi z poprawnym punktem lub zgłoszonym brakiem punktu.")
-stat("Gęstość ruchu",16,4,"leonida_sync_density","Ostatnia wartość parametru ruchu w minucie. 100% oznacza domyślną gęstość gry.",unit="percent")
-stat("Raporty serwera",20,4,'min({__name__=~"leonida_sync_(view|road)_batches"}) and on() leonida_sync_view_batches and on() leonida_sync_road_batches',
-     "Mniejsza z liczby raportów ruchu i raportów graczy. Zwykle 4 na minutę. Brak jednej serii daje kreskę.",steps=[(None,amber),(4,aqua)])
-row("01    /    Co widzą gracze",7)
+guide("World and player synchronization",
+      "**Last complete minute** · These readings come from the server and available clients. "
+      "A comparison count of zero means there were no eligible samples. A dash indicates a missing measurement. "
+      "The same result can appear twice when the dashboard refreshes every 30 seconds.\n\n"
+      "Check the comparison count first. Hover over a chart to compare the same instant across panels.")
+stat("Players online",0,4,"leonida_players_online","Latest count of connected players.")
+stat("Vehicle comparisons",4,4,"leonida_sync_same","Valid samples with a height difference under 4 m.")
+stat("Window comparisons",8,4,"leonida_sync_glass","Pairs with a car.windows reading from both clients.")
+stat("Aim readings",12,4,"leonida_sync_aim","Responses that include a valid aim point or explicitly report a missing point.")
+stat("Traffic density",16,4,"leonida_sync_density","Last traffic setting in the minute. 100% is the game’s default density.",unit="percent")
+stat("Server reports",20,4,'min({__name__=~"leonida_sync_(view|road)_batches"}) and on() leonida_sync_view_batches and on() leonida_sync_road_batches',
+     "The lower of the traffic and player report counts, usually four per minute. A missing series produces a dash.",steps=[(None,amber),(4,aqua)])
+row("01    /    What players see",7)
 replica_charts(8)
-row("02    /    Ruch uliczny i piesi",24)
-chart("Zacięcia i korekty aut NPC",0,25,12,[
-    ("Współdzielone auta","leonida_sync_stall_ambient_shared",aqua),("Kopie z kierowcą","leonida_sync_stall_npc_copy",blue),
-    ("Korekty persistent","leonida_sync_persistent",pink)],
-    "Raporty silnika na minutę. Kilka wpisów może dotyczyć tego samego pojazdu.")
-chart("Pozycja i ruch kopii",12,25,12,[
-    ("Odchylenie ≥12 m","leonida_sync_far",amber),("Inna wysokość","leonida_sync_level",violet),("Stoi w kadrze","leonida_sync_stuck",pink)],
-    "Inna wysokość oznacza różnicę co najmniej 4 m i wyłącza pomiar z oceny ruchu. "
-    "Zatrzymana kopia ma prędkość poniżej 1 m/s, potwierdzony ruch u źródła i co najmniej 12 m rozbieżności.")
-chart("Tworzenie aut · odroczenia",0,33,12,[
-    ("Limit żądań","leonida_sync_gate_budget",violet),("Zajęte miejsce","leonida_sync_gate_site",amber),
-    ("Żądania","leonida_sync_requested",aqua)],"Suma liczników vehicle_window w minucie. Jedna kopia może czekać przez wiele cykli.",log=True)
-chart("Tworzenie postaci · przebieg",12,33,12,[
-    ("Rozpoczęte","leonida_sync_begin",blue),("Dopasowane","leonida_sync_matched",aqua),
-    ("Limit czasu","leonida_sync_discover_timeout",pink)],"Raporty pedspawn. Model może zostać dopasowany w następnej minucie.")
-chart("Kopie w pobliżu graczy",0,41,12,[
-    ("Auta do 18 m","leonida_sync_near",blue),("Miejsca pieszych","leonida_sync_foot",amber),("Zmiany właściciela","leonida_sync_handoffs",violet)],
-    "Sprawdzone bliskie rejestracje oraz osobno zmiany właściciela wspólnych aut na całym serwerze.")
-chart("Automatyczne odciążenie",12,41,12,[
-    ("Pauzy pieszych","leonida_sync_holds",aqua),("Ograniczenia ruchu","leonida_sync_relief",amber)],
-    "Potwierdzenia krótkiej pauzy tworzenia pieszych i obniżenia ruchu po potwierdzeniu rozbieżności przez serwer.",bars=True)
-row("03    /    Walka i jakość pomiarów",49)
-chart("Walka wręcz · obrażenia po trafieniu",0,50,12,[
-    ("Zdarzenia","leonida_sync_impacts",blue),("Czytelne","leonida_sync_clean",aqua),("Bez spadku HP i pancerza","leonida_sync_no_loss",pink)],
-    "Obejmuje zdarzenia walki graczy odebrane przez serwer. Pomiar zmian zdrowia pomija nakładające się trafienia, odmowy i spóźnione próbki. "
-    "Brak rejestracji ciosu w silniku pozostaje niewidoczny.")
-chart("Dostępność kopii aut",12,50,12,[
-    ("Auta współdzielone","leonida_sync_shared",blue),("Kierowcy NPC","leonida_sync_driver",aqua),("Brak odczytu kopii","leonida_sync_unbound",amber)],
-    "API kierowców ma limit 16 wpisów i wyklucza część aut. Brak wpisu nie przesądza, czy model został wyświetlony.")
-chart("Próbki ruchu · jakość odpowiedzi",0,58,12,[
-    ("Wysłane","leonida_sync_asked",aqua),("Po czasie","leonida_sync_timeout",amber),
-    ("Odrzucone","leonida_sync_invalid",pink),("Brak API","leonida_sync_unavailable",muted)],
-    "Odpowiedź wygasa po 600 ms. Zmiana strefy, własności lub niespójny stan mogą zakończyć porównanie.")
-chart("Zakres obserwacji",12,58,12,[
-    ("Gracze online","leonida_players_online",blue),("Źródła statystyk","leonida_reporters",aqua),("Pary w autach","leonida_sync_pairs",violet)],
-    "Źródła statystyk dotyczą raportów silnika. Pary w autach oznaczają porównania kierowcy i pasażera w ostatniej pełnej minucie.")
-row("04    /    Historia silnika · przed wdrożeniem i po nim",66)
-chart("Ruch uliczny · raporty silnika",0,67,12,[
-    ("Zacięcia","leonida_traffic_stalls",amber),("Korekty","leonida_vehicle_recoveries",pink),
-    ("Przerwy ruchu","leonida_ambient_gaps",blue)],
-    "Dane trafiały do monitora także przed zmianą zasobu. Obejmują wszystkie raportowane korekty pojazdów. Przerwy dotyczą ambient_shared.")
-chart("Brakujące kopie · udział raportów",12,67,12,[
+row("02    /    Street traffic and pedestrians",24)
+chart("NPC vehicle stalls and corrections",0,25,12,[
+    ("Shared vehicles","leonida_sync_stall_ambient_shared",aqua),("Replicas with drivers","leonida_sync_stall_npc_copy",blue),
+    ("Persistent corrections","leonida_sync_persistent",pink)],
+    "Engine reports per minute. Several entries may refer to the same vehicle.")
+chart("Replica position and movement",12,25,12,[
+    ("Deviation ≥12 m","leonida_sync_far",amber),("Height mismatch","leonida_sync_level",violet),("Stationary in view","leonida_sync_stuck",pink)],
+    "A height difference of at least 4 m excludes the sample from movement analysis. "
+    "A stalled replica moves at less than 1 m/s while the source is moving and the positions differ by at least 12 m.")
+chart("Vehicle spawning · delays",0,33,12,[
+    ("Request limit","leonida_sync_gate_budget",violet),("Occupied seat","leonida_sync_gate_site",amber),
+    ("Requests","leonida_sync_requested",aqua)],"Sum of vehicle_window counters for the minute. One replica may wait for several cycles.",log=True)
+chart("Character spawning · progress",12,33,12,[
+    ("Started","leonida_sync_begin",blue),("Matched","leonida_sync_matched",aqua),
+    ("Timed out","leonida_sync_discover_timeout",pink)],"Reports from pedspawn. A model match may occur in the next minute.")
+chart("Replicas near players",0,41,12,[
+    ("Vehicles within 18 m","leonida_sync_near",blue),("Pedestrian locations","leonida_sync_foot",amber),("Ownership changes","leonida_sync_handoffs",violet)],
+    "Nearby registrations checked by the client and a separate server-wide count of ownership changes for shared vehicles.")
+chart("Automatic load reduction",12,41,12,[
+    ("Pedestrian spawn pauses","leonida_sync_holds",aqua),("Traffic reductions","leonida_sync_relief",amber)],
+    "Confirmed short pauses in pedestrian spawning and traffic reductions after the server verifies a discrepancy.",bars=True)
+row("03    /    Combat and measurement quality",49)
+chart("Melee · damage after a hit",0,50,12,[
+    ("Events","leonida_sync_impacts",blue),("Readable","leonida_sync_clean",aqua),("No health or armor loss","leonida_sync_no_loss",pink)],
+    "Includes player combat events received by the server. Health comparisons exclude overlapping hits, rejected actions and late samples. "
+    "The reports cannot show hits the engine failed to register.")
+chart("Vehicle replica availability",12,50,12,[
+    ("Shared vehicles","leonida_sync_shared",blue),("NPC drivers","leonida_sync_driver",aqua),("No replica reading","leonida_sync_unbound",amber)],
+    "The driver API returns up to 16 entries and excludes some vehicles. A missing entry cannot tell you whether the game displayed the model.")
+chart("Movement samples · response quality",0,58,12,[
+    ("Sent","leonida_sync_asked",aqua),("Late","leonida_sync_timeout",amber),
+    ("Rejected","leonida_sync_invalid",pink),("API unavailable","leonida_sync_unavailable",muted)],
+    "Responses expire after 600 ms. A zone change, ownership change or inconsistent state can end a comparison.")
+chart("Observation coverage",12,58,12,[
+    ("Players online","leonida_players_online",blue),("Clients reporting stats","leonida_reporters",aqua),("In-vehicle pairs","leonida_sync_pairs",violet)],
+    "Reporting clients provide engine statistics. In-vehicle pairs count driver and passenger comparisons during the last complete minute.")
+row("04    /    Engine history · before and after deployment",66)
+chart("Street traffic · engine reports",0,67,12,[
+    ("Stalls","leonida_traffic_stalls",amber),("Corrections","leonida_vehicle_recoveries",pink),
+    ("Traffic gaps","leonida_ambient_gaps",blue)],
+    "The monitor also collected these data before the resource update. Corrections include all reported vehicle corrections. Gaps refer to ambient_shared.")
+chart("Missing replicas · share of reports",12,67,12,[
     (label, f"100 * leonida_{k}_short / leonida_{k}_checks and (leonida_{k}_checks > 0)", color)
-    for label,k,color in [("Piesi","foot",aqua),("W ruchu","moving",amber),("Zaparkowane","parked",blue)]],
-    "Odsetek raportów o niepełnej widoczności wśród raportów oczekujących co najmniej jednej kopii. Brak próbki pozostawia przerwę.",unit="percent",dec=1,top=100)
-row("05    /    Ruch kopii · pomiary silnika",75)
-chart("Błąd pozycji · kopia i cel",0,76,12,[
-    ("Kopia P95","leonida_sync_trace_p95_peak",pink),
-    ("Cel P95","leonida_sync_target_p95_peak",aqua),
-    ("Szczyt kopii","leonida_sync_trace_peak",amber)],
-    "Najwyższe wartości z okien veh_trace z przynajmniej 20 ocenionymi próbkami ruchu NPC. "
-    "Kopia i cel to niezależne maksima w minucie. Błąd nie oznacza skoku widocznego na ekranie.",unit="lengthm",dec=2,log=True)
-chart("Kopia odstaje mimo trafnego celu",12,76,12,[
-    ("Błąd kopii ≥12 m, celu ≤1 m","leonida_sync_body_behind",pink),
-    ("Kopia <1 m/s, źródło ≥5 m/s","leonida_sync_still_trace",amber)],
-    "Liczby okien z błędem kopii P95 od 12 m. Pierwsza seria porównuje błędy z tego samego raportu. "
-    "Druga zestawia średnią prędkość kopii z końcowym odczytem źródła. Kategorie mogą się pokrywać.")
-chart("Zacięcia · koncentracja u odbiorcy",0,84,12,[
-    ("Najwięcej u jednego","leonida_sync_top_stalls",amber),
-    ("Łącznie","leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",blue),
-    ("Zgłaszający","leonida_sync_stall_sources",aqua)],
-    "Zlicza wyłącznie bieżące wpisy ruchu ulicznego w STATS. Pomija powtórki z rejestratora awaryjnego. Odbiorca może zmieniać się między minutami.")
-chart("Bliskie auta i pomiar podczas odciążenia",12,84,12,[
-    ("Okna silnika","leonida_sync_trace_windows",blue),("Odczyty przy odciążeniu","leonida_sync_range_during",violet),
-    ("Przydzielone do 18 m","leonida_sync_near",aqua)],
-    "Okna silnika dotyczą całego obserwowanego ruchu. Podczas ograniczenia gęstości dodatkowo zliczamy wysłane zapytania diagnostyczne.")
-chart("Pierwsze potwierdzenie kopii kierowcy",0,92,12,[
-    ("Razem","leonida_sync_pop_shown",aqua),("Do 60 m","leonida_sync_pop_close",amber),
-    ("Po ≥2 s","leonida_sync_pop_waittwo",pink)],
-    "Zdarzenia traffic_pop, jeśli klient je nadaje. Próg odległości to mniej niż 60 m. Zarejestrowano model z pozycją. To nie dowód pojawienia się w kadrze. Interpretacja przedziałów według publicznej wersji 213.")
-chart("Zniknięcia i odchylenia kopii",12,92,12,[
-    ("Koniec śledzenia","leonida_sync_pop_gone",violet),("Blisko gracza","leonida_sync_pop_lostnear",amber),
-    ("Ponad 8 m od celu","leonida_sync_pop_offtarget",pink)],
-    "Raporty traffic_pop. Pierwsze dwie serie zliczają zakończenia śledzenia. Trzecia sumuje odczyty stanu. Brak raportu pozostawia pustą serię.")
-row("06    /    Przesyłanie stanu i interakcje",100)
+    for label,k,color in [("Pedestrians","foot",aqua),("Moving","moving",amber),("Parked","parked",blue)]],
+    "Percentage of reports with incomplete visibility among reports expecting at least one replica. Gaps indicate missing samples.",unit="percent",dec=1,top=100)
+row("05    /    Replica movement · engine measurements",75)
+chart("Position error · replica and target",0,76,12,[
+    ("Replica P95","leonida_sync_trace_p95_peak",pink),
+    ("Target P95","leonida_sync_target_p95_peak",aqua),
+    ("Replica peak","leonida_sync_trace_peak",amber)],
+    "Highest values from veh_trace windows with at least 20 scored NPC movement samples. "
+    "Replica and target values are independent per-minute peaks. Position error alone cannot establish whether a jump was visible on screen.",unit="lengthm",dec=2,log=True)
+chart("Replica lags behind an accurate target",12,76,12,[
+    ("Replica error ≥12 m, target error ≤1 m","leonida_sync_body_behind",pink),
+    ("Replica <1 m/s, source ≥5 m/s","leonida_sync_still_trace",amber)],
+    "Counts windows with a P95 replica error of at least 12 m. The first series compares errors in the same report. "
+    "The second compares average replica speed with the final source speed reading. The categories can overlap.")
+chart("Stalls by receiving client",0,84,12,[
+    ("Highest client count","leonida_sync_top_stalls",amber),
+    ("Total","leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",blue),
+    ("Reporting clients","leonida_sync_stall_sources",aqua)],
+    "Counts live traffic entries in STATS and excludes crash recorder replays. The client reporting the most stalls can change from minute to minute.")
+chart("Nearby vehicles and sampling during load reduction",12,84,12,[
+    ("Engine windows","leonida_sync_trace_windows",blue),("Readings under reduced load","leonida_sync_range_during",violet),
+    ("Assigned within 18 m","leonida_sync_near",aqua)],
+    "Engine windows cover all observed traffic. During density reductions, the monitor also counts outgoing diagnostic requests.")
+chart("First confirmation of a driver replica",0,92,12,[
+    ("Total","leonida_sync_pop_shown",aqua),("Within 60 m","leonida_sync_pop_close",amber),
+    ("After ≥2 s","leonida_sync_pop_waittwo",pink)],
+    "Based on traffic_pop events from clients that send them. The distance cutoff is strictly below 60 m. A model and position are available, but the replica may still be off screen. Buckets follow public build 213.")
+chart("Disappearing replicas and position errors",12,92,12,[
+    ("Tracking ended","leonida_sync_pop_gone",violet),("Near a player","leonida_sync_pop_lostnear",amber),
+    ("Over 8 m from target","leonida_sync_pop_offtarget",pink)],
+    "Based on traffic_pop reports. The first two series count tracking sessions that ended. The third counts state readings. Missing reports leave the series empty.")
+row("06    /    State delivery and interactions",100)
 def missing_ratio(band):
     a=f"leonida_sync_range_{band}gap"
     b=f"leonida_sync_range_{band}got"
     return f"100 * {a} / ({a}+{b}) and (({a}+{b})>0)"
-chart("Luki numeracji według odległości",0,101,12,[
-    ("Do 60 m",missing_ratio("near"),aqua),("60–150 m",missing_ratio("mid"),amber),("Ponad 150 m",missing_ratio("far"),violet)],
-    "Przerwy w sekwencji podzielone przez sumę odebranych i pominiętych numerów. Silnik może celowo rzadziej przesyłać stan. "
-    "Odległość jest odczytywana w chwili nadejścia raportu, a nie dla każdej aktualizacji.",unit="percent",dec=1,top=100)
-chart("Przerwy powyżej 250 ms",12,101,12,[
-    ("Klatka obserwatora","leonida_sync_frame250",pink),("Oczekiwanie na stan","leonida_sync_wait250",blue)],
-    "Liczba raportów klienta z maksymalnym odstępem co najmniej 250 ms. Kilka raportów może opisywać tę samą pauzę.")
-chart("Walka i interakcje XEL",0,109,12,[
-    ("Nieznana broń · gracz","leonida_sync_unknown_player",pink),("Nieznana broń · pozostałe","leonida_sync_unknown_object",amber),
-    ("Nieudana ponowna próba przeszukania","leonida_sync_street_retry",violet),("Zablokowane wsiadanie","leonida_seat_stuck",blue)],
-    "Odmowy są raportowane zbiorczo. Brak dopasowania celu przeszukania lub przerwanie interakcji może dać ten sam wpis. Odrzucenie nie identyfikuje konkretnego ciosu.")
-chart("Dostępność odczytów u klientów",12,109,12,[
-    ("Zgłoszeni","leonida_sync_api_clients",blue),("Wspólne auta","leonida_sync_api_bridge",pink),
-    ("Kierowcy","leonida_sync_api_nearby",amber),("Kadr","leonida_sync_api_camera",aqua)],
-    "Ostatni odczyt w minucie. Sprawdzamy obecność potrzebnych funkcji. Powiązanie konkretnego auta może nadal być niedostępne.")
-row("07    /    Skuteczność korekt i obrażenia od pięści",117)
-chart("Pierwszy impuls · wynik i powody pominięcia",0,118,12,[
-    ("Wysłany","leonida_sync_gate_kick_sent",aqua),("forward","leonida_sync_gate_kick_forward",blue),
+chart("Sequence gaps by distance",0,101,12,[
+    ("Within 60 m",missing_ratio("near"),aqua),("60–150 m",missing_ratio("mid"),amber),("Over 150 m",missing_ratio("far"),violet)],
+    "Missing sequence numbers divided by the total number received and skipped. The engine may deliberately send fewer updates. "
+    "Distance is measured when the report arrives, so it may differ from the distance at each update.",unit="percent",dec=1,top=100)
+chart("Gaps of 250 ms or more",12,101,12,[
+    ("Observer frame","leonida_sync_frame250",pink),("Waiting for state","leonida_sync_wait250",blue)],
+    "Client reports with a maximum gap of at least 250 ms. Multiple reports may describe the same pause.")
+chart("Combat and XEL interactions",0,109,12,[
+    ("Unknown weapon · player","leonida_sync_unknown_player",pink),("Unknown weapon · other","leonida_sync_unknown_object",amber),
+    ("Search retry failed","leonida_sync_street_retry",violet),("Vehicle entry blocked","leonida_seat_stuck",blue)],
+    "Rejections are aggregated. An unmatched search target and an interrupted interaction can produce the same entry. A rejection cannot identify a specific hit.")
+chart("Client measurement availability",12,109,12,[
+    ("Registered","leonida_sync_api_clients",blue),("Shared vehicles","leonida_sync_api_bridge",pink),
+    ("Drivers","leonida_sync_api_nearby",amber),("Field of view","leonida_sync_api_camera",aqua)],
+    "Last reading in the minute. The client checks whether the required functions exist. A particular vehicle may still lack a matching replica.")
+row("07    /    Correction outcomes and punch damage",117)
+chart("First impulse · outcome and reasons for skipping",0,118,12,[
+    ("Sent","leonida_sync_gate_kick_sent",aqua),("forward","leonida_sync_gate_kick_forward",blue),
     ("path_car","leonida_sync_gate_kick_path_car",violet),("collision","leonida_sync_gate_kick_collision",pink),
     ("ahead","leonida_sync_gate_kick_ahead",amber)],
-    "Najczęstsze kody kick_gate w traffic_stall. Ograniczenia bezpieczeństwa mogą wstrzymać impuls. Pomijamy rzadsze kody, więc suma może być mniejsza od liczby zacięć.")
-chart("Ruch auta po serii impulsów",12,118,12,[
-    ("Serie zakończone","leonida_sync_burst_ends",blue),("Błąd zmalał","leonida_sync_burst_better",aqua),
-    ("Ruch <0,5 m i błąd wzrósł","leonida_sync_burst_worse_still",pink)],
-    "Porównanie gap_before_m i gap_after_m wewnątrz jednego traffic_burst_end. Zakończenia i początki mogą należeć do różnych minut lub zostać pominięte przez limit raportów.")
-chart("Prędkość kopii na końcu korekty",0,126,12,[
-    ("Źródło ≥5 m/s","leonida_sync_carry_ends",blue),
-    ("W tym kopia <1 m/s","leonida_sync_carry_still",amber)],
-    "Końcowy odczyt prędkości w vehicle_carry_end. Odczyt dotyczy jednej chwili i nie rozstrzyga o dalszym ruchu.")
-chart("Pięści · największy spadek HP",12,126,12,[
-    ("Utrata HP","leonida_sync_bare_peak",pink)],
-    "Maksymalna różnica między HP sprzed trafienia i minimum w krótkim oknie po nim. Tylko weapon=bare, bez nakładających się zdarzeń i pobliskiej odmowy. Pusta seria oznacza brak takiej próbki.")
-row("08    /    Zacięcia aut NPC · ponowna kontrola kopii",134)
-when=" Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy."
-chart("Czy kopia nadal pozostaje w tyle?",0,135,12,[
-    ("Ponowne kontrole","leonida_sync_replica_retry",blue),
-    ("Utrzymany błąd","leonida_sync_replica_repeatgap",pink),
-    ("Kryteria ustąpiły","leonida_sync_replica_clear",aqua)],
-    "Pierwsza próbka wymaga ruchu u źródła, błędu ≥12 m i kopii <1 m/s w promieniu 80 m. Kolejna kontrola następuje po 1,1–1,95 s. Zmiana warunków nie gwarantuje pełnej zgodności. Wynik może przypaść w innej minucie."+when)
-chart("Kierowcy NPC · potwierdzenie obu klientów",12,135,12,[
-    ("Zapytania do pary","leonida_sync_replica_checks",blue),
-    ("Potwierdzone","leonida_sync_replica_confirmed",aqua)],
-    "Tylko tymczasowi kierowcy uliczni po kolejnym zacięciu i przy błędzie co najmniej 24 m. Oba klienty muszą w ciągu 280 ms potwierdzić, że oba miejsca są poza kadrem. Brak potwierdzenia wstrzymuje działanie."+when)
-chart("Wycofanie kierowcy z ruchu",0,143,12,[
-    ("Silnik potwierdził","leonida_sync_replica_retired",aqua),
-    ("Odmowa lub błąd","leonida_sync_replica_refused",pink)],
-    "Wynik prośby o wycofanie tymczasowego kierowcy NPC. Nie mierzy odtworzenia auta ani jego pozycji na ekranie. Maksymalnie jedna próba co 45 s."+when)
-chart("Zacięcia i korekty w tej samej minucie",12,143,12,[
-    ("Zacięcia ruchu","leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",amber),
-    ("Korekty silnika","leonida_vehicle_recoveries",blue),
-    ("Utrzymany błąd","leonida_sync_replica_repeatgap",pink)],
-    "Zestawienie niezależnych liczników dla całego serwera. Kilka zacięć może dotyczyć jednego auta. Wspólna minuta nie oznacza wspólnego obiektu."+when)
-row("09    /    Celowanie i pięści · odczyty po stronie graczy",151)
-chart("Celowanie · drugi odczyt po 170 ms",0,152,12,[
-    ("Punkt pojawił się","leonida_sync_action_aimlate",aqua),
-    ("Nadal brak punktu","leonida_sync_action_aimstillmissing",pink),
-    ("Punkt zniknął","leonida_sync_action_aimended",amber)],
-    "Dwa odczyty u tego samego obserwatora. Zanik punktu może być normalnym zakończeniem celowania. Brak punktu w obu próbkach wymaga porównania z liczbą kontroli celowania w sekcji 01."+when)
-chart("Nagłe zmiany kierunku celowania",12,152,12,[
-    ("Zmiana ≥100°","leonida_sync_action_aimturn",pink),
-    ("Pierwsze odczyty","leonida_sync_aim",blue)],
-    "Najkrótszy kąt między dwoma kierunkami do punktu celowania po około 170 ms. Nie mierzy obrotu modelu. Pierwsze odczyty pochodzą z 15-sekundowych raportów, a zmiany kierunku mogą dotrzeć później."+when)
-chart("Pięści · wejście w walkę i reakcja gry",0,160,12,[
-    ("Sygnały ataku","leonida_sync_action_attempt",blue),
-    ("Stan walki aktywny","leonida_sync_action_native",aqua),
-    ("Odczyt niedostępny","leonida_sync_action_unknown",amber)],
-    "Odseparowane w czasie sygnały nieuzbrojonego ataku pieszo w strefie 0. Gra jest pytana o stan walki w chwili wejścia i po około 110 ms. To nie jest liczba wymierzonych ciosów."+when)
-chart("Pięści · dopasowanie do zdarzenia trafienia",12,160,12,[
-    ("Zdarzenie w oknie","leonida_sync_action_paired",aqua),
-    ("Bez dopasowania","leonida_sync_action_noimpact",amber),
-    ("Zgłoszono ≥100 obrażeń PvP","leonida_sync_action_large",pink)],
-    "Jedno dopasowanie czasowe na sygnał ataku, także przeciw obiektowi. Brak obejmuje chybienia i opóźnienia. Zgłoszenie dużych obrażeń gracza można porównać ze spadkiem HP w sekcji 07. Brak podstaw do wyliczenia skuteczności ciosów."+when)
+    "Most frequent kick_gate codes in traffic_stall. Safety checks can block an impulse. The total may fall below the stall count because rare codes are omitted.")
+chart("Vehicle movement after a burst of impulses",12,118,12,[
+    ("Completed bursts","leonida_sync_burst_ends",blue),("Error decreased","leonida_sync_burst_better",aqua),
+    ("Moved <0.5 m and error increased","leonida_sync_burst_worse_still",pink)],
+    "Compares gap_before_m and gap_after_m within one traffic_burst_end event. Starts and ends can fall in different minutes. Reporting limits can omit either event.")
+chart("Replica speed at the end of a correction",0,126,12,[
+    ("Source ≥5 m/s","leonida_sync_carry_ends",blue),
+    ("Of which replica <1 m/s","leonida_sync_carry_still",amber)],
+    "Final speed reading in vehicle_carry_end. It captures a single instant and cannot predict subsequent movement.")
+chart("Punches · largest HP drop",12,126,12,[
+    ("HP loss","leonida_sync_bare_peak",pink)],
+    "Largest difference between pre-hit HP and the minimum shortly after the hit. Includes only weapon=bare samples without overlapping events or a nearby rejection. An empty series means no qualifying sample.")
+row("08    /    NPC vehicle stalls · replica rechecks",134)
+when=" Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps."
+chart("Is the replica still lagging behind?",0,135,12,[
+    ("Rechecks","leonida_sync_replica_retry",blue),
+    ("Error persisted","leonida_sync_replica_repeatgap",pink),
+    ("Conditions cleared","leonida_sync_replica_clear",aqua)],
+    "The first reading requires a moving source, an error of at least 12 m and a replica moving below 1 m/s within 80 m. The next check follows after 1.1–1.95 s. A change in conditions may still leave some error. Results can arrive in the next minute."+when)
+chart("NPC drivers · confirmation from both clients",12,135,12,[
+    ("Requests to both clients","leonida_sync_replica_checks",blue),
+    ("Confirmed","leonida_sync_replica_confirmed",aqua)],
+    "Applies only to temporary street drivers after another stall with an error of at least 24 m. Both clients must confirm within 280 ms that both positions are off screen. Without confirmation, the operation stops."+when)
+chart("Removing a driver from traffic",0,143,12,[
+    ("Engine confirmed","leonida_sync_replica_retired",aqua),
+    ("Rejected or failed","leonida_sync_replica_refused",pink)],
+    "Result of a request to retire a temporary NPC driver. The result says nothing about whether the vehicle respawned or appeared on screen. At most one attempt every 45 s."+when)
+chart("Stalls and corrections in the same minute",12,143,12,[
+    ("Traffic stalls","leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",amber),
+    ("Engine corrections","leonida_vehicle_recoveries",blue),
+    ("Error persisted","leonida_sync_replica_repeatgap",pink)],
+    "Independent counters across the server. One vehicle may stall several times. Events in the same minute may involve different objects."+when)
+row("09    /    Aiming and punches · client readings",151)
+chart("Aiming · second reading after 170 ms",0,152,12,[
+    ("Point appeared","leonida_sync_action_aimlate",aqua),
+    ("Point still missing","leonida_sync_action_aimstillmissing",pink),
+    ("Point disappeared","leonida_sync_action_aimended",amber)],
+    "Two readings from the same observer. A disappearing point can mean the player stopped aiming. If both readings lack a point, compare the count with aim checks in section 01."+when)
+chart("Sudden changes in aim direction",12,152,12,[
+    ("Change ≥100°","leonida_sync_action_aimturn",pink),
+    ("Initial readings","leonida_sync_aim",blue)],
+    "Smallest angle between aim directions sampled about 170 ms apart. Model rotation requires a separate check. Initial readings come from 15-second reports. Direction changes may arrive later."+when)
+chart("Punches · attack input and game response",0,160,12,[
+    ("Attack inputs","leonida_sync_action_attempt",blue),
+    ("Combat active","leonida_sync_action_native",aqua),
+    ("Reading unavailable","leonida_sync_action_unknown",amber)],
+    "Counts distinct unarmed attack inputs while on foot in zone 0. The game reports combat state at the time of input and about 110 ms later. The count can differ from the number of punches thrown."+when)
+chart("Punches · matching inputs to hit events",12,160,12,[
+    ("Event within window","leonida_sync_action_paired",aqua),
+    ("No match","leonida_sync_action_noimpact",amber),
+    ("PvP damage ≥100 reported","leonida_sync_action_large",pink)],
+    "Each attack input can match one event by time, including an event against an object. Misses and delays can leave inputs unmatched. Compare large PvP damage reports with HP loss in section 07. These counts cannot establish hit accuracy."+when)
 for panel in panels:
     if panel["type"]=="timeseries":
         panel["fieldConfig"]["defaults"]["custom"]["lineInterpolation"]="stepAfter"
         panel["fieldConfig"]["defaults"]["custom"]["showPoints"]="auto"
         panel["maxDataPoints"]=1800
-publish("sync","Leonida RP · synchronizacja ruchu, widoczność NPC, celowanie, walka i uszkodzenia pojazdów.")
+publish("sync","Leonida RP · movement synchronization, NPC visibility, aiming, combat and vehicle damage.")
 panels = []
 guide("Reading client activity",
       "**Online counts are sampled every 30 seconds.** Event charts cover one complete minute per reading. Several scrapes can repeat the same minute. "
@@ -441,96 +441,96 @@ chart("Metric samples per scrape",12,15,12,[("Samples",samples,violet)],
 publish("monitor","Prometheus scrape success, collector errors, response times and log freshness.")
 
 panels = []
-guide("Dostarczenie aktualizacji i stan pojazdów",
-      "**Sekcja 00** pokazuje bieżące dane z VPS. Sprawdź najpierw obecność graczy i liczbę odczytów. "
-      "**Sekcje 01–03** wymagają eksportu raportów FasterMP w schemacie 1. "
-      "Obejmują ostatnią pełną minutę odbioru. Próg 300 ms dotyczy wieku obserwacji. "
-      "Brak eksportu pozostawia luki w tych wykresach.")
+guide("Update delivery and vehicle state",
+      "**Section 00** shows current VPS data. Check player activity and sample counts first. "
+      "**Sections 01–03** require FasterMP reports exported using schema version 1. "
+      "They cover the last complete minute of incoming reports. The 300 ms threshold applies to the age of an observation. "
+      "Missing exports leave gaps in these charts.")
 def met(key):
     return "leonida_sync220_"+key
 
 def group220(title,x,y,entries,desc,unit="short",dec=0):
     chart(title,x,y,12,[(name,met(key),color) for name,key,color in entries],desc,unit,dec=dec)
 
-stat("Stan eksportu",0,4,met("status"),"Stan bieżącego pliku na komputerze z kolektorem.",w=6,
-     maps={0:("Brak eksportu",muted),1:("Dane dostępne",aqua),2:("Nieaktualny",amber),
-           3:("Błąd formatu",pink),4:("Pusta minuta",muted)})
-stat("Raporty",6,4,met("reports"),"Obejmuje również raporty końcowe. Liczba raportów nie odpowiada liczbie graczy.")
-stat("Końcowe",10,4,met("final"),"Pozostała część interwału po zakończeniu sesji.")
-stat("Z pomiarem hosta",14,4,met("host_reports"),"W co najmniej jednym z trzech etapów hosta jest próbka.",w=6)
-stat("Build VPS",20,4,"leonida_build","Niezależny odczyt z Leonidy. Sam build nie potwierdza obsługi pomiaru.")
-row("01    /    Ruch i przerwy w grze",7)
-motion=[("Pieszo","foot",aqua),("W pojeździe","vehicle",blue),("Postój","idle",muted)]
-chart("Obserwacje starsze niż 300 ms",0,8,12,[
+stat("Export status",0,4,met("status"),"Status of the current file on the collector host.",w=6,
+     maps={0:("No export",muted),1:("Data available",aqua),2:("Stale",amber),
+           3:("Invalid format",pink),4:("Empty minute",muted)})
+stat("Reports",6,4,met("reports"),"Includes final reports. A single player can generate multiple reports.")
+stat("Final reports",10,4,met("final"),"The remaining portion of the interval when a session ends.")
+stat("With host timing",14,4,met("host_reports"),"At least one of the three host stages has a sample.",w=6)
+stat("VPS build",20,4,"leonida_build","Independent reading from Leonida. The build number alone cannot confirm support for timing measurements.")
+row("01    /    Movement and game pauses",7)
+motion=[("On foot","foot",aqua),("In a vehicle","vehicle",blue),("Idle","idle",muted)]
+chart("Observations older than 300 ms",0,8,12,[
     (name,"100 * "+met(k+"_stale")+" / ("+met(k+"_samples")+" > 0)",c)
-    for name,k,c in motion],"Odsetek w obrębie jednej grupy. Brak próbek pozostawia lukę. "
-    "Ruch oznacza prędkość powyżej 0,5 m/s. Pominięto nieaktywne klatki i nieznany stan gracza.",
+    for name,k,c in motion],"Percentage within each group. Missing samples leave gaps. "
+    "Movement requires a speed above 0.5 m/s. Excludes inactive frames and unknown player states.",
     "percent",dec=2,top=100)
-group220("Liczba obserwacji stanu",12,8,[(n,k+"_samples",c) for n,k,c in motion]+[
-    ("Gra nieaktywna","inactive",amber),("Brak klasyfikacji","unclassified",violet)],
-    "Nie sumuj kolejnych odczytów tej samej minuty. Brak klasyfikacji obejmuje też stan martwego gracza.")
-group220("Przerwy dłuższe niż sekunda",0,16,[("Aktywna gra","gap_running",pink),
-    ("Ładowanie","gap_loading",blue),("Zegar zatrzymany","gap_stopped",amber),
-    ("Stan nieznany","gap_unknown",muted)],"Kategorie wynikają z zegara gry i stanu ładowania.")
-group220("Najdłuższa przerwa podczas aktywnej gry",12,16,[("Maksimum","gap_max_ms",pink)],
-    "Najdłuższa zmierzona przerwa ponad sekundę, gdy zegar gry działał. Górna granica to 60 s.","ms")
-group220("Klatki według stanu gry",0,24,[("Aktywne","frames_running",aqua),("Ładowanie","frames_loading",amber),
-    ("Zatrzymane lub nieznane","frames_other",muted)],"Suma obserwowanych klatek z raportów, bez przeliczania na FPS.")
-group220("Pokrycie pomiarami",12,24,[("Raporty","reports",blue),("Z pomiarem hosta","host_reports",aqua),
-    ("Nieznany build hosta","unknown_host",amber),("Końcowe","final",violet)],"Źródła mogą się pokrywać. "
-    "Wymagany build serwera nie wystarcza do ustalenia faktycznej wersji.")
-row("02    /    Etapy dostarczania aktualizacji",32)
-stages=[("Odstęp wysyłania","sender",violet),("Odstęp odbioru","ingress",blue),("Kolejka hosta","host_queue",amber),
-        ("Polecenia klienta","command",aqua),("Datagramy klienta","client_queue",pink),
-        ("Odbiór → odczyt w grze","render",green),("RTT","rtt",blue)]
-for i,(title,part) in enumerate([("Odstępy stanów",stages[:2]),("Kolejki",stages[2:5]),("Odbiór i RTT",stages[5:])]):
-    for x,suffix,label in ((0,"mean_ms","średnia ważona"),(12,"max_ms","maksimum")):
+group220("State observations",12,8,[(n,k+"_samples",c) for n,k,c in motion]+[
+    ("Game inactive","inactive",amber),("Unclassified","unclassified",violet)],
+    "Avoid adding repeated readings for the same minute. Unclassified observations include dead players.")
+group220("Gaps longer than one second",0,16,[("Game active","gap_running",pink),
+    ("Loading","gap_loading",blue),("Clock stopped","gap_stopped",amber),
+    ("Unknown state","gap_unknown",muted)],"Categories depend on the game clock and loading state.")
+group220("Longest gap during active play",12,16,[("Maximum","gap_max_ms",pink)],
+    "Longest measured gap over one second while the game clock was running, capped at 60 s.","ms")
+group220("Frames by game state",0,24,[("Active","frames_running",aqua),("Loading","frames_loading",amber),
+    ("Paused or unknown","frames_other",muted)],"Total frames observed across reports, without conversion to FPS.")
+group220("Measurement coverage",12,24,[("Reports","reports",blue),("With host timing","host_reports",aqua),
+    ("Unknown host build","unknown_host",amber),("Final reports","final",violet)],"Sources may overlap. "
+    "The required server build alone cannot identify the version actually running.")
+row("02    /    Update delivery stages",32)
+stages=[("Send interval","sender",violet),("Receive interval","ingress",blue),("Host queue","host_queue",amber),
+        ("Client commands","command",aqua),("Client datagrams","client_queue",pink),
+        ("Receipt → in-game reading","render",green),("RTT","rtt",blue)]
+for i,(title,part) in enumerate([("State update intervals",stages[:2]),("Queues",stages[2:5]),("Receipt and RTT",stages[5:])]):
+    for x,suffix,label in ((0,"mean_ms","weighted mean"),(12,"max_ms","maximum")):
         group220(title+" · "+label,x,33+i*8,[(n,k+"_"+suffix,c) for n,k,c in part],
-            "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. "
-            "Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+            "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. "
+            "The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
             "ms",2)
-for x,title,part in ((0,"Próbki z hosta",stages[:3]),(12,"Próbki klienta",stages[3:])):
+for x,title,part in ((0,"Host samples",stages[:3]),(12,"Client samples",stages[3:])):
     group220(title,x,57,[(n,k+"_samples",c) for n,k,c in part],
-             "Host wymaga uzgodnionego WS_SYNC_TIMING. Brak próbek nie oznacza zerowego opóźnienia.")
-row("03    /    Pojazdy, miejsca i przekazanie kontroli",65)
+             "The host requires negotiated WS_SYNC_TIMING support. Missing samples leave latency unknown.")
+row("03    /    Vehicles, seats and control handoffs",65)
 for i,(title,part) in enumerate([
-    ("Identyfikacja i wczytywanie",[("Brak pojazdu","missing"),("Niejednoznaczny","ambiguous"),
-        ("Inny model","model_mismatch"),("Model","model_pending"),("Kolizje","collision_pending"),("Streaming","stream_pending")]),
-    ("Odczyty miejsc",[("Nieznane","seat_unread"),("Zajęte przez inną osobę","occupied"),
-        ("Wolne","empty"),("Potwierdzone","confirmed")]),
-    ("Oczekiwanie na zajęcie miejsca",[("Kierowca","driver_wait"),("Pasażer","passenger_wait"),
-        ("Animacja wsiadania","entry_animation")]),
-    ("Właściciel i wersja stanu",[("Zmiana właściciela","owner_change"),("Nowa epoka","epoch_change"),
-        ("Odrzucona epoka","epoch_mismatch")])]):
+    ("Identification and loading",[("Vehicle missing","missing"),("Ambiguous","ambiguous"),
+        ("Model mismatch","model_mismatch"),("Model","model_pending"),("Collision","collision_pending"),("Streaming","stream_pending")]),
+    ("Seat readings",[("Unknown","seat_unread"),("Occupied by someone else","occupied"),
+        ("Empty","empty"),("Confirmed","confirmed")]),
+    ("Waiting for seat occupancy",[("Driver","driver_wait"),("Passenger","passenger_wait"),
+        ("Entry animation","entry_animation")]),
+    ("Ownership and state version",[("Owner changed","owner_change"),("New epoch","epoch_change"),
+        ("Rejected epoch","epoch_mismatch")])]):
     group220(title,(i%2)*12,66+(i//2)*8,[(n,"car_"+k,c) for (n,k),c in zip(part,[blue,amber,pink,aqua,violet,green])],
-        "Wartości z kolejnych obserwacji mogą dotyczyć tego samego pojazdu. Słaby odczyt miejsca nie jest dowodem, że miejsce jest wolne.")
+        "Consecutive observations may refer to the same vehicle. An unreliable seat reading cannot establish that the seat is empty.")
 # Keep the existing interval panel IDs stable for links and annotations.
 for p in panels:
     if p["gridPos"]["y"] >= 7:
         p["gridPos"]["y"] += 17
-row("00    /    Dane z VPS · dostępne niezależnie od eksportu 220",7)
-chart("Gracze i przerwy w aktualizacjach",0,8,12,[
-    ("Gracze online","leonida_players_online",aqua),
-    ("Klatka ≥250 ms","leonida_sync_frame250",pink),
-    ("Oczekiwanie ≥250 ms","leonida_sync_wait250",blue)],
-    "Liczba graczy pochodzi z bieżącego odczytu. Pozostałe serie liczą raporty z przerwą w zakończonej minucie. "
-    "Jedna pauza może pojawić się w kilku raportach. Brak raportów przy pustym serwerze jest normalny.")
-chart("Auta NPC · odchylenie kopii i celu",12,8,12,[
-    ("Kopia P95","leonida_sync_trace_p95_peak",pink),
-    ("Cel P95","leonida_sync_target_p95_peak",aqua)],
-    "Niezależne maksima P95 z raportów veh_trace zawierających przynajmniej 20 ocenionych próbek. "
-    "Długotrwałe odchylenie kopii może też wynikać z odłożonej korekty.",unit="lengthm",dec=2)
-chart("Celowanie · punkt i zmiana kierunku",0,16,12,[
-    ("Odczyty","leonida_sync_aim",blue),
-    ("Brak punktu","leonida_sync_missing",amber),
-    ("Zmiana ≥100°","leonida_sync_action_aimturn",pink)],
-    "Dwa kierunki do punktu celowania są porównywane po około 170 ms. Zmiana może dotrzeć w kolejnej minucie. "
-    "Ocenę obrotu modelu trzeba przeprowadzić osobno.")
-chart("Walka wręcz · sygnały i kontakty",12,16,12,[
-    ("Sygnały ataku","leonida_sync_action_attempt",blue),
-    ("Dopasowano zdarzenie","leonida_sync_action_paired",aqua),
-    ("Bez dopasowania","leonida_sync_action_noimpact",amber)],
-    "Dopasowanie czasowe może dotyczyć obiektu. Brak dopasowania obejmuje też chybienia i opóźnienia. "
-    "Nie obliczaj z tych liczb skuteczności ciosów.")
+row("00    /    VPS data · available without a 220 export",7)
+chart("Players and gaps in updates",0,8,12,[
+    ("Players online","leonida_players_online",aqua),
+    ("Frame ≥250 ms","leonida_sync_frame250",pink),
+    ("Wait ≥250 ms","leonida_sync_wait250",blue)],
+    "The player count comes from the current reading. Other series count reports with a gap during the last complete minute. "
+    "A pause can appear in several reports. An empty server normally produces no reports.")
+chart("NPC vehicles · replica and target deviation",12,8,12,[
+    ("Replica P95","leonida_sync_trace_p95_peak",pink),
+    ("Target P95","leonida_sync_target_p95_peak",aqua)],
+    "Independent P95 peaks from veh_trace reports with at least 20 scored samples. "
+    "A deferred correction can also cause prolonged replica deviation.",unit="lengthm",dec=2)
+chart("Aiming · point and direction changes",0,16,12,[
+    ("Readings","leonida_sync_aim",blue),
+    ("Missing aim point","leonida_sync_missing",amber),
+    ("Change ≥100°","leonida_sync_action_aimturn",pink)],
+    "Aim directions are compared about 170 ms apart. A change may arrive in the next minute. "
+    "Check model rotation separately.")
+chart("Melee · inputs and contacts",12,16,12,[
+    ("Attack inputs","leonida_sync_action_attempt",blue),
+    ("Matched event","leonida_sync_action_paired",aqua),
+    ("No match","leonida_sync_action_noimpact",amber)],
+    "An input can match an event involving an object. Misses and delays can leave inputs unmatched. "
+    "These counts cannot establish hit accuracy.")
 panels.sort(key=lambda p:(p["gridPos"]["y"],p["gridPos"]["x"]))
-publish("sync220","Punkt odniesienia z VPS i raporty interwałowe FasterMP. Ruch, zegar gry, opóźnienia i miejsca w pojazdach.")
+publish("sync220","VPS baseline and FasterMP interval reports covering movement, the game clock, latency and vehicle seats.")

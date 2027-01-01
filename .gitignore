@@ -6,5 +6,5 @@ target/
 *.key
 *.cert
 *.pem
-wynik.txt
-proba.luau
+results.txt
+case.luau

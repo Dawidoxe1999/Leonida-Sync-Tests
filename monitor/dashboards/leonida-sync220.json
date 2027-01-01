@@ -1,12 +1,12 @@
 {
-  "title": "Leonida RP · Diagnostyka 220",
+  "title": "Leonida RP · Diagnostics 220",
   "uid": "leonida-sync220",
   "tags": [
     "Leonida",
     "FasterMP",
     "XEL"
   ],
-  "description": "Punkt odniesienia z VPS i raporty interwałowe FasterMP. Ruch, zegar gry, opóźnienia i miejsca w pojazdach.",
+  "description": "VPS baseline and FasterMP interval reports covering movement, the game clock, latency and vehicle seats.",
   "editable": false,
   "schemaVersion": 39,
   "version": 2,
@@ -29,7 +29,7 @@
     {
       "id": 1,
       "type": "text",
-      "title": "Dostarczenie aktualizacji i stan pojazdów",
+      "title": "Update delivery and vehicle state",
       "gridPos": {
         "x": 0,
         "y": 0,
@@ -39,20 +39,20 @@
       "description": "",
       "options": {
         "mode": "markdown",
-        "content": "**Sekcja 00** pokazuje bieżące dane z VPS. Sprawdź najpierw obecność graczy i liczbę odczytów. **Sekcje 01–03** wymagają eksportu raportów FasterMP w schemacie 1. Obejmują ostatnią pełną minutę odbioru. Próg 300 ms dotyczy wieku obserwacji. Brak eksportu pozostawia luki w tych wykresach."
+        "content": "**Section 00** shows current VPS data. Check player activity and sample counts first. **Sections 01–03** require FasterMP reports exported using schema version 1. They cover the last complete minute of incoming reports. The 300 ms threshold applies to the age of an observation. Missing exports leave gaps in these charts."
       }
     },
     {
       "id": 2,
       "type": "stat",
-      "title": "Stan eksportu",
+      "title": "Export status",
       "gridPos": {
         "x": 0,
         "y": 4,
         "w": 6,
         "h": 3
       },
-      "description": "Stan bieżącego pliku na komputerze z kolektorem.",
+      "description": "Status of the current file on the collector host.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -65,7 +65,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Stan eksportu",
+          "legendFormat": "Export status",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -94,27 +94,27 @@
               "type": "value",
               "options": {
                 "0": {
-                  "text": "Brak eksportu",
+                  "text": "No export",
                   "color": "#98A7BC",
                   "index": 0
                 },
                 "1": {
-                  "text": "Dane dostępne",
+                  "text": "Data available",
                   "color": "#42D6C1",
                   "index": 1
                 },
                 "2": {
-                  "text": "Nieaktualny",
+                  "text": "Stale",
                   "color": "#FFB454",
                   "index": 2
                 },
                 "3": {
-                  "text": "Błąd formatu",
+                  "text": "Invalid format",
                   "color": "#FF737D",
                   "index": 3
                 },
                 "4": {
-                  "text": "Pusta minuta",
+                  "text": "Empty minute",
                   "color": "#98A7BC",
                   "index": 4
                 }
@@ -143,14 +143,14 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Raporty",
+      "title": "Reports",
       "gridPos": {
         "x": 6,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Obejmuje również raporty końcowe. Liczba raportów nie odpowiada liczbie graczy.",
+      "description": "Includes final reports. A single player can generate multiple reports.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -163,7 +163,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Raporty",
+          "legendFormat": "Reports",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -209,14 +209,14 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Końcowe",
+      "title": "Final reports",
       "gridPos": {
         "x": 10,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Pozostała część interwału po zakończeniu sesji.",
+      "description": "The remaining portion of the interval when a session ends.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -229,7 +229,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Końcowe",
+          "legendFormat": "Final reports",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -275,14 +275,14 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Z pomiarem hosta",
+      "title": "With host timing",
       "gridPos": {
         "x": 14,
         "y": 4,
         "w": 6,
         "h": 3
       },
-      "description": "W co najmniej jednym z trzech etapów hosta jest próbka.",
+      "description": "At least one of the three host stages has a sample.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -295,7 +295,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Z pomiarem hosta",
+          "legendFormat": "With host timing",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -341,14 +341,14 @@
     {
       "id": 6,
       "type": "stat",
-      "title": "Build VPS",
+      "title": "VPS build",
       "gridPos": {
         "x": 20,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Niezależny odczyt z Leonidy. Sam build nie potwierdza obsługi pomiaru.",
+      "description": "Independent reading from Leonida. The build number alone cannot confirm support for timing measurements.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -361,7 +361,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Build VPS",
+          "legendFormat": "VPS build",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -407,7 +407,7 @@
     {
       "id": 28,
       "type": "row",
-      "title": "00    /    Dane z VPS · dostępne niezależnie od eksportu 220",
+      "title": "00    /    VPS data · available without a 220 export",
       "gridPos": {
         "x": 0,
         "y": 7,
@@ -421,14 +421,14 @@
     {
       "id": 29,
       "type": "timeseries",
-      "title": "Gracze i przerwy w aktualizacjach",
+      "title": "Players and gaps in updates",
       "gridPos": {
         "x": 0,
         "y": 8,
         "w": 12,
         "h": 8
       },
-      "description": "Liczba graczy pochodzi z bieżącego odczytu. Pozostałe serie liczą raporty z przerwą w zakończonej minucie. Jedna pauza może pojawić się w kilku raportach. Brak raportów przy pustym serwerze jest normalny.",
+      "description": "The player count comes from the current reading. Other series count reports with a gap during the last complete minute. A pause can appear in several reports. An empty server normally produces no reports.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -513,7 +513,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Gracze online",
+          "legendFormat": "Players online",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -526,7 +526,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Klatka ≥250 ms",
+          "legendFormat": "Frame ≥250 ms",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -539,7 +539,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Oczekiwanie ≥250 ms",
+          "legendFormat": "Wait ≥250 ms",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -562,14 +562,14 @@
     {
       "id": 30,
       "type": "timeseries",
-      "title": "Auta NPC · odchylenie kopii i celu",
+      "title": "NPC vehicles · replica and target deviation",
       "gridPos": {
         "x": 12,
         "y": 8,
         "w": 12,
         "h": 8
       },
-      "description": "Niezależne maksima P95 z raportów veh_trace zawierających przynajmniej 20 ocenionych próbek. Długotrwałe odchylenie kopii może też wynikać z odłożonej korekty.",
+      "description": "Independent P95 peaks from veh_trace reports with at least 20 scored samples. A deferred correction can also cause prolonged replica deviation.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -639,7 +639,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kopia P95",
+          "legendFormat": "Replica P95",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -652,7 +652,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Cel P95",
+          "legendFormat": "Target P95",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -677,14 +677,14 @@
     {
       "id": 31,
       "type": "timeseries",
-      "title": "Celowanie · punkt i zmiana kierunku",
+      "title": "Aiming · point and direction changes",
       "gridPos": {
         "x": 0,
         "y": 16,
         "w": 12,
         "h": 8
       },
-      "description": "Dwa kierunki do punktu celowania są porównywane po około 170 ms. Zmiana może dotrzeć w kolejnej minucie. Ocenę obrotu modelu trzeba przeprowadzić osobno.",
+      "description": "Aim directions are compared about 170 ms apart. A change may arrive in the next minute. Check model rotation separately.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -769,7 +769,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyty",
+          "legendFormat": "Readings",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -782,7 +782,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak punktu",
+          "legendFormat": "Missing aim point",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -795,7 +795,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zmiana ≥100°",
+          "legendFormat": "Change ≥100°",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -818,14 +818,14 @@
     {
       "id": 32,
       "type": "timeseries",
-      "title": "Walka wręcz · sygnały i kontakty",
+      "title": "Melee · inputs and contacts",
       "gridPos": {
         "x": 12,
         "y": 16,
         "w": 12,
         "h": 8
       },
-      "description": "Dopasowanie czasowe może dotyczyć obiektu. Brak dopasowania obejmuje też chybienia i opóźnienia. Nie obliczaj z tych liczb skuteczności ciosów.",
+      "description": "An input can match an event involving an object. Misses and delays can leave inputs unmatched. These counts cannot establish hit accuracy.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -910,7 +910,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Sygnały ataku",
+          "legendFormat": "Attack inputs",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -923,7 +923,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Dopasowano zdarzenie",
+          "legendFormat": "Matched event",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -936,7 +936,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Bez dopasowania",
+          "legendFormat": "No match",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -959,7 +959,7 @@
     {
       "id": 7,
       "type": "row",
-      "title": "01    /    Ruch i przerwy w grze",
+      "title": "01    /    Movement and game pauses",
       "gridPos": {
         "x": 0,
         "y": 24,
@@ -973,14 +973,14 @@
     {
       "id": 8,
       "type": "timeseries",
-      "title": "Obserwacje starsze niż 300 ms",
+      "title": "Observations older than 300 ms",
       "gridPos": {
         "x": 0,
         "y": 25,
         "w": 12,
         "h": 8
       },
-      "description": "Odsetek w obrębie jednej grupy. Brak próbek pozostawia lukę. Ruch oznacza prędkość powyżej 0,5 m/s. Pominięto nieaktywne klatki i nieznany stan gracza.",
+      "description": "Percentage within each group. Missing samples leave gaps. Movement requires a speed above 0.5 m/s. Excludes inactive frames and unknown player states.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1066,7 +1066,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pieszo",
+          "legendFormat": "On foot",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1079,7 +1079,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "W pojeździe",
+          "legendFormat": "In a vehicle",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1092,7 +1092,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Postój",
+          "legendFormat": "Idle",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1115,14 +1115,14 @@
     {
       "id": 9,
       "type": "timeseries",
-      "title": "Liczba obserwacji stanu",
+      "title": "State observations",
       "gridPos": {
         "x": 12,
         "y": 25,
         "w": 12,
         "h": 8
       },
-      "description": "Nie sumuj kolejnych odczytów tej samej minuty. Brak klasyfikacji obejmuje też stan martwego gracza.",
+      "description": "Avoid adding repeated readings for the same minute. Unclassified observations include dead players.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1237,7 +1237,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pieszo",
+          "legendFormat": "On foot",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1250,7 +1250,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "W pojeździe",
+          "legendFormat": "In a vehicle",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1263,7 +1263,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Postój",
+          "legendFormat": "Idle",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1276,7 +1276,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Gra nieaktywna",
+          "legendFormat": "Game inactive",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1289,7 +1289,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak klasyfikacji",
+          "legendFormat": "Unclassified",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1312,14 +1312,14 @@
     {
       "id": 10,
       "type": "timeseries",
-      "title": "Przerwy dłuższe niż sekunda",
+      "title": "Gaps longer than one second",
       "gridPos": {
         "x": 0,
         "y": 33,
         "w": 12,
         "h": 8
       },
-      "description": "Kategorie wynikają z zegara gry i stanu ładowania.",
+      "description": "Categories depend on the game clock and loading state.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1419,7 +1419,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Aktywna gra",
+          "legendFormat": "Game active",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1432,7 +1432,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ładowanie",
+          "legendFormat": "Loading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1445,7 +1445,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zegar zatrzymany",
+          "legendFormat": "Clock stopped",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1458,7 +1458,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Stan nieznany",
+          "legendFormat": "Unknown state",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1481,14 +1481,14 @@
     {
       "id": 11,
       "type": "timeseries",
-      "title": "Najdłuższa przerwa podczas aktywnej gry",
+      "title": "Longest gap during active play",
       "gridPos": {
         "x": 12,
         "y": 33,
         "w": 12,
         "h": 8
       },
-      "description": "Najdłuższa zmierzona przerwa ponad sekundę, gdy zegar gry działał. Górna granica to 60 s.",
+      "description": "Longest measured gap over one second while the game clock was running, capped at 60 s.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1543,7 +1543,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Maksimum",
+          "legendFormat": "Maximum",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1568,14 +1568,14 @@
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Klatki według stanu gry",
+      "title": "Frames by game state",
       "gridPos": {
         "x": 0,
         "y": 41,
         "w": 12,
         "h": 8
       },
-      "description": "Suma obserwowanych klatek z raportów, bez przeliczania na FPS.",
+      "description": "Total frames observed across reports, without conversion to FPS.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1660,7 +1660,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Aktywne",
+          "legendFormat": "Active",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1673,7 +1673,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ładowanie",
+          "legendFormat": "Loading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1686,7 +1686,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zatrzymane lub nieznane",
+          "legendFormat": "Paused or unknown",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1709,14 +1709,14 @@
     {
       "id": 13,
       "type": "timeseries",
-      "title": "Pokrycie pomiarami",
+      "title": "Measurement coverage",
       "gridPos": {
         "x": 12,
         "y": 41,
         "w": 12,
         "h": 8
       },
-      "description": "Źródła mogą się pokrywać. Wymagany build serwera nie wystarcza do ustalenia faktycznej wersji.",
+      "description": "Sources may overlap. The required server build alone cannot identify the version actually running.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1816,7 +1816,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Raporty",
+          "legendFormat": "Reports",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1829,7 +1829,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Z pomiarem hosta",
+          "legendFormat": "With host timing",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1842,7 +1842,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieznany build hosta",
+          "legendFormat": "Unknown host build",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1855,7 +1855,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Końcowe",
+          "legendFormat": "Final reports",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1878,7 +1878,7 @@
     {
       "id": 14,
       "type": "row",
-      "title": "02    /    Etapy dostarczania aktualizacji",
+      "title": "02    /    Update delivery stages",
       "gridPos": {
         "x": 0,
         "y": 49,
@@ -1892,14 +1892,14 @@
     {
       "id": 15,
       "type": "timeseries",
-      "title": "Odstępy stanów · średnia ważona",
+      "title": "State update intervals · weighted mean",
       "gridPos": {
         "x": 0,
         "y": 50,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1969,7 +1969,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp wysyłania",
+          "legendFormat": "Send interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1982,7 +1982,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp odbioru",
+          "legendFormat": "Receive interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2007,14 +2007,14 @@
     {
       "id": 16,
       "type": "timeseries",
-      "title": "Odstępy stanów · maksimum",
+      "title": "State update intervals · maximum",
       "gridPos": {
         "x": 12,
         "y": 50,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2084,7 +2084,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp wysyłania",
+          "legendFormat": "Send interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2097,7 +2097,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp odbioru",
+          "legendFormat": "Receive interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2122,14 +2122,14 @@
     {
       "id": 17,
       "type": "timeseries",
-      "title": "Kolejki · średnia ważona",
+      "title": "Queues · weighted mean",
       "gridPos": {
         "x": 0,
         "y": 58,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2214,7 +2214,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kolejka hosta",
+          "legendFormat": "Host queue",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2227,7 +2227,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Polecenia klienta",
+          "legendFormat": "Client commands",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2240,7 +2240,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Datagramy klienta",
+          "legendFormat": "Client datagrams",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2263,14 +2263,14 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Kolejki · maksimum",
+      "title": "Queues · maximum",
       "gridPos": {
         "x": 12,
         "y": 58,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2355,7 +2355,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kolejka hosta",
+          "legendFormat": "Host queue",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2368,7 +2368,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Polecenia klienta",
+          "legendFormat": "Client commands",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2381,7 +2381,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Datagramy klienta",
+          "legendFormat": "Client datagrams",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2404,14 +2404,14 @@
     {
       "id": 19,
       "type": "timeseries",
-      "title": "Odbiór i RTT · średnia ważona",
+      "title": "Receipt and RTT · weighted mean",
       "gridPos": {
         "x": 0,
         "y": 66,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2481,7 +2481,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odbiór → odczyt w grze",
+          "legendFormat": "Receipt → in-game reading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2519,14 +2519,14 @@
     {
       "id": 20,
       "type": "timeseries",
-      "title": "Odbiór i RTT · maksimum",
+      "title": "Receipt and RTT · maximum",
       "gridPos": {
         "x": 12,
         "y": 66,
         "w": 12,
         "h": 8
       },
-      "description": "Każdy etap ma własną liczbę próbek. Czasy są ograniczone do 60 s. Kolejka uwzględnia też usunięte datagramy. Odczyt w grze oznacza pierwszą obserwację w statystykach. Różnice między zegarami nie mierzą opóźnienia w jedną stronę.",
+      "description": "Each stage has its own sample count. Times are capped at 60 s. Queue measurements include discarded datagrams. The in-game reading marks the first observation in the statistics. Differences between clocks cannot establish one-way latency.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2596,7 +2596,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odbiór → odczyt w grze",
+          "legendFormat": "Receipt → in-game reading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2634,14 +2634,14 @@
     {
       "id": 21,
       "type": "timeseries",
-      "title": "Próbki z hosta",
+      "title": "Host samples",
       "gridPos": {
         "x": 0,
         "y": 74,
         "w": 12,
         "h": 8
       },
-      "description": "Host wymaga uzgodnionego WS_SYNC_TIMING. Brak próbek nie oznacza zerowego opóźnienia.",
+      "description": "The host requires negotiated WS_SYNC_TIMING support. Missing samples leave latency unknown.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2726,7 +2726,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp wysyłania",
+          "legendFormat": "Send interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2739,7 +2739,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odstęp odbioru",
+          "legendFormat": "Receive interval",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2752,7 +2752,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kolejka hosta",
+          "legendFormat": "Host queue",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2775,14 +2775,14 @@
     {
       "id": 22,
       "type": "timeseries",
-      "title": "Próbki klienta",
+      "title": "Client samples",
       "gridPos": {
         "x": 12,
         "y": 74,
         "w": 12,
         "h": 8
       },
-      "description": "Host wymaga uzgodnionego WS_SYNC_TIMING. Brak próbek nie oznacza zerowego opóźnienia.",
+      "description": "The host requires negotiated WS_SYNC_TIMING support. Missing samples leave latency unknown.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2882,7 +2882,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Polecenia klienta",
+          "legendFormat": "Client commands",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2895,7 +2895,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Datagramy klienta",
+          "legendFormat": "Client datagrams",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2908,7 +2908,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odbiór → odczyt w grze",
+          "legendFormat": "Receipt → in-game reading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2944,7 +2944,7 @@
     {
       "id": 23,
       "type": "row",
-      "title": "03    /    Pojazdy, miejsca i przekazanie kontroli",
+      "title": "03    /    Vehicles, seats and control handoffs",
       "gridPos": {
         "x": 0,
         "y": 82,
@@ -2958,14 +2958,14 @@
     {
       "id": 24,
       "type": "timeseries",
-      "title": "Identyfikacja i wczytywanie",
+      "title": "Identification and loading",
       "gridPos": {
         "x": 0,
         "y": 83,
         "w": 12,
         "h": 8
       },
-      "description": "Wartości z kolejnych obserwacji mogą dotyczyć tego samego pojazdu. Słaby odczyt miejsca nie jest dowodem, że miejsce jest wolne.",
+      "description": "Consecutive observations may refer to the same vehicle. An unreliable seat reading cannot establish that the seat is empty.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3095,7 +3095,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak pojazdu",
+          "legendFormat": "Vehicle missing",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3108,7 +3108,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Niejednoznaczny",
+          "legendFormat": "Ambiguous",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3121,7 +3121,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Inny model",
+          "legendFormat": "Model mismatch",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3147,7 +3147,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kolizje",
+          "legendFormat": "Collision",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3183,14 +3183,14 @@
     {
       "id": 25,
       "type": "timeseries",
-      "title": "Odczyty miejsc",
+      "title": "Seat readings",
       "gridPos": {
         "x": 12,
         "y": 83,
         "w": 12,
         "h": 8
       },
-      "description": "Wartości z kolejnych obserwacji mogą dotyczyć tego samego pojazdu. Słaby odczyt miejsca nie jest dowodem, że miejsce jest wolne.",
+      "description": "Consecutive observations may refer to the same vehicle. An unreliable seat reading cannot establish that the seat is empty.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3290,7 +3290,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieznane",
+          "legendFormat": "Unknown",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3303,7 +3303,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zajęte przez inną osobę",
+          "legendFormat": "Occupied by someone else",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3316,7 +3316,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Wolne",
+          "legendFormat": "Empty",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3329,7 +3329,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Potwierdzone",
+          "legendFormat": "Confirmed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3352,14 +3352,14 @@
     {
       "id": 26,
       "type": "timeseries",
-      "title": "Oczekiwanie na zajęcie miejsca",
+      "title": "Waiting for seat occupancy",
       "gridPos": {
         "x": 0,
         "y": 91,
         "w": 12,
         "h": 8
       },
-      "description": "Wartości z kolejnych obserwacji mogą dotyczyć tego samego pojazdu. Słaby odczyt miejsca nie jest dowodem, że miejsce jest wolne.",
+      "description": "Consecutive observations may refer to the same vehicle. An unreliable seat reading cannot establish that the seat is empty.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3444,7 +3444,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kierowca",
+          "legendFormat": "Driver",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3457,7 +3457,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pasażer",
+          "legendFormat": "Passenger",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3470,7 +3470,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Animacja wsiadania",
+          "legendFormat": "Entry animation",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3493,14 +3493,14 @@
     {
       "id": 27,
       "type": "timeseries",
-      "title": "Właściciel i wersja stanu",
+      "title": "Ownership and state version",
       "gridPos": {
         "x": 12,
         "y": 91,
         "w": 12,
         "h": 8
       },
-      "description": "Wartości z kolejnych obserwacji mogą dotyczyć tego samego pojazdu. Słaby odczyt miejsca nie jest dowodem, że miejsce jest wolne.",
+      "description": "Consecutive observations may refer to the same vehicle. An unreliable seat reading cannot establish that the seat is empty.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3585,7 +3585,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zmiana właściciela",
+          "legendFormat": "Owner changed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3598,7 +3598,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nowa epoka",
+          "legendFormat": "New epoch",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3611,7 +3611,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odrzucona epoka",
+          "legendFormat": "Rejected epoch",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3642,9 +3642,9 @@
       "icon": "dashboard"
     },
     {
-      "title": "Synchronizacja",
+      "title": "Synchronization",
       "type": "link",
-      "url": "/d/leonida-sync/synchronizacja",
+      "url": "/d/leonida-sync/synchronization",
       "keepTime": true,
       "targetBlank": false,
       "icon": "dashboard"

@@ -1,12 +1,12 @@
 {
-  "title": "Leonida RP · Synchronizacja",
+  "title": "Leonida RP · Synchronization",
   "uid": "leonida-sync",
   "tags": [
     "Leonida",
     "FasterMP",
     "XEL"
   ],
-  "description": "Leonida RP · synchronizacja ruchu, widoczność NPC, celowanie, walka i uszkodzenia pojazdów.",
+  "description": "Leonida RP · movement synchronization, NPC visibility, aiming, combat and vehicle damage.",
   "editable": false,
   "schemaVersion": 39,
   "version": 2,
@@ -29,7 +29,7 @@
     {
       "id": 1,
       "type": "text",
-      "title": "Synchronizacja świata i graczy",
+      "title": "World and player synchronization",
       "gridPos": {
         "x": 0,
         "y": 0,
@@ -39,20 +39,20 @@
       "description": "",
       "options": {
         "mode": "markdown",
-        "content": "**Ostatnia pełna minuta** · Dane poniżej pochodzą z serwera oraz z dostępnych klientów. Zero przy liczbie porównań oznacza brak próbki do oceny. Kreska oznacza brak pomiaru. Ten sam wynik może powtórzyć się przy odświeżaniu co 30 sekund.\n\nNajpierw sprawdź liczbę porównań. Najedź na wykres, aby porównać ten sam moment w pozostałych panelach."
+        "content": "**Last complete minute** · These readings come from the server and available clients. A comparison count of zero means there were no eligible samples. A dash indicates a missing measurement. The same result can appear twice when the dashboard refreshes every 30 seconds.\n\nCheck the comparison count first. Hover over a chart to compare the same instant across panels."
       }
     },
     {
       "id": 2,
       "type": "stat",
-      "title": "Gracze online",
+      "title": "Players online",
       "gridPos": {
         "x": 0,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Ostatni odczyt liczby połączeń.",
+      "description": "Latest count of connected players.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -65,7 +65,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Gracze online",
+          "legendFormat": "Players online",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -111,14 +111,14 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Porównania aut",
+      "title": "Vehicle comparisons",
       "gridPos": {
         "x": 4,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Poprawne próbki z różnicą wysokości poniżej 4 m.",
+      "description": "Valid samples with a height difference under 4 m.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -131,7 +131,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Porównania aut",
+          "legendFormat": "Vehicle comparisons",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -177,14 +177,14 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Porównania szyb",
+      "title": "Window comparisons",
       "gridPos": {
         "x": 8,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Pary z odczytem car.windows po obu stronach.",
+      "description": "Pairs with a car.windows reading from both clients.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -197,7 +197,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Porównania szyb",
+          "legendFormat": "Window comparisons",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -243,14 +243,14 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "Odczyty celowania",
+      "title": "Aim readings",
       "gridPos": {
         "x": 12,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Odpowiedzi z poprawnym punktem lub zgłoszonym brakiem punktu.",
+      "description": "Responses that include a valid aim point or explicitly report a missing point.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -263,7 +263,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyty celowania",
+          "legendFormat": "Aim readings",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -309,14 +309,14 @@
     {
       "id": 6,
       "type": "stat",
-      "title": "Gęstość ruchu",
+      "title": "Traffic density",
       "gridPos": {
         "x": 16,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Ostatnia wartość parametru ruchu w minucie. 100% oznacza domyślną gęstość gry.",
+      "description": "Last traffic setting in the minute. 100% is the game’s default density.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -329,7 +329,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Gęstość ruchu",
+          "legendFormat": "Traffic density",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -375,14 +375,14 @@
     {
       "id": 7,
       "type": "stat",
-      "title": "Raporty serwera",
+      "title": "Server reports",
       "gridPos": {
         "x": 20,
         "y": 4,
         "w": 4,
         "h": 3
       },
-      "description": "Mniejsza z liczby raportów ruchu i raportów graczy. Zwykle 4 na minutę. Brak jednej serii daje kreskę.",
+      "description": "The lower of the traffic and player report counts, usually four per minute. A missing series produces a dash.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -395,7 +395,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Raporty serwera",
+          "legendFormat": "Server reports",
           "editorMode": "code",
           "instant": true,
           "range": false,
@@ -445,7 +445,7 @@
     {
       "id": 8,
       "type": "row",
-      "title": "01    /    Co widzą gracze",
+      "title": "01    /    What players see",
       "gridPos": {
         "x": 0,
         "y": 7,
@@ -459,14 +459,14 @@
     {
       "id": 9,
       "type": "timeseries",
-      "title": "Auta NPC · różnice pozycji",
+      "title": "NPC vehicles · position differences",
       "gridPos": {
         "x": 0,
         "y": 8,
         "w": 12,
         "h": 8
       },
-      "description": "Maksimum w minucie. Odczyt kopii mierzy odległość poziomą od odcinka między dwiema próbkami właściciela. Korekta silnika pochodzi z vehicle_recover. Oba pomiary mogą dotyczyć różnych aut. Brak danych zostawia przerwę.",
+      "description": "Peak values per minute. Replica deviation measures the horizontal distance to the line segment between two owner samples. The engine reports the pre-correction distance in vehicle_recover. The two measurements may refer to different vehicles. Gaps indicate missing data.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -536,7 +536,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyt kopii",
+          "legendFormat": "Replica deviation",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -549,7 +549,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Przed korektą silnika",
+          "legendFormat": "Before engine correction",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -575,14 +575,14 @@
     {
       "id": 10,
       "type": "timeseries",
-      "title": "Bliskie rejestracje · w kadrze",
+      "title": "Nearby spawns · in view",
       "gridPos": {
         "x": 12,
         "y": 8,
         "w": 12,
         "h": 8
       },
-      "description": "Liczba odczytów w kadrze po rejestracji blisko innego gracza. Przy aucie sprawdzamy kopię, przy pieszym punkt z serwera. Przeszkoda może zasłaniać obiekt. Wynik nie określa pierwszej wyrenderowanej klatki.",
+      "description": "In-view samples taken after an entity registers near another player. The check uses the vehicle replica or the pedestrian position reported by the server. Obstacles can obscure the entity. The sample cannot identify the first rendered frame.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -652,7 +652,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Auta do 18 m",
+          "legendFormat": "Vehicles within 18 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -665,7 +665,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Miejsca pieszych do 10 m",
+          "legendFormat": "Pedestrian locations within 10 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -691,14 +691,14 @@
     {
       "id": 11,
       "type": "timeseries",
-      "title": "Celowanie · punkt u obserwatora",
+      "title": "Aiming · observer’s view",
       "gridPos": {
         "x": 0,
         "y": 16,
         "w": 12,
         "h": 8
       },
-      "description": "Próbki po dwóch odczytach celowania w odstępie pół sekundy, dla obserwatora do 35 m na zbliżonej wysokości. Odczyty obejmują odpowiedzi z punktem i bez niego. Nieczytelne pokazano osobno.",
+      "description": "The observer must be within 35 m at a similar elevation. The client checks aim twice, half a second apart. Readings include responses with and without an aim point. Unreadable samples appear separately.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -783,7 +783,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyty",
+          "legendFormat": "Readings",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -796,7 +796,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak punktu",
+          "legendFormat": "Missing aim point",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -809,7 +809,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieczytelne",
+          "legendFormat": "Unreadable",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -833,14 +833,14 @@
     {
       "id": 12,
       "type": "timeseries",
-      "title": "Uszkodzenia · różnice między siedzeniami",
+      "title": "Damage · driver and passenger discrepancies",
       "gridPos": {
         "x": 12,
         "y": 16,
         "w": 12,
         "h": 8
       },
-      "description": "Próbki kierowcy i pasażera różne dwukrotnie na tym samym elemencie lub o ≥8 punktów procentowych stanu nadwozia. Jedno uszkodzenie może wystąpić w kilku odczytach. Zmiana właściciela resetuje parę.",
+      "description": "The driver and passenger disagree twice on the same part or report body health values at least 8 percentage points apart. The same damage may appear in multiple readings. An ownership change resets the pair.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -925,7 +925,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Szyby",
+          "legendFormat": "Windows",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -938,7 +938,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Drzwi",
+          "legendFormat": "Doors",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -951,7 +951,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Karoseria",
+          "legendFormat": "Body",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -975,7 +975,7 @@
     {
       "id": 13,
       "type": "row",
-      "title": "02    /    Ruch uliczny i piesi",
+      "title": "02    /    Street traffic and pedestrians",
       "gridPos": {
         "x": 0,
         "y": 24,
@@ -989,14 +989,14 @@
     {
       "id": 14,
       "type": "timeseries",
-      "title": "Zacięcia i korekty aut NPC",
+      "title": "NPC vehicle stalls and corrections",
       "gridPos": {
         "x": 0,
         "y": 25,
         "w": 12,
         "h": 8
       },
-      "description": "Raporty silnika na minutę. Kilka wpisów może dotyczyć tego samego pojazdu.",
+      "description": "Engine reports per minute. Several entries may refer to the same vehicle.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1081,7 +1081,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Współdzielone auta",
+          "legendFormat": "Shared vehicles",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1094,7 +1094,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kopie z kierowcą",
+          "legendFormat": "Replicas with drivers",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1107,7 +1107,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Korekty persistent",
+          "legendFormat": "Persistent corrections",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1131,14 +1131,14 @@
     {
       "id": 15,
       "type": "timeseries",
-      "title": "Pozycja i ruch kopii",
+      "title": "Replica position and movement",
       "gridPos": {
         "x": 12,
         "y": 25,
         "w": 12,
         "h": 8
       },
-      "description": "Inna wysokość oznacza różnicę co najmniej 4 m i wyłącza pomiar z oceny ruchu. Zatrzymana kopia ma prędkość poniżej 1 m/s, potwierdzony ruch u źródła i co najmniej 12 m rozbieżności.",
+      "description": "A height difference of at least 4 m excludes the sample from movement analysis. A stalled replica moves at less than 1 m/s while the source is moving and the positions differ by at least 12 m.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1223,7 +1223,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odchylenie ≥12 m",
+          "legendFormat": "Deviation ≥12 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1236,7 +1236,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Inna wysokość",
+          "legendFormat": "Height mismatch",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1249,7 +1249,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Stoi w kadrze",
+          "legendFormat": "Stationary in view",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1273,14 +1273,14 @@
     {
       "id": 16,
       "type": "timeseries",
-      "title": "Tworzenie aut · odroczenia",
+      "title": "Vehicle spawning · delays",
       "gridPos": {
         "x": 0,
         "y": 33,
         "w": 12,
         "h": 8
       },
-      "description": "Suma liczników vehicle_window w minucie. Jedna kopia może czekać przez wiele cykli.",
+      "description": "Sum of vehicle_window counters for the minute. One replica may wait for several cycles.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1367,7 +1367,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Limit żądań",
+          "legendFormat": "Request limit",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1380,7 +1380,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zajęte miejsce",
+          "legendFormat": "Occupied seat",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1393,7 +1393,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Żądania",
+          "legendFormat": "Requests",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1417,14 +1417,14 @@
     {
       "id": 17,
       "type": "timeseries",
-      "title": "Tworzenie postaci · przebieg",
+      "title": "Character spawning · progress",
       "gridPos": {
         "x": 12,
         "y": 33,
         "w": 12,
         "h": 8
       },
-      "description": "Raporty pedspawn. Model może zostać dopasowany w następnej minucie.",
+      "description": "Reports from pedspawn. A model match may occur in the next minute.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1509,7 +1509,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Rozpoczęte",
+          "legendFormat": "Started",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1522,7 +1522,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Dopasowane",
+          "legendFormat": "Matched",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1535,7 +1535,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Limit czasu",
+          "legendFormat": "Timed out",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1559,14 +1559,14 @@
     {
       "id": 18,
       "type": "timeseries",
-      "title": "Kopie w pobliżu graczy",
+      "title": "Replicas near players",
       "gridPos": {
         "x": 0,
         "y": 41,
         "w": 12,
         "h": 8
       },
-      "description": "Sprawdzone bliskie rejestracje oraz osobno zmiany właściciela wspólnych aut na całym serwerze.",
+      "description": "Nearby registrations checked by the client and a separate server-wide count of ownership changes for shared vehicles.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1651,7 +1651,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Auta do 18 m",
+          "legendFormat": "Vehicles within 18 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1664,7 +1664,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Miejsca pieszych",
+          "legendFormat": "Pedestrian locations",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1677,7 +1677,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zmiany właściciela",
+          "legendFormat": "Ownership changes",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1701,14 +1701,14 @@
     {
       "id": 19,
       "type": "timeseries",
-      "title": "Automatyczne odciążenie",
+      "title": "Automatic load reduction",
       "gridPos": {
         "x": 12,
         "y": 41,
         "w": 12,
         "h": 8
       },
-      "description": "Potwierdzenia krótkiej pauzy tworzenia pieszych i obniżenia ruchu po potwierdzeniu rozbieżności przez serwer.",
+      "description": "Confirmed short pauses in pedestrian spawning and traffic reductions after the server verifies a discrepancy.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1778,7 +1778,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pauzy pieszych",
+          "legendFormat": "Pedestrian spawn pauses",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1791,7 +1791,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ograniczenia ruchu",
+          "legendFormat": "Traffic reductions",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1817,7 +1817,7 @@
     {
       "id": 20,
       "type": "row",
-      "title": "03    /    Walka i jakość pomiarów",
+      "title": "03    /    Combat and measurement quality",
       "gridPos": {
         "x": 0,
         "y": 49,
@@ -1831,14 +1831,14 @@
     {
       "id": 21,
       "type": "timeseries",
-      "title": "Walka wręcz · obrażenia po trafieniu",
+      "title": "Melee · damage after a hit",
       "gridPos": {
         "x": 0,
         "y": 50,
         "w": 12,
         "h": 8
       },
-      "description": "Obejmuje zdarzenia walki graczy odebrane przez serwer. Pomiar zmian zdrowia pomija nakładające się trafienia, odmowy i spóźnione próbki. Brak rejestracji ciosu w silniku pozostaje niewidoczny.",
+      "description": "Includes player combat events received by the server. Health comparisons exclude overlapping hits, rejected actions and late samples. The reports cannot show hits the engine failed to register.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -1923,7 +1923,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zdarzenia",
+          "legendFormat": "Events",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1936,7 +1936,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Czytelne",
+          "legendFormat": "Readable",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1949,7 +1949,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Bez spadku HP i pancerza",
+          "legendFormat": "No health or armor loss",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -1973,14 +1973,14 @@
     {
       "id": 22,
       "type": "timeseries",
-      "title": "Dostępność kopii aut",
+      "title": "Vehicle replica availability",
       "gridPos": {
         "x": 12,
         "y": 50,
         "w": 12,
         "h": 8
       },
-      "description": "API kierowców ma limit 16 wpisów i wyklucza część aut. Brak wpisu nie przesądza, czy model został wyświetlony.",
+      "description": "The driver API returns up to 16 entries and excludes some vehicles. A missing entry cannot tell you whether the game displayed the model.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2065,7 +2065,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Auta współdzielone",
+          "legendFormat": "Shared vehicles",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2078,7 +2078,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kierowcy NPC",
+          "legendFormat": "NPC drivers",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2091,7 +2091,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak odczytu kopii",
+          "legendFormat": "No replica reading",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2115,14 +2115,14 @@
     {
       "id": 23,
       "type": "timeseries",
-      "title": "Próbki ruchu · jakość odpowiedzi",
+      "title": "Movement samples · response quality",
       "gridPos": {
         "x": 0,
         "y": 58,
         "w": 12,
         "h": 8
       },
-      "description": "Odpowiedź wygasa po 600 ms. Zmiana strefy, własności lub niespójny stan mogą zakończyć porównanie.",
+      "description": "Responses expire after 600 ms. A zone change, ownership change or inconsistent state can end a comparison.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2222,7 +2222,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Wysłane",
+          "legendFormat": "Sent",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2235,7 +2235,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Po czasie",
+          "legendFormat": "Late",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2248,7 +2248,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odrzucone",
+          "legendFormat": "Rejected",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2261,7 +2261,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak API",
+          "legendFormat": "API unavailable",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2285,14 +2285,14 @@
     {
       "id": 24,
       "type": "timeseries",
-      "title": "Zakres obserwacji",
+      "title": "Observation coverage",
       "gridPos": {
         "x": 12,
         "y": 58,
         "w": 12,
         "h": 8
       },
-      "description": "Źródła statystyk dotyczą raportów silnika. Pary w autach oznaczają porównania kierowcy i pasażera w ostatniej pełnej minucie.",
+      "description": "Reporting clients provide engine statistics. In-vehicle pairs count driver and passenger comparisons during the last complete minute.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2377,7 +2377,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Gracze online",
+          "legendFormat": "Players online",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2390,7 +2390,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Źródła statystyk",
+          "legendFormat": "Clients reporting stats",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2403,7 +2403,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pary w autach",
+          "legendFormat": "In-vehicle pairs",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2427,7 +2427,7 @@
     {
       "id": 25,
       "type": "row",
-      "title": "04    /    Historia silnika · przed wdrożeniem i po nim",
+      "title": "04    /    Engine history · before and after deployment",
       "gridPos": {
         "x": 0,
         "y": 66,
@@ -2441,14 +2441,14 @@
     {
       "id": 26,
       "type": "timeseries",
-      "title": "Ruch uliczny · raporty silnika",
+      "title": "Street traffic · engine reports",
       "gridPos": {
         "x": 0,
         "y": 67,
         "w": 12,
         "h": 8
       },
-      "description": "Dane trafiały do monitora także przed zmianą zasobu. Obejmują wszystkie raportowane korekty pojazdów. Przerwy dotyczą ambient_shared.",
+      "description": "The monitor also collected these data before the resource update. Corrections include all reported vehicle corrections. Gaps refer to ambient_shared.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2533,7 +2533,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zacięcia",
+          "legendFormat": "Stalls",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2546,7 +2546,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Korekty",
+          "legendFormat": "Corrections",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2559,7 +2559,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Przerwy ruchu",
+          "legendFormat": "Traffic gaps",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2583,14 +2583,14 @@
     {
       "id": 27,
       "type": "timeseries",
-      "title": "Brakujące kopie · udział raportów",
+      "title": "Missing replicas · share of reports",
       "gridPos": {
         "x": 12,
         "y": 67,
         "w": 12,
         "h": 8
       },
-      "description": "Odsetek raportów o niepełnej widoczności wśród raportów oczekujących co najmniej jednej kopii. Brak próbki pozostawia przerwę.",
+      "description": "Percentage of reports with incomplete visibility among reports expecting at least one replica. Gaps indicate missing samples.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2676,7 +2676,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Piesi",
+          "legendFormat": "Pedestrians",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2689,7 +2689,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "W ruchu",
+          "legendFormat": "Moving",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2702,7 +2702,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zaparkowane",
+          "legendFormat": "Parked",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2726,7 +2726,7 @@
     {
       "id": 28,
       "type": "row",
-      "title": "05    /    Ruch kopii · pomiary silnika",
+      "title": "05    /    Replica movement · engine measurements",
       "gridPos": {
         "x": 0,
         "y": 75,
@@ -2740,14 +2740,14 @@
     {
       "id": 29,
       "type": "timeseries",
-      "title": "Błąd pozycji · kopia i cel",
+      "title": "Position error · replica and target",
       "gridPos": {
         "x": 0,
         "y": 76,
         "w": 12,
         "h": 8
       },
-      "description": "Najwyższe wartości z okien veh_trace z przynajmniej 20 ocenionymi próbkami ruchu NPC. Kopia i cel to niezależne maksima w minucie. Błąd nie oznacza skoku widocznego na ekranie.",
+      "description": "Highest values from veh_trace windows with at least 20 scored NPC movement samples. Replica and target values are independent per-minute peaks. Position error alone cannot establish whether a jump was visible on screen.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2834,7 +2834,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kopia P95",
+          "legendFormat": "Replica P95",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2847,7 +2847,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Cel P95",
+          "legendFormat": "Target P95",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2860,7 +2860,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Szczyt kopii",
+          "legendFormat": "Replica peak",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2884,14 +2884,14 @@
     {
       "id": 30,
       "type": "timeseries",
-      "title": "Kopia odstaje mimo trafnego celu",
+      "title": "Replica lags behind an accurate target",
       "gridPos": {
         "x": 12,
         "y": 76,
         "w": 12,
         "h": 8
       },
-      "description": "Liczby okien z błędem kopii P95 od 12 m. Pierwsza seria porównuje błędy z tego samego raportu. Druga zestawia średnią prędkość kopii z końcowym odczytem źródła. Kategorie mogą się pokrywać.",
+      "description": "Counts windows with a P95 replica error of at least 12 m. The first series compares errors in the same report. The second compares average replica speed with the final source speed reading. The categories can overlap.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -2961,7 +2961,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Błąd kopii ≥12 m, celu ≤1 m",
+          "legendFormat": "Replica error ≥12 m, target error ≤1 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -2974,7 +2974,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kopia <1 m/s, źródło ≥5 m/s",
+          "legendFormat": "Replica <1 m/s, source ≥5 m/s",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3000,14 +3000,14 @@
     {
       "id": 31,
       "type": "timeseries",
-      "title": "Zacięcia · koncentracja u odbiorcy",
+      "title": "Stalls by receiving client",
       "gridPos": {
         "x": 0,
         "y": 84,
         "w": 12,
         "h": 8
       },
-      "description": "Zlicza wyłącznie bieżące wpisy ruchu ulicznego w STATS. Pomija powtórki z rejestratora awaryjnego. Odbiorca może zmieniać się między minutami.",
+      "description": "Counts live traffic entries in STATS and excludes crash recorder replays. The client reporting the most stalls can change from minute to minute.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3092,7 +3092,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Najwięcej u jednego",
+          "legendFormat": "Highest client count",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3105,7 +3105,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Łącznie",
+          "legendFormat": "Total",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3118,7 +3118,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zgłaszający",
+          "legendFormat": "Reporting clients",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3142,14 +3142,14 @@
     {
       "id": 32,
       "type": "timeseries",
-      "title": "Bliskie auta i pomiar podczas odciążenia",
+      "title": "Nearby vehicles and sampling during load reduction",
       "gridPos": {
         "x": 12,
         "y": 84,
         "w": 12,
         "h": 8
       },
-      "description": "Okna silnika dotyczą całego obserwowanego ruchu. Podczas ograniczenia gęstości dodatkowo zliczamy wysłane zapytania diagnostyczne.",
+      "description": "Engine windows cover all observed traffic. During density reductions, the monitor also counts outgoing diagnostic requests.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3234,7 +3234,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Okna silnika",
+          "legendFormat": "Engine windows",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3247,7 +3247,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyty przy odciążeniu",
+          "legendFormat": "Readings under reduced load",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3260,7 +3260,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Przydzielone do 18 m",
+          "legendFormat": "Assigned within 18 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3284,14 +3284,14 @@
     {
       "id": 33,
       "type": "timeseries",
-      "title": "Pierwsze potwierdzenie kopii kierowcy",
+      "title": "First confirmation of a driver replica",
       "gridPos": {
         "x": 0,
         "y": 92,
         "w": 12,
         "h": 8
       },
-      "description": "Zdarzenia traffic_pop, jeśli klient je nadaje. Próg odległości to mniej niż 60 m. Zarejestrowano model z pozycją. To nie dowód pojawienia się w kadrze. Interpretacja przedziałów według publicznej wersji 213.",
+      "description": "Based on traffic_pop events from clients that send them. The distance cutoff is strictly below 60 m. A model and position are available, but the replica may still be off screen. Buckets follow public build 213.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3376,7 +3376,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Razem",
+          "legendFormat": "Total",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3389,7 +3389,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Do 60 m",
+          "legendFormat": "Within 60 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3402,7 +3402,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Po ≥2 s",
+          "legendFormat": "After ≥2 s",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3426,14 +3426,14 @@
     {
       "id": 34,
       "type": "timeseries",
-      "title": "Zniknięcia i odchylenia kopii",
+      "title": "Disappearing replicas and position errors",
       "gridPos": {
         "x": 12,
         "y": 92,
         "w": 12,
         "h": 8
       },
-      "description": "Raporty traffic_pop. Pierwsze dwie serie zliczają zakończenia śledzenia. Trzecia sumuje odczyty stanu. Brak raportu pozostawia pustą serię.",
+      "description": "Based on traffic_pop reports. The first two series count tracking sessions that ended. The third counts state readings. Missing reports leave the series empty.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3518,7 +3518,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Koniec śledzenia",
+          "legendFormat": "Tracking ended",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3531,7 +3531,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Blisko gracza",
+          "legendFormat": "Near a player",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3544,7 +3544,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ponad 8 m od celu",
+          "legendFormat": "Over 8 m from target",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3568,7 +3568,7 @@
     {
       "id": 35,
       "type": "row",
-      "title": "06    /    Przesyłanie stanu i interakcje",
+      "title": "06    /    State delivery and interactions",
       "gridPos": {
         "x": 0,
         "y": 100,
@@ -3582,14 +3582,14 @@
     {
       "id": 36,
       "type": "timeseries",
-      "title": "Luki numeracji według odległości",
+      "title": "Sequence gaps by distance",
       "gridPos": {
         "x": 0,
         "y": 101,
         "w": 12,
         "h": 8
       },
-      "description": "Przerwy w sekwencji podzielone przez sumę odebranych i pominiętych numerów. Silnik może celowo rzadziej przesyłać stan. Odległość jest odczytywana w chwili nadejścia raportu, a nie dla każdej aktualizacji.",
+      "description": "Missing sequence numbers divided by the total number received and skipped. The engine may deliberately send fewer updates. Distance is measured when the report arrives, so it may differ from the distance at each update.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3675,7 +3675,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Do 60 m",
+          "legendFormat": "Within 60 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3701,7 +3701,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ponad 150 m",
+          "legendFormat": "Over 150 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3725,14 +3725,14 @@
     {
       "id": 37,
       "type": "timeseries",
-      "title": "Przerwy powyżej 250 ms",
+      "title": "Gaps of 250 ms or more",
       "gridPos": {
         "x": 12,
         "y": 101,
         "w": 12,
         "h": 8
       },
-      "description": "Liczba raportów klienta z maksymalnym odstępem co najmniej 250 ms. Kilka raportów może opisywać tę samą pauzę.",
+      "description": "Client reports with a maximum gap of at least 250 ms. Multiple reports may describe the same pause.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3802,7 +3802,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Klatka obserwatora",
+          "legendFormat": "Observer frame",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3815,7 +3815,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Oczekiwanie na stan",
+          "legendFormat": "Waiting for state",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3841,14 +3841,14 @@
     {
       "id": 38,
       "type": "timeseries",
-      "title": "Walka i interakcje XEL",
+      "title": "Combat and XEL interactions",
       "gridPos": {
         "x": 0,
         "y": 109,
         "w": 12,
         "h": 8
       },
-      "description": "Odmowy są raportowane zbiorczo. Brak dopasowania celu przeszukania lub przerwanie interakcji może dać ten sam wpis. Odrzucenie nie identyfikuje konkretnego ciosu.",
+      "description": "Rejections are aggregated. An unmatched search target and an interrupted interaction can produce the same entry. A rejection cannot identify a specific hit.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3948,7 +3948,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieznana broń · gracz",
+          "legendFormat": "Unknown weapon · player",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3961,7 +3961,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieznana broń · pozostałe",
+          "legendFormat": "Unknown weapon · other",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3974,7 +3974,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieudana ponowna próba przeszukania",
+          "legendFormat": "Search retry failed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3987,7 +3987,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zablokowane wsiadanie",
+          "legendFormat": "Vehicle entry blocked",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4011,14 +4011,14 @@
     {
       "id": 39,
       "type": "timeseries",
-      "title": "Dostępność odczytów u klientów",
+      "title": "Client measurement availability",
       "gridPos": {
         "x": 12,
         "y": 109,
         "w": 12,
         "h": 8
       },
-      "description": "Ostatni odczyt w minucie. Sprawdzamy obecność potrzebnych funkcji. Powiązanie konkretnego auta może nadal być niedostępne.",
+      "description": "Last reading in the minute. The client checks whether the required functions exist. A particular vehicle may still lack a matching replica.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4118,7 +4118,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zgłoszeni",
+          "legendFormat": "Registered",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4131,7 +4131,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Wspólne auta",
+          "legendFormat": "Shared vehicles",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4144,7 +4144,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kierowcy",
+          "legendFormat": "Drivers",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4157,7 +4157,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kadr",
+          "legendFormat": "Field of view",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4181,7 +4181,7 @@
     {
       "id": 40,
       "type": "row",
-      "title": "07    /    Skuteczność korekt i obrażenia od pięści",
+      "title": "07    /    Correction outcomes and punch damage",
       "gridPos": {
         "x": 0,
         "y": 117,
@@ -4195,14 +4195,14 @@
     {
       "id": 41,
       "type": "timeseries",
-      "title": "Pierwszy impuls · wynik i powody pominięcia",
+      "title": "First impulse · outcome and reasons for skipping",
       "gridPos": {
         "x": 0,
         "y": 118,
         "w": 12,
         "h": 8
       },
-      "description": "Najczęstsze kody kick_gate w traffic_stall. Ograniczenia bezpieczeństwa mogą wstrzymać impuls. Pomijamy rzadsze kody, więc suma może być mniejsza od liczby zacięć.",
+      "description": "Most frequent kick_gate codes in traffic_stall. Safety checks can block an impulse. The total may fall below the stall count because rare codes are omitted.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4317,7 +4317,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Wysłany",
+          "legendFormat": "Sent",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4393,14 +4393,14 @@
     {
       "id": 42,
       "type": "timeseries",
-      "title": "Ruch auta po serii impulsów",
+      "title": "Vehicle movement after a burst of impulses",
       "gridPos": {
         "x": 12,
         "y": 118,
         "w": 12,
         "h": 8
       },
-      "description": "Porównanie gap_before_m i gap_after_m wewnątrz jednego traffic_burst_end. Zakończenia i początki mogą należeć do różnych minut lub zostać pominięte przez limit raportów.",
+      "description": "Compares gap_before_m and gap_after_m within one traffic_burst_end event. Starts and ends can fall in different minutes. Reporting limits can omit either event.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4485,7 +4485,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Serie zakończone",
+          "legendFormat": "Completed bursts",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4498,7 +4498,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Błąd zmalał",
+          "legendFormat": "Error decreased",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4511,7 +4511,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ruch <0,5 m i błąd wzrósł",
+          "legendFormat": "Moved <0.5 m and error increased",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4535,14 +4535,14 @@
     {
       "id": 43,
       "type": "timeseries",
-      "title": "Prędkość kopii na końcu korekty",
+      "title": "Replica speed at the end of a correction",
       "gridPos": {
         "x": 0,
         "y": 126,
         "w": 12,
         "h": 8
       },
-      "description": "Końcowy odczyt prędkości w vehicle_carry_end. Odczyt dotyczy jednej chwili i nie rozstrzyga o dalszym ruchu.",
+      "description": "Final speed reading in vehicle_carry_end. It captures a single instant and cannot predict subsequent movement.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4612,7 +4612,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Źródło ≥5 m/s",
+          "legendFormat": "Source ≥5 m/s",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4625,7 +4625,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "W tym kopia <1 m/s",
+          "legendFormat": "Of which replica <1 m/s",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4651,14 +4651,14 @@
     {
       "id": 44,
       "type": "timeseries",
-      "title": "Pięści · największy spadek HP",
+      "title": "Punches · largest HP drop",
       "gridPos": {
         "x": 12,
         "y": 126,
         "w": 12,
         "h": 8
       },
-      "description": "Maksymalna różnica między HP sprzed trafienia i minimum w krótkim oknie po nim. Tylko weapon=bare, bez nakładających się zdarzeń i pobliskiej odmowy. Pusta seria oznacza brak takiej próbki.",
+      "description": "Largest difference between pre-hit HP and the minimum shortly after the hit. Includes only weapon=bare samples without overlapping events or a nearby rejection. An empty series means no qualifying sample.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4713,7 +4713,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Utrata HP",
+          "legendFormat": "HP loss",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4739,7 +4739,7 @@
     {
       "id": 45,
       "type": "row",
-      "title": "08    /    Zacięcia aut NPC · ponowna kontrola kopii",
+      "title": "08    /    NPC vehicle stalls · replica rechecks",
       "gridPos": {
         "x": 0,
         "y": 134,
@@ -4753,14 +4753,14 @@
     {
       "id": 46,
       "type": "timeseries",
-      "title": "Czy kopia nadal pozostaje w tyle?",
+      "title": "Is the replica still lagging behind?",
       "gridPos": {
         "x": 0,
         "y": 135,
         "w": 12,
         "h": 8
       },
-      "description": "Pierwsza próbka wymaga ruchu u źródła, błędu ≥12 m i kopii <1 m/s w promieniu 80 m. Kolejna kontrola następuje po 1,1–1,95 s. Zmiana warunków nie gwarantuje pełnej zgodności. Wynik może przypaść w innej minucie. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "The first reading requires a moving source, an error of at least 12 m and a replica moving below 1 m/s within 80 m. The next check follows after 1.1–1.95 s. A change in conditions may still leave some error. Results can arrive in the next minute. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4845,7 +4845,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Ponowne kontrole",
+          "legendFormat": "Rechecks",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4858,7 +4858,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Utrzymany błąd",
+          "legendFormat": "Error persisted",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4871,7 +4871,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Kryteria ustąpiły",
+          "legendFormat": "Conditions cleared",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4895,14 +4895,14 @@
     {
       "id": 47,
       "type": "timeseries",
-      "title": "Kierowcy NPC · potwierdzenie obu klientów",
+      "title": "NPC drivers · confirmation from both clients",
       "gridPos": {
         "x": 12,
         "y": 135,
         "w": 12,
         "h": 8
       },
-      "description": "Tylko tymczasowi kierowcy uliczni po kolejnym zacięciu i przy błędzie co najmniej 24 m. Oba klienty muszą w ciągu 280 ms potwierdzić, że oba miejsca są poza kadrem. Brak potwierdzenia wstrzymuje działanie. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Applies only to temporary street drivers after another stall with an error of at least 24 m. Both clients must confirm within 280 ms that both positions are off screen. Without confirmation, the operation stops. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4972,7 +4972,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zapytania do pary",
+          "legendFormat": "Requests to both clients",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4985,7 +4985,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Potwierdzone",
+          "legendFormat": "Confirmed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5011,14 +5011,14 @@
     {
       "id": 48,
       "type": "timeseries",
-      "title": "Wycofanie kierowcy z ruchu",
+      "title": "Removing a driver from traffic",
       "gridPos": {
         "x": 0,
         "y": 143,
         "w": 12,
         "h": 8
       },
-      "description": "Wynik prośby o wycofanie tymczasowego kierowcy NPC. Nie mierzy odtworzenia auta ani jego pozycji na ekranie. Maksymalnie jedna próba co 45 s. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Result of a request to retire a temporary NPC driver. The result says nothing about whether the vehicle respawned or appeared on screen. At most one attempt every 45 s. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5088,7 +5088,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Silnik potwierdził",
+          "legendFormat": "Engine confirmed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5101,7 +5101,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odmowa lub błąd",
+          "legendFormat": "Rejected or failed",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5127,14 +5127,14 @@
     {
       "id": 49,
       "type": "timeseries",
-      "title": "Zacięcia i korekty w tej samej minucie",
+      "title": "Stalls and corrections in the same minute",
       "gridPos": {
         "x": 12,
         "y": 143,
         "w": 12,
         "h": 8
       },
-      "description": "Zestawienie niezależnych liczników dla całego serwera. Kilka zacięć może dotyczyć jednego auta. Wspólna minuta nie oznacza wspólnego obiektu. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Independent counters across the server. One vehicle may stall several times. Events in the same minute may involve different objects. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5219,7 +5219,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zacięcia ruchu",
+          "legendFormat": "Traffic stalls",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5232,7 +5232,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Korekty silnika",
+          "legendFormat": "Engine corrections",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5245,7 +5245,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Utrzymany błąd",
+          "legendFormat": "Error persisted",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5269,7 +5269,7 @@
     {
       "id": 50,
       "type": "row",
-      "title": "09    /    Celowanie i pięści · odczyty po stronie graczy",
+      "title": "09    /    Aiming and punches · client readings",
       "gridPos": {
         "x": 0,
         "y": 151,
@@ -5283,14 +5283,14 @@
     {
       "id": 51,
       "type": "timeseries",
-      "title": "Celowanie · drugi odczyt po 170 ms",
+      "title": "Aiming · second reading after 170 ms",
       "gridPos": {
         "x": 0,
         "y": 152,
         "w": 12,
         "h": 8
       },
-      "description": "Dwa odczyty u tego samego obserwatora. Zanik punktu może być normalnym zakończeniem celowania. Brak punktu w obu próbkach wymaga porównania z liczbą kontroli celowania w sekcji 01. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Two readings from the same observer. A disappearing point can mean the player stopped aiming. If both readings lack a point, compare the count with aim checks in section 01. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5375,7 +5375,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Punkt pojawił się",
+          "legendFormat": "Point appeared",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5388,7 +5388,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nadal brak punktu",
+          "legendFormat": "Point still missing",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5401,7 +5401,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Punkt zniknął",
+          "legendFormat": "Point disappeared",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5425,14 +5425,14 @@
     {
       "id": 52,
       "type": "timeseries",
-      "title": "Nagłe zmiany kierunku celowania",
+      "title": "Sudden changes in aim direction",
       "gridPos": {
         "x": 12,
         "y": 152,
         "w": 12,
         "h": 8
       },
-      "description": "Najkrótszy kąt między dwoma kierunkami do punktu celowania po około 170 ms. Nie mierzy obrotu modelu. Pierwsze odczyty pochodzą z 15-sekundowych raportów, a zmiany kierunku mogą dotrzeć później. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Smallest angle between aim directions sampled about 170 ms apart. Model rotation requires a separate check. Initial readings come from 15-second reports. Direction changes may arrive later. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5502,7 +5502,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zmiana ≥100°",
+          "legendFormat": "Change ≥100°",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5515,7 +5515,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Pierwsze odczyty",
+          "legendFormat": "Initial readings",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5541,14 +5541,14 @@
     {
       "id": 53,
       "type": "timeseries",
-      "title": "Pięści · wejście w walkę i reakcja gry",
+      "title": "Punches · attack input and game response",
       "gridPos": {
         "x": 0,
         "y": 160,
         "w": 12,
         "h": 8
       },
-      "description": "Odseparowane w czasie sygnały nieuzbrojonego ataku pieszo w strefie 0. Gra jest pytana o stan walki w chwili wejścia i po około 110 ms. To nie jest liczba wymierzonych ciosów. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Counts distinct unarmed attack inputs while on foot in zone 0. The game reports combat state at the time of input and about 110 ms later. The count can differ from the number of punches thrown. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5633,7 +5633,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Sygnały ataku",
+          "legendFormat": "Attack inputs",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5646,7 +5646,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Stan walki aktywny",
+          "legendFormat": "Combat active",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5659,7 +5659,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyt niedostępny",
+          "legendFormat": "Reading unavailable",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5683,14 +5683,14 @@
     {
       "id": 54,
       "type": "timeseries",
-      "title": "Pięści · dopasowanie do zdarzenia trafienia",
+      "title": "Punches · matching inputs to hit events",
       "gridPos": {
         "x": 12,
         "y": 160,
         "w": 12,
         "h": 8
       },
-      "description": "Jedno dopasowanie czasowe na sygnał ataku, także przeciw obiektowi. Brak obejmuje chybienia i opóźnienia. Zgłoszenie dużych obrażeń gracza można porównać ze spadkiem HP w sekcji 07. Brak podstaw do wyliczenia skuteczności ciosów. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "description": "Each attack input can match one event by time, including an event against an object. Misses and delays can leave inputs unmatched. Compare large PvP damage reports with HP loss in section 07. These counts cannot establish hit accuracy. Counted in the minute the report arrives. Repeated status readings are ignored. Restarts and missing data can leave gaps.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -5775,7 +5775,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zdarzenie w oknie",
+          "legendFormat": "Event within window",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5788,7 +5788,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Bez dopasowania",
+          "legendFormat": "No match",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5801,7 +5801,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Zgłoszono ≥100 obrażeń PvP",
+          "legendFormat": "PvP damage ≥100 reported",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -5833,9 +5833,9 @@
       "icon": "dashboard"
     },
     {
-      "title": "Diagnostyka 220",
+      "title": "Diagnostics 220",
       "type": "link",
-      "url": "/d/leonida-sync220/diagnostyka-220",
+      "url": "/d/leonida-sync220/diagnostics-220",
       "keepTime": true,
       "targetBlank": false,
       "icon": "dashboard"

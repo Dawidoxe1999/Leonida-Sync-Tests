@@ -650,20 +650,20 @@ register_command("sync",function(src,args)
         return
     end
     if op=="mark" and r then
-        if r.full then return say(src,"Zapis automatyczny trwa "..r.duration.." s.") end
-        if now()-r.t>39 then return say(src,"Za późno na pełne okno. Uruchom nową próbę.") end
+        if r.full then return say(src,"Automatic recording lasts "..r.duration.." s.") end
+        if now()-r.t>39 then return say(src,"Too late to capture the full window. Start a new test.") end
         mark(r)
-        return say(src,"Zapis do 5 s po znaczniku.")
+        return say(src,"Recording continues for up to 5 seconds after the marker.")
     end
-    if (op~="start" and op~="watch" and op~="watch40") or (#args~=3 and #args~=4) then return say(src,"/sync start ID1 ID2 [ID3] | watch lub watch40 ID1 ID2 [ID3] | mark | stop | status | /synctraffic [on|off]") end
-    if r then return say(src,"Trwa już próba.") end
+    if (op~="start" and op~="watch" and op~="watch40") or (#args~=3 and #args~=4) then return say(src,"/sync start ID1 ID2 [ID3] | watch or watch40 ID1 ID2 [ID3] | mark | stop | status | /synctraffic [on|off]") end
+    if r then return say(src,"A test is already running.") end
     serial+=1
     r={t=now(),rx={},full=op~="start",duration=op=="watch40" and 40 or 30,key=tostring(os.time()).."-"..serial,ids={},roles={},cars={},seq=0,
         rows={},head=0,n=0,hits=0,denies=0,omitted=0,owner=src}
     for i=2,#args do
         local id=tonumber(args[i])
         if not id or not (id>=1 and id<=4294967295) or id%1~=0 or r.roles[id] or not player(id) then
-            return say(src,"Podaj różne ID obecnych testerów.")
+            return say(src,"Enter a different ID for each connected tester.")
         end
         table.insert(r.ids,id)
         r.roles[id]=i-1
@@ -678,10 +678,10 @@ register_command("sync",function(src,args)
     print(tag(r).." start="..#r.ids.." hour="..number(w.hour).." minute="..number(w.minute)..
         " pace="..number(w.minute_ms).." weather="..tostring(w.weather or "-"))
     for i,id in r.ids do
-        notice(id,"Próba synchronizacji "..r.key..(r.full and " · "..r.duration.." s" or " · maks. 45 s"))
+        notice(id,"Sync test "..r.key..(r.full and " · "..r.duration.." s" or " · up to 45 s"))
         net.emit(id,"lrp:sync:begin",r.key,id,r.ids[i==1 and 2 or 1])
     end
-    if r.full then return say(src,"Zapis automatyczny rozpoczęty.") end
-    say(src,"Po 10–39 s oznacz zdarzenie przez /sync mark.")
+    if r.full then return say(src,"Automatic recording started.") end
+    say(src,"After 10–39 seconds, use /sync mark to flag the event.")
 end)
 on("resource_stopping",function() if round then finish(round,"shutdown") end end)

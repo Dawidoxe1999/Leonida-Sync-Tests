@@ -3830,7 +3830,7 @@
     {
       "id": 48,
       "type": "row",
-      "title": "07    /    Synchronizacja · auta, piesi i gracze",
+      "title": "07    /    Synchronization · vehicles, pedestrians and players",
       "gridPos": {
         "x": 0,
         "y": 94,
@@ -3844,14 +3844,14 @@
     {
       "id": 49,
       "type": "timeseries",
-      "title": "Auta NPC · różnice pozycji",
+      "title": "NPC vehicles · position differences",
       "gridPos": {
         "x": 0,
         "y": 95,
         "w": 12,
         "h": 8
       },
-      "description": "Maksimum w minucie. Odczyt kopii mierzy odległość poziomą od odcinka między dwiema próbkami właściciela. Korekta silnika pochodzi z vehicle_recover. Oba pomiary mogą dotyczyć różnych aut. Brak danych zostawia przerwę.",
+      "description": "Peak values per minute. Replica deviation measures the horizontal distance to the line segment between two owner samples. The engine reports the pre-correction distance in vehicle_recover. The two measurements may refer to different vehicles. Gaps indicate missing data.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -3921,7 +3921,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyt kopii",
+          "legendFormat": "Replica deviation",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3934,7 +3934,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Przed korektą silnika",
+          "legendFormat": "Before engine correction",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -3959,14 +3959,14 @@
     {
       "id": 50,
       "type": "timeseries",
-      "title": "Bliskie rejestracje · w kadrze",
+      "title": "Nearby spawns · in view",
       "gridPos": {
         "x": 12,
         "y": 95,
         "w": 12,
         "h": 8
       },
-      "description": "Liczba odczytów w kadrze po rejestracji blisko innego gracza. Przy aucie sprawdzamy kopię, przy pieszym punkt z serwera. Przeszkoda może zasłaniać obiekt. Wynik nie określa pierwszej wyrenderowanej klatki.",
+      "description": "In-view samples taken after an entity registers near another player. The check uses the vehicle replica or the pedestrian position reported by the server. Obstacles can obscure the entity. The sample cannot identify the first rendered frame.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4036,7 +4036,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Auta do 18 m",
+          "legendFormat": "Vehicles within 18 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4049,7 +4049,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Miejsca pieszych do 10 m",
+          "legendFormat": "Pedestrian locations within 10 m",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4074,14 +4074,14 @@
     {
       "id": 51,
       "type": "timeseries",
-      "title": "Celowanie · punkt u obserwatora",
+      "title": "Aiming · observer’s view",
       "gridPos": {
         "x": 0,
         "y": 103,
         "w": 12,
         "h": 8
       },
-      "description": "Próbki po dwóch odczytach celowania w odstępie pół sekundy, dla obserwatora do 35 m na zbliżonej wysokości. Odczyty obejmują odpowiedzi z punktem i bez niego. Nieczytelne pokazano osobno.",
+      "description": "The observer must be within 35 m at a similar elevation. The client checks aim twice, half a second apart. Readings include responses with and without an aim point. Unreadable samples appear separately.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4166,7 +4166,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Odczyty",
+          "legendFormat": "Readings",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4179,7 +4179,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Brak punktu",
+          "legendFormat": "Missing aim point",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4192,7 +4192,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Nieczytelne",
+          "legendFormat": "Unreadable",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4215,14 +4215,14 @@
     {
       "id": 52,
       "type": "timeseries",
-      "title": "Uszkodzenia · różnice między siedzeniami",
+      "title": "Damage · driver and passenger discrepancies",
       "gridPos": {
         "x": 12,
         "y": 103,
         "w": 12,
         "h": 8
       },
-      "description": "Próbki kierowcy i pasażera różne dwukrotnie na tym samym elemencie lub o ≥8 punktów procentowych stanu nadwozia. Jedno uszkodzenie może wystąpić w kilku odczytach. Zmiana właściciela resetuje parę.",
+      "description": "The driver and passenger disagree twice on the same part or report body health values at least 8 percentage points apart. The same damage may appear in multiple readings. An ownership change resets the pair.",
       "datasource": {
         "type": "prometheus",
         "uid": "leonida-prom"
@@ -4307,7 +4307,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Szyby",
+          "legendFormat": "Windows",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4320,7 +4320,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Drzwi",
+          "legendFormat": "Doors",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4333,7 +4333,7 @@
             "type": "prometheus",
             "uid": "leonida-prom"
           },
-          "legendFormat": "Karoseria",
+          "legendFormat": "Body",
           "editorMode": "code",
           "instant": false,
           "range": true,
@@ -4356,17 +4356,17 @@
   ],
   "links": [
     {
-      "title": "Synchronizacja",
+      "title": "Synchronization",
       "type": "link",
-      "url": "/d/leonida-sync/synchronizacja",
+      "url": "/d/leonida-sync/synchronization",
       "keepTime": true,
       "targetBlank": false,
       "icon": "dashboard"
     },
     {
-      "title": "Diagnostyka 220",
+      "title": "Diagnostics 220",
       "type": "link",
-      "url": "/d/leonida-sync220/diagnostyka-220",
+      "url": "/d/leonida-sync220/diagnostics-220",
       "keepTime": true,
       "targetBlank": false,
       "icon": "dashboard"

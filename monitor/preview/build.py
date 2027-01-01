@@ -14,37 +14,37 @@ assert patched.count('if ingest(b, m[2])')==1
 
 def preview(d):
     d.panels.clear()
-    d.guide("Synchronizacja kopii · pomiary eksperymentalne",
-      "Okna minutowe sumują obserwacje klientów. Brak danych oznacza brak pełnego raportu. "
-      "Jedna postać widoczna u kilku graczy daje kilka obserwacji. Pomiar w kadrze wymaga potwierdzenia widoczności i położenia na ekranie. "
-      "Nie potwierdza narysowania klatki ani braku przeszkód.")
+    d.guide("Replica synchronization · experimental measurements",
+      "Each one-minute window sums client observations. Missing data indicate that no complete report arrived. "
+      "Several players can observe the same character. An in-view sample requires confirmation of visibility and screen position. "
+      "It cannot confirm that the game rendered a frame or that the view was unobstructed.")
     def chart(title,x,y,stem,items,note):
         palette=[d.aqua,d.blue,d.amber,d.pink,d.violet,d.muted]
         d.chart(title,x,y,12,[(label,"leonida_sync_"+stem+"_"+key,palette[j]) for j,(label,key) in enumerate(items)],note)
-    for i,(stem,name) in enumerate([("first_car","Auta"),("first_ped","Piesi")]):
+    for i,(stem,name) in enumerate([("first_car","Vehicles"),("first_ped","Pedestrians")]):
         x=i*12
-        chart(name+" · pierwsza obserwacja w kadrze",x,4,stem,[
-            ("Do 5 m","near5"),("5–10 m","from5to10"),("10–20 m","from10to20"),
-            ("Ponad 20 m","over20"),("Brak pozycji","unlocated")],
-            "Rozłączne zakresy. Do czterech kopii na klatkę łącznie. Pierwsza próbka może być późniejsza niż moment pojawienia się w kadrze.")
-        chart(name+" · gotowość kolizji w pierwszej obserwacji",x,12,stem,[
-            ("Załadowana","ready"),("Brak odczytu","unknown"),("Niezaładowana","late")],
-            "Stan kolizji terenu wokół obiektu w pierwszej próbce w kadrze. Brak odczytu jest osobną kategorią.")
-        chart(name+" · czas do pierwszej obserwacji",x,20,stem,[
-            ("Poniżej 250 ms","under250"),("250–999 ms","under1000"),("1–3 s","under3000"),("Od 3 s","over3000")],
-            "Od przyjęcia lokalnego kandydata. Obejmuje czas poza kadrem, więc nie mierzy samej sieci.")
-        chart(name+" · etapy tworzenia kopii",x,28,stem,[
-            ("Kandydat","admit"),("Przypisanie","bound"),("W kadrze","screen"),("Kolizja","coll"),("Limit śledzenia","cap")],
-            "Etapy mogą wypaść w różnych minutach. Limit pokazuje liczbę raportów z przekroczeniem 256 śledzonych obiektów.")
-    chart("Zamachy · rozpoznany cel",0,36,"npc",[
-        ("Gracz","peer"),("Wspólny NPC","npc"),("Nieaktualny","stale"),("Brak mapowania","unknown"),("Bez celu","empty")],
-        "Wizualne sygnały zamachu po stronie wykonującego. Identyfikator NPC pozostaje lokalny.")
-    chart("Ciosy · odczyt u właściciela NPC",12,36,"npc",[
-        ("Zgłoszone","proposed"),("Spadek HP","hp_drop"),("Bez spadku","no_drop"),
-        ("Brak odczytu","unread"),("Błąd wywołania","call_failed"),("NPC niedostępny","absent")],
-        "Zgłoszenia obserwatora i wyniki klienta sterującego ulicznym NPC nie są parowane. Odczyt HP następuje od razu. Nie obliczaj z tych liczb skuteczności ciosów.")
-    model=dict(d.dashboard,panels=d.panels,title="Leonida RP · diagnostyka kopii (wersja lokalna)",uid="leonida-replica-lab",links=[],version=1,
-               description="Pomiary klienta eksperymentalnego. Piesi, pojazdy i walka wręcz.")
+        chart(name+" · first in-view observation",x,4,stem,[
+            ("Up to 5 m","near5"),("5–10 m","from5to10"),("10–20 m","from10to20"),
+            ("Over 20 m","over20"),("Position unavailable","unlocated")],
+            "Distance ranges are mutually exclusive. The client checks up to four replicas per frame in total. The first sample may come after the replica enters view.")
+        chart(name+" · collision readiness at first observation",x,12,stem,[
+            ("Loaded","ready"),("Unreadable","unknown"),("Unloaded","late")],
+            "Terrain collision data around the object at the first in-view sample. Unavailable readings form a separate category.")
+        chart(name+" · time to first observation",x,20,stem,[
+            ("Under 250 ms","under250"),("250–999 ms","under1000"),("1–3 s","under3000"),("3 s or more","over3000")],
+            "Time since the local client accepted the candidate. This includes time off screen, so network latency explains only part of the delay.")
+        chart(name+" · replica creation stages",x,28,stem,[
+            ("Candidate","admit"),("Bound","bound"),("In view","screen"),("Collision","coll"),("Tracking limit","cap")],
+            "Stages may fall in different minutes. The limit series counts reports that exceeded the cap of 256 tracked objects.")
+    chart("Swings · target classification",0,36,"npc",[
+        ("Player","peer"),("Shared NPC","npc"),("Stale","stale"),("No mapping","unknown"),("No target","empty")],
+        "Visual swing cues on the attacking client. The NPC identifier stays local.")
+    chart("Hits · NPC owner readings",12,36,"npc",[
+        ("Reported","proposed"),("HP dropped","hp_drop"),("No HP loss","no_drop"),
+        ("Unreadable","unread"),("Call failed","call_failed"),("NPC unavailable","absent")],
+        "Observer reports and outcomes from the client controlling the street NPC are independent. The client reads HP immediately. These counts cannot establish hit accuracy.")
+    model=dict(d.dashboard,panels=d.panels,title="Leonida RP · replica diagnostics (local preview)",uid="leonida-replica-lab",links=[],version=1,
+               description="Experimental client measurements for pedestrians, vehicles and melee combat.")
     (ROOT/'leonida-replica-lab.json').write_text(json.dumps(model,ensure_ascii=False,indent=2),encoding='utf-8')
 
 with tempfile.TemporaryDirectory() as tmp:

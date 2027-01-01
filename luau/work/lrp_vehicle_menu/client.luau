@@ -77,8 +77,8 @@ local function toggle()
     if vehicle then close() return end
     if (input.overlay_busy and input.overlay_busy()) then return end
     vehicle = driver()
-    if not vehicle then print("O: brak kierowcy") return end
-    print("O: otwieram menu")
+    if not vehicle then print("[O] You must be the driver.") return end
+    print("[O] Opening the vehicle menu.")
     session += 1
     pending, previous = {},nil
     update()
@@ -159,5 +159,5 @@ set_interval(100,function()
     maintain()
     if vehicle and now()*1000-last > 800 and not IsNuiFocused() then close() else update() end
 end)
-print("Menu pojazdu gotowe [O]")
+print("Vehicle menu ready [O]")
 

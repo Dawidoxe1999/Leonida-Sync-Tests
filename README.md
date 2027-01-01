@@ -1,57 +1,67 @@
-# Leonida RP i FasterMP · testy synchronizacji
+# Leonida RP and FasterMP synchronization tests
 
-Wydanie z 2 stycznia 2027. Do pierwszego uruchomienia wystarczy Windows x64 i Python 3.11 lub nowszy dostępny jako `python`. Sprawdzone na Pythonie 3.12.10. Rozpakuj cały ZIP, otwórz folder i uruchom **START.cmd** albo w terminalu wykonaj poniższe polecenie.
+This suite tests how clients and the server handle traffic, vehicle damage, aiming, melee combat and delayed updates. It includes a Luau test harness, replay data, a simulation with 32 clients, Python monitoring tests, Grafana dashboards and patches for testing the FasterMP engine in Rust.
+
+[Getting started](#getting-started) · [Extending the suite](EXTENDING.md) · [Rust tests](#rust-tests) · [Data and limitations](#data-and-limitations)
+
+## Getting started
+
+Use Windows x64 with Python 3.11 or later available as `python`. The January 2, 2027 release was tested with Python 3.12.10. Clone the repository or extract the entire ZIP. Open the project folder and double-click **START.cmd** or run the following command.
 
 ```powershell
 python run.py
 ```
 
-Zestaw domyślny korzysta z biblioteki standardowej Pythona. Działa bez instalowania pakietów przez pip, bez gry, konta serwera i dostępu do sieci. Narzędzia Luau dla Windows są w `bin`. Własne `luau` i `luau-compile` można wskazać przez zmienną `LUAU_BIN` z katalogiem programów. Na innych systemach potrzebne są lokalne wersje tych narzędzi. Wybierz zwykły tryb Pythona z włączonymi asercjami.
+The default suite runs offline with the Python standard library and the Windows Luau tools in `bin`. It requires no game installation, server account or additional Python packages. Keep Python assertions enabled. To use your own Luau tools, set `LUAU_BIN` to the directory containing `luau` and `luau-compile`. On other operating systems, provide native versions of both tools.
 
-**[Jak rozszerzać testy](ROZSZERZANIE.md)** zawiera gotowy przykład czterech wariantów opóźnienia, opis atrap, diagnostykę błędów i instrukcje dla Rust, replay oraz monitora. Dwa działające przykłady sprawdzania uprawnień znajdziesz w [test_permissions.py](luau/extensions/test_permissions.py).
+A successful default run prints `Luau: 91/91 passed`, two `PASS` lines from the client simulation and replay checks, `Ran 29 tests` with one optional service check skipped, and `Ran 3 tests` for the preview. The process exits with code 0 on success. To save a report in PowerShell, run `python run.py *> results.txt` and check `$LASTEXITCODE`.
 
-## Co można uruchomić
+## Commands
 
-| Polecenie | Zakres |
+| Command | What it runs |
 |---|---|
-| `python run.py` | Wszystkie poniższe testy offline Luau, flow, monitor i preview |
-| `python run.py --list` | Lista zarejestrowanych scenariuszy Luau |
-| `python run.py luau --filter "final recheck"` | Kontrole tuż przed wykonaniem operacji na obiekcie |
-| `python run.py luau` | 89 pierwotnych scenariuszy i dwa przykłady rozszerzeń. Ruch, celowanie, walka wręcz, gesty, tablice, części pojazdów, menu i uprawnienia |
-| `python run.py flow` | 32 symulowanych klientów, dwa skrypty serwerowe, parser metryk i osobny test danych archiwalnych |
-| `python run.py monitor` | 28 testów parsera, metryk, pulpitów i raportów 220. Jedna dodatkowa próba z działającymi usługami jest pomijana |
-| `python run.py preview` | Trzy testy eksperymentalnych raportów NPC i widoczności. Panel obejmuje 10 wykresów i 45 serii |
-| `python run.py promql` | 73 wyrażenia na danych przykładowych. Wymaga programu `promtool` w PATH lub ścieżki w zmiennej `PROMTOOL` |
-| `python run.py live` | Opcjonalny odczyt lokalnej Grafany na porcie 3030 i Prometheusa na 9090. Wymaga już działającego monitora Leonidy i załadowanych pulpitów |
+| `python run.py` | All four offline suites listed below |
+| `python run.py luau` | 89 original scenarios and two extension examples covering traffic, aiming, melee, gestures, plates, vehicle parts, menus and permissions |
+| `python run.py flow` | 32 simulated clients, two server scripts, the metrics parser and an independent check of archived event counts |
+| `python run.py monitor` | 28 offline checks of the parser, metrics, dashboards and format 220 reports. The live service check is skipped |
+| `python run.py preview` | Three checks of experimental NPC and visibility reports, covering 10 charts and 45 series |
+| `python run.py --list` | Names of registered Luau scenarios |
+| `python run.py luau --filter "final recheck"` | Checks performed immediately before acting on an object |
+| `python run.py promql` | 73 PromQL expressions against sample data. Put `promtool` on PATH or set `PROMTOOL` to the executable path |
+| `python run.py live` | Optional read-only checks against local Grafana on port 3030 and Prometheus on port 9090. Requires a running Leonida monitor with the matching English dashboards loaded |
 
-Kod wyjścia 0 oznacza powodzenie wybranego zestawu. W domyślnym przebiegu oczekuj `Luau: 91/91 passed`, dwóch wierszy PASS z flow, `Ran 29 tests` z jednym pominięciem i `Ran 3 tests` dla preview. Wynik pojedynczego testu Luau zobaczysz w terminalu. Do zapisania raportu w PowerShell użyj `python run.py *> wynik.txt` i sprawdź `$LASTEXITCODE`.
+To write your first test, see the [extension guide](EXTENDING.md). It walks through four response delays, shows how to inspect a failing case and explains how to extend Rust, replay and monitoring coverage. The [permission examples](luau/extensions/test_permissions.py) already run as part of the default suite.
 
-## Testy silnika Rust
+## Rust tests
 
-Kod naszych zmian i testów znajduje się w `rust/*.patch` oraz `rust/npc_wire.rs`. Łatki zawierają też funkcje, których zachowanie jest sprawdzane. Potrzebujesz własnej kopii repozytorium [FasterMP](https://git.fastermp.app/FasterMP/FasterMP), Git, toolchainu wskazanego przez `rust-toolchain.toml` i narzędzi Visual Studio C++ dla Windows x64. Główna baza to Rust 1.98.1 i rewizja `f79d0d65812ca735cf321d5f7470335db66039d4`. Podana rewizja musi być dostępna w lokalnej historii. Pierwsze uruchomienie Cargo może pobrać zależności.
+The engine tests and the code they exercise are in [rust](rust/). You need your own local clone of [FasterMP](https://git.fastermp.app/FasterMP/FasterMP), Git, the toolchain specified by `rust-toolchain.toml` and the Visual Studio C++ build tools for Windows x64. The main test profile uses Rust 1.98.1 and commit `f79d0d65812ca735cf321d5f7470335db66039d4`. Your repository must contain the selected commit. Cargo may download dependencies on its first run.
 
-Z głównego folderu paczki uruchom poniższe polecenia. Zamień `..\FasterMP` na ścieżkę do swojego repozytorium. Katalog wynikowy musi być nowy. Skrypt pobiera pliki ze wskazanego lokalnego commitu przez `git archive`, tworzy oddzielny katalog i nakłada w nim łatki. Zmiany robocze i historia oryginalnego repozytorium pozostają na miejscu.
+From the root of this suite, replace `..\FasterMP` with the path to your clone. Choose a new output directory for each profile.
 
 ```powershell
 python rust/prepare.py ..\FasterMP ..\test-core core
 python run.py rust --tree ..\test-core
 ```
 
-Po przygotowaniu drzewa można wielokrotnie powtarzać drugie polecenie. Przy lokalnym cache dodaj `--offline`. Profil core sprawdza 31 przypadków klienta i pięć przypadków prototypu NPC. Generuje też tymczasowy raport 220 i przekazuje go do testów monitora. Samodzielne uruchomienie monitora korzysta z zapisanego raportu `monitor/fixture-220.json`.
+The preparation script uses `git archive` to extract the pinned commit, initializes a separate Git repository and applies the patches there. Your original working tree and history stay untouched. Repeat the second command to rerun tests. Add `--offline` if Cargo already has all dependencies cached.
 
-| Profil | Baza | Co sprawdza |
+The core profile runs 31 client tests and five NPC prototype tests. It also generates a temporary format 220 report for the Python monitor tests. Running the monitor on its own uses [the saved Rust fixture](monitor/fixture-220.json).
+
+| Profile | Base commit | Coverage |
 |---|---|---|
-| `core` | f79d0d65 | 7 wcześniejszych testów sync214, 9 regresji ruchu, celowania i walki, 9 testów ponawiania operacji, 6 diagnostyki i 5 prototypu NPC |
-| `lab` | f79d0d65 | 7 eksperymentów z pierwszym widokiem, maską wyposażenia i walką NPC |
-| `audit` | f79d0d65 | 7 prób dokumentujących zachowanie pierwotnego kodu. Udane odtworzenie usterki może dać zielony wynik |
-| `red` | f79d0d65 | Wcześniejszy zestaw 8 prób bez naprawy. W przebiegu odniesienia 5 wykryło błąd i 3 przeszły. Oczekiwany kod wyjścia jest niezerowy. Sprawdź nazwy nieudanych asercji, aby odróżnić je od błędu kompilacji |
-| `compat` | f68abb7f | 9 regresji na wcześniejszym drzewie źródeł związanym z wersją 219 |
-| `legacy` | 07609687 | 9 starszych regresji z etapu 9 |
-| `base` | f79d0d65 | Czysta baza do porównań, uruchamiana bezpośrednio przez Cargo |
+| `core` | f79d0d65 | 7 sync214 cases, 9 traffic, aiming and melee regressions, 9 recovery checks, 6 diagnostics checks and 5 NPC prototype cases |
+| `lab` | f79d0d65 | 7 experiments covering first visibility, equipment masks and NPC combat |
+| `audit` | f79d0d65 | 7 checks that document the original behavior. A passing test may confirm that a bug was reproduced |
+| `red` | f79d0d65 | 8 earlier checks against the unfixed code. The reference run had 5 failures and 3 passes. Expect a nonzero exit code and check the failing assertions to rule out a build error |
+| `compat` | f68abb7f | 9 regressions on an earlier source tree associated with build 219 |
+| `legacy` | 07609687 | 9 regressions from the earlier stage 9 suite |
+| `base` | f79d0d65 | Unmodified source for comparison. Run Cargo directly in the extracted directory |
 
-Każdy profil przygotuj w osobnym katalogu. Dla przykładu wykonaj `python rust/prepare.py ..\FasterMP ..\test-lab lab` i `python run.py rust --tree ..\test-lab --profile lab`. Profil red jest starszy o jeden przypadek od aktualnego zestawu recovery. Dla ścisłego porównania przed i po wybierz te same nazwy testów.
+For example, prepare the lab with `python rust/prepare.py ..\FasterMP ..\test-lab lab` and run `python run.py rust --tree ..\test-lab --profile lab`. The red profile predates one of the nine recovery tests. Use matching test names when comparing the original and fixed behavior.
 
-Pełne kontrole projektu są dostępne w przygotowanym drzewie. Polecenia wykonaj z jego katalogu głównego.
+### Full project checks
+
+Run these commands from the root of a prepared FasterMP tree.
 
 ```powershell
 cargo test --locked --no-fail-fast -p larp-net -p sixm-script -p sixm-server -p sixm -- --test-threads=6
@@ -59,13 +69,19 @@ python tools/check_docs.py
 cargo build --locked --release -p sixm-server -p sixm -p sixm-host
 ```
 
-Jeżeli pojedynczy test czasowy zawiedzie pod obciążeniem, powtórz go z pełną nazwą, właściwym pakietem oraz `-- --exact --test-threads=1`. Zapisz wyniki obu uruchomień.
+If a timing-sensitive test fails under load, rerun it in its own package using the full test name and `-- --exact --test-threads=1`. Record both results.
 
-## Dane i zakres
+## Data and limitations
 
-- `luau/work` zawiera źródła używane w symulacji etapu 8 dla FasterMP 216 oraz zależności menu i napraw. `luau/base` przechowuje wcześniejszy wariant ruchu. Są to pliki do testów. W paczce nie ma instalatora serwera.
-- Trzy ślady replay zawierają 1139, 638 i 795 zdarzeń. Zachowano względne czasy, relacje między obiektami, parametry ruchu i kolejność. Identyfikatory obiektów zastąpiono lokalną numeracją. Nie ma surowych dzienników, danych logowania, baz graczy ani narzędzi dostępu do VPS.
-- `monitor` zawiera kod parsera, lokalny stan kolektora i przykładowe pulpity. Pominięto transport SSH oraz usługę sieciową. `preview` działa oddzielnie. Prototyp NPC nie rejestruje pakietu w działającej grze.
-- Symulacje sprawdzają logikę i raporty. Widoczność w grze, płynność animacji i zachowanie na realnym połączeniu wymagają osobnej próby z dwoma graczami.
-- `SHA256SUMS` pozwala sprawdzić pliki po rozpakowaniu przed własnymi zmianami. `bin/LICENSE` zawiera informację MIT dla Luau i Lua, `luau/work/LICENSE` i `LICENSE.GPL` dotyczą XEL, a `rust/LICENSE` zawiera GPLv3 dla kodu FasterMP. Zachowaj nagłówki autorów i dołączone informacje o licencjach przy dalszym udostępnianiu.
+- [Luau sources](luau/work/) include the stage 8 simulation for FasterMP 216 and the vehicle menu and repair dependencies. [The baseline](luau/base/) contains the earlier traffic implementation. These files are intended for testing. The suite includes no server installer.
+- The [three replay traces](luau/data/) contain 1,139, 638 and 795 events. They preserve relative timing, object relationships, movement parameters and event order. Object IDs are local to each trace. The package excludes raw logs, credentials, player databases and VPS access tools.
+- [Monitoring](monitor/) includes the parser, local collector state and dashboard definitions. SSH transport and the network service are excluded. [Preview tests](monitor/preview/) run separately. The NPC prototype does not register a packet in the running game.
+- Simulations check logic and reporting. Assess visibility, animation smoothness and live network behavior separately [with two players](EXTENDING.md#two-player-check).
 
+## Integrity and licenses
+
+[SHA256SUMS](SHA256SUMS) lists the checksums of the distributed files before local changes. Keep the original credits and license notices when redistributing the suite.
+
+- [Luau and Lua MIT notice](bin/LICENSE)
+- [XEL LGPLv3](luau/work/LICENSE) and [accompanying GPLv3](luau/work/LICENSE.GPL)
+- [FasterMP GPLv3](rust/LICENSE)
