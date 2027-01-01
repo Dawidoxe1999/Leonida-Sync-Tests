@@ -1,0 +1,1035 @@
+{
+  "rule_files": [],
+  "evaluation_interval": "1m",
+  "tests": [
+    {
+      "interval": "1m",
+      "input_series": [
+        {
+          "series": "leonida_sync220_status{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_reports{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_final{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_host_reports{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_unknown_host{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_seconds{}",
+          "values": "60"
+        },
+        {
+          "series": "leonida_sync220_foot_samples{}",
+          "values": "2000"
+        },
+        {
+          "series": "leonida_sync220_foot_stale{}",
+          "values": "400"
+        },
+        {
+          "series": "leonida_sync220_idle_samples{}",
+          "values": "1200"
+        },
+        {
+          "series": "leonida_sync220_idle_stale{}",
+          "values": "1000"
+        },
+        {
+          "series": "leonida_sync220_vehicle_samples{}",
+          "values": "600"
+        },
+        {
+          "series": "leonida_sync220_vehicle_stale{}",
+          "values": "30"
+        },
+        {
+          "series": "leonida_sync220_inactive{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_unclassified{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_gap_running{}",
+          "values": "3"
+        },
+        {
+          "series": "leonida_sync220_gap_max_ms{}",
+          "values": "2100"
+        },
+        {
+          "series": "leonida_sync220_gap_loading{}",
+          "values": "2"
+        },
+        {
+          "series": "leonida_sync220_gap_stopped{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_gap_unknown{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_frames_running{}",
+          "values": "10000"
+        },
+        {
+          "series": "leonida_sync220_frames_loading{}",
+          "values": "10"
+        },
+        {
+          "series": "leonida_sync220_frames_other{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_sender_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_sender_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_sender_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_ingress_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_ingress_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_ingress_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_host_queue_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_host_queue_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_host_queue_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_command_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_command_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_command_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_client_queue_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_client_queue_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_client_queue_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_render_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_render_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_render_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_rtt_samples{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_rtt_mean_ms{}",
+          "values": "50.0"
+        },
+        {
+          "series": "leonida_sync220_rtt_max_ms{}",
+          "values": "70"
+        },
+        {
+          "series": "leonida_sync220_car_missing{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_car_model_mismatch{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_seat_unread{}",
+          "values": "5"
+        },
+        {
+          "series": "leonida_sync220_car_occupied{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_car_empty{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_confirmed{}",
+          "values": "17"
+        },
+        {
+          "series": "leonida_sync220_car_owner_change{}",
+          "values": "2"
+        },
+        {
+          "series": "leonida_sync220_car_epoch_change{}",
+          "values": "2"
+        },
+        {
+          "series": "leonida_sync220_car_epoch_mismatch{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync220_car_model_pending{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_collision_pending{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_car_stream_pending{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_entry_animation{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_ambiguous{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_driver_wait{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_car_passenger_wait{}",
+          "values": "0"
+        },
+        {
+          "series": "leonida_sync220_age_seconds{}",
+          "values": "4"
+        },
+        {
+          "series": "leonida_sync220_end_seconds{}",
+          "values": "120"
+        },
+        {
+          "series": "leonida_build{}",
+          "values": "219"
+        },
+        {
+          "series": "leonida_players_online{}",
+          "values": "2"
+        },
+        {
+          "series": "leonida_sync_frame250{}",
+          "values": "2"
+        },
+        {
+          "series": "leonida_sync_wait250{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync_trace_p95_peak{}",
+          "values": "12.25"
+        },
+        {
+          "series": "leonida_sync_target_p95_peak{}",
+          "values": "0.25"
+        },
+        {
+          "series": "leonida_sync_aim{}",
+          "values": "15"
+        },
+        {
+          "series": "leonida_sync_missing{}",
+          "values": "3"
+        },
+        {
+          "series": "leonida_sync_action_aimturn{}",
+          "values": "1"
+        },
+        {
+          "series": "leonida_sync_action_attempt{}",
+          "values": "12"
+        },
+        {
+          "series": "leonida_sync_action_paired{}",
+          "values": "10"
+        },
+        {
+          "series": "leonida_sync_action_noimpact{}",
+          "values": "2"
+        }
+      ],
+      "promql_expr_test": [
+        {
+          "expr": "leonida_sync220_status",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_status{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_reports",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_reports{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_final",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_final{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_host_reports",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_host_reports{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_build",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_build{}",
+              "value": 219
+            }
+          ]
+        },
+        {
+          "expr": "leonida_players_online",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_players_online{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_frame250",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_frame250{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_wait250",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_wait250{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_trace_p95_peak",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_trace_p95_peak{}",
+              "value": 12.25
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_target_p95_peak",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_target_p95_peak{}",
+              "value": 0.25
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_aim",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_aim{}",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_missing",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_missing{}",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_action_aimturn",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_action_aimturn{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_action_attempt",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_action_attempt{}",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_action_paired",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_action_paired{}",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync_action_noimpact",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync_action_noimpact{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "100 * leonida_sync220_foot_stale / (leonida_sync220_foot_samples > 0)",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 20
+            }
+          ]
+        },
+        {
+          "expr": "100 * leonida_sync220_vehicle_stale / (leonida_sync220_vehicle_samples > 0)",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "expr": "100 * leonida_sync220_idle_stale / (leonida_sync220_idle_samples > 0)",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "{}",
+              "value": 83.33333333333333
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_foot_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_foot_samples{}",
+              "value": 2000
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_vehicle_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_vehicle_samples{}",
+              "value": 600
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_idle_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_idle_samples{}",
+              "value": 1200
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_inactive",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_inactive{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_unclassified",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_unclassified{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_gap_running",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_gap_running{}",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_gap_loading",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_gap_loading{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_gap_stopped",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_gap_stopped{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_gap_unknown",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_gap_unknown{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_gap_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_gap_max_ms{}",
+              "value": 2100
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_frames_running",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_frames_running{}",
+              "value": 10000
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_frames_loading",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_frames_loading{}",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_frames_other",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_frames_other{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_reports",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_reports{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_host_reports",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_host_reports{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_unknown_host",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_unknown_host{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_final",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_final{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_sender_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_sender_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_ingress_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_ingress_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_sender_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_sender_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_ingress_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_ingress_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_host_queue_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_host_queue_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_command_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_command_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_client_queue_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_client_queue_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_host_queue_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_host_queue_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_command_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_command_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_client_queue_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_client_queue_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_render_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_render_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_rtt_mean_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_rtt_mean_ms{}",
+              "value": 50.0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_render_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_render_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_rtt_max_ms",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_rtt_max_ms{}",
+              "value": 70
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_sender_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_sender_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_ingress_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_ingress_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_host_queue_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_host_queue_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_command_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_command_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_client_queue_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_client_queue_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_render_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_render_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_rtt_samples",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_rtt_samples{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_missing",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_missing{}",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_ambiguous",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_ambiguous{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_model_mismatch",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_model_mismatch{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_model_pending",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_model_pending{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_collision_pending",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_collision_pending{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_stream_pending",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_stream_pending{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_seat_unread",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_seat_unread{}",
+              "value": 5
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_occupied",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_occupied{}",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_empty",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_empty{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_confirmed",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_confirmed{}",
+              "value": 17
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_driver_wait",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_driver_wait{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_passenger_wait",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_passenger_wait{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_entry_animation",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_entry_animation{}",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_owner_change",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_owner_change{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_epoch_change",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_epoch_change{}",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "expr": "leonida_sync220_car_epoch_mismatch",
+          "eval_time": "0m",
+          "exp_samples": [
+            {
+              "labels": "leonida_sync220_car_epoch_mismatch{}",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

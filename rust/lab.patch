@@ -1,0 +1,1000 @@
+diff --git a/mods/sixm/src/combat.rs b/mods/sixm/src/combat.rs
+index 3b48dcf..5129992 100644
+--- a/mods/sixm/src/combat.rs
++++ b/mods/sixm/src/combat.rs
+@@ -32,6 +32,7 @@ use larp_net::{Client, EntityRef, Event, Impact, View, World};
+ 
+ use crate::{puppets, world};
+ #[path = "fight_kind.rs"] mod fight_kind;
++#[path = "melee_meter.rs"] pub(crate) mod melee_meter;
+ 
+ #[path="fight_fall.rs"]
+ pub(crate) mod fall;
+@@ -270,7 +271,7 @@ const NEW: Combat = Combat {
+     damage_taken: 0,
+     deaths: 0,
+     kills: 0,
+-    swing_edge: SwingEdge { raw: false, active: false, pending: None, received: None, held: false, announced: None, last_push: None },
++    swing_edge: SwingEdge { observed: None, raw: false, active: false, pending: None, received: None, held: false, announced: None, last_push: None },
+     swings_thrown: 0,
+     serial: 0,
+     body: None,
+@@ -369,6 +370,7 @@ pub fn attacker() -> Option<u32> {
+ 
+ /// A new connection: the world is applied afresh.
+ pub fn reset() {
++    melee_meter::reset();
+     crate::crime::forget();
+     fall::connected();
+     let mut c = combat();
+@@ -2333,6 +2335,7 @@ fn life_step(c: &mut Combat, life: Option<bool>, story: bool, now: Instant, io:
+ /// Every tick while connected: deaths, respawns, the world.
+ pub fn tick(m: &Mod, client: &Client, view: &View, wanted: &mut crate::wanted::Sharing) -> Option<Guid> {
+     use larp_net::proto::EmptyParts as P;
++    melee_meter::tick();
+     let free = crate::story::free(m);
+     let empty = crate::net::empty_world(view) && free;
+     let part = |bit| empty && crate::net::empty_part(view, bit);
+@@ -2528,6 +2531,7 @@ pub fn tick(m: &Mod, client: &Client, view: &View, wanted: &mut crate::wanted::S
+ /// player whose puppet it is aimed at.
+ #[derive(Default)]
+ struct SwingEdge {
++    observed: Option<melee_meter::Aim>,
+     raw: bool,
+     active: bool,
+     pending: Option<Instant>,
+@@ -2753,7 +2757,7 @@ pub(crate) fn released_grab(target: u32) {
+     combat().swing_edge.release(target);
+ }
+ 
+-pub fn action(m: &Mod, client: &Client, observed: Option<Guid>, aimed: &mut Option<Guid>) -> Option<u64> {
++pub fn action(m: &Mod, client: &Client, view: &View, observed: Option<Guid>, aimed: &mut Option<Guid>) -> Option<u64> {
+     let Some(player) = observed else {
+         invalidate_body();
+         return None;
+@@ -2781,7 +2785,8 @@ pub fn action(m: &Mod, client: &Client, observed: Option<Guid>, aimed: &mut Opti
+     drop(c);
+     *aimed = active.then(|| world::melee_target(m, player)).flatten();
+     let kind = if active { fight_kind::attack(player) } else { None };
+-    let target = if resolve { (*aimed).and_then(puppets::player_of) } else { None };
++    let aim = if resolve { (*aimed).map(|g| melee_meter::Aim::read(view, g)) } else { None };
++    let target = aim.and_then(melee_meter::Aim::player);
+     let mut c = combat();
+     if c.dead.is_some() || c.body != observed || c.serial != serial { return None; }
+     // A temporary swap in the event loop can already have ended by this tick.
+@@ -2796,9 +2801,14 @@ pub fn action(m: &Mod, client: &Client, observed: Option<Guid>, aimed: &mut Opti
+         return action;
+     }
+     if kind == Some(true) { c.swing_edge.received = None; }
++    if !c.swing_edge.active || aim.is_some() {
++        c.swing_edge.observed = aim;
++    }
+     let Some(target) = c.swing_edge.sample(Instant::now(), active, target) else { return action };
++    let observed_aim = c.swing_edge.observed.take();
+     c.swings_thrown += 1;
+     drop(c);
++    melee_meter::swing(view, target, observed_aim);
+     client.melee(target);
+     crate::pvplog::line("swing_tx", &format!("target={} serial={serial} how=edge", target.map_or("none".to_owned(), |t| t.to_string())));
+     trace(m, "throw", if target.is_some() { "peer" } else { "none" }, 0, -1);
+@@ -3624,7 +3634,7 @@ fn apply_world_inner(m: &Mod, client: Option<&Client>, view: &View, resetting: b
+ }
+ 
+ /// Impacts our player gave puppets this tick: to their players.
+-pub fn hits_given(m: &Mod, client: &Client, hits: &[Impact]) {
++pub fn hits_given(m: &Mod, client: &Client, view: &View, hits: &[Impact]) {
+     for i in hits {
+         if i.player_push() {
+             if i.valid_shove() { client.impact(*i); }
+@@ -3641,6 +3651,7 @@ pub fn hits_given(m: &Mod, client: &Client, hits: &[Impact]) {
+             }
+         }
+         client.impact(outgoing);
++        melee_meter::proposed(view, &outgoing);
+         crate::pvplog::line("hit_tx", &format!("target={:?} kind={:?} dmg={} bone={} wpn={:x} rag={}", outgoing.target, outgoing.kind, outgoing.damage, outgoing.bone, outgoing.weapon & 0xffff_ffff, u8::from(outgoing.ragdoll)));
+         if matches!(i.target, EntityRef::Player(_)) {
+             trace(m, "sent", "peer", i.damage, i.bone);
+diff --git a/mods/sixm/src/net.rs b/mods/sixm/src/net.rs
+index d83b2b9..2cd08f7 100644
+--- a/mods/sixm/src/net.rs
++++ b/mods/sixm/src/net.rs
+@@ -2938,7 +2938,7 @@ pub fn tick(m: &Mod) {
+     // Observe death, loss and respawn before draining any prior contact.
+     let body = view.id.and_then(|_| crate::timed(m, "net/combat", || combat::tick(m, client, &view, &mut n.wanted)));
+     let mut aimed = None;
+-    let action = combat::action(m, client, body, &mut aimed);
++    let action = combat::action(m, client, &view, body, &mut aimed);
+     let (mut hits, throws) = crate::timed(m, "net/puppets", || puppets::fighting_tick(m, &view, local, &shared, action, firing, body.zip(aimed)));
+     puppets::unseen::flush(client);
+     crate::nameplates::pick(&view);
+@@ -2961,7 +2961,7 @@ pub fn tick(m: &Mod) {
+             for (actor, target) in throws {
+                 if Some(actor) == body { combat::confirm_throw(m, client, actor, action, target); }
+             }
+-            combat::hits_given(m, client, &hits);
++            combat::hits_given(m, client, &view, &hits);
+         }
+         crate::timed(m, "net/objects", || objects::tick(m, client, &view));
+         crate::deck::finish(m);
+diff --git a/mods/sixm/src/npcs.rs b/mods/sixm/src/npcs.rs
+index 86282be..4f93dba 100644
+--- a/mods/sixm/src/npcs.rs
++++ b/mods/sixm/src/npcs.rs
+@@ -3074,8 +3074,12 @@ pub fn apply(m: &Mod, impact: &Impact, source: Option<Guid>) -> bool {
+     let Some(g) = with(|s| s.mine.get(&id).map(|x| x.guid)) else { return false };
+     if world::exists(m, g) && !world::is_dead(m, g) {
+         let before = world::health(m, g);
+-        world::apply_damage(m, g, impact.damage, impact.bone, source, impact.weapon);
+-        m.log(&format!("npcs: object {id} ({g}) took a {:?} for {}: health {before:?} -> {:?}", impact.kind, impact.damage, world::health(m, g)));
++        let sent = world::apply_damage(m, g, impact.damage, impact.bone, source, impact.weapon);
++        let after = world::health(m, g);
++        crate::combat::melee_meter::owner(impact, Some((sent, before, after)));
++        m.log(&format!("npcs: object {id} ({g}) took a {:?} for {}: health {before:?} -> {after:?}", impact.kind, impact.damage));
++    } else {
++        crate::combat::melee_meter::owner(impact, None);
+     }
+     true
+ }
+diff --git a/mods/sixm/src/pop_in.rs b/mods/sixm/src/pop_in.rs
+index 43ec932..beb0b28 100644
+--- a/mods/sixm/src/pop_in.rs
++++ b/mods/sixm/src/pop_in.rs
+@@ -89,6 +89,7 @@ impl Track {
+ 
+ #[derive(Default)]
+ pub(super) struct Meter {
++    pub(super) view: super::first_view::Meter,
+     tracks: BTreeMap<u32, Track>,
+     shown: Edges,
+     lost: Edges,
+diff --git a/mods/sixm/src/puppets.rs b/mods/sixm/src/puppets.rs
+index cecafc7..bc0c9f6 100644
+--- a/mods/sixm/src/puppets.rs
++++ b/mods/sixm/src/puppets.rs
+@@ -3399,6 +3399,7 @@ impl Puppet {
+ }
+ 
+ #[path="pop_in.rs"] mod pop_in;
++#[path="first_view.rs"] mod first_view;
+ #[path="far_body.rs"] mod far_body;
+ struct Puppets {
+     crossings: Vec<(Guid, Guid)>,
+@@ -7303,6 +7304,7 @@ pub fn tick_npcs(m: &Mod, view: &View) -> Vec<Impact> {
+     let mut jacked = Vec::new();
+     let mut pop = puppets().pop.take().unwrap_or_default();
+     pop.start_frame(view, here, now);
++    pop.view.start(view);
+     let motion = crate::arrival::observer(here, now);
+     let mut candidates = Vec::new();
+     // Bound the extra streaming ring without taking slots from close traffic.
+@@ -7329,6 +7331,18 @@ pub fn tick_npcs(m: &Mod, view: &View) -> Vec<Impact> {
+                 let Some(rank) = ambient_replica_rank(continuing, distance, latest.vehicle != 0, now.saturating_duration_since(*received), copy) else { continue; };
+                 rank
+             };
++            let car = latest.vehicle != 0;
++            let driving = flags::IN_VEHICLE | flags::DRIVER;
++            if !script_ped && !latest.down && latest.health > 0 && latest.flags & flags::DEAD == 0
++                && now.saturating_duration_since(*received) <= Duration::from_secs(2)
++                && if car { latest.flags & driving == driving } else { latest.flags & driving == 0 }
++            {
++                let src = first_view::Source {
++                    owner: object.owner, epoch: object.owner_epoch, car,
++                    model: if car { latest.vehicle } else { object.model },
++                };
++                pop.view.admit(*id, src, distance, now);
++            }
+             let outer = !script_ped && latest.vehicle != 0 && distance.is_some_and(|d| d > INNER_TRAFFIC_RING);
+             if outer && continuing { outer_live += 1; }
+             let car_waiting = latest.vehicle != 0 && p.by_object.get(id).is_some_and(|p|
+@@ -7453,8 +7467,14 @@ pub fn tick_npcs(m: &Mod, view: &View) -> Vec<Impact> {
+             jacked.push(*id);
+         }
+         pop.after(*id, p.ped, p.vehicle, here, now);
++        if !o.is_script_ped() && fresh {
++            let car = s.vehicle != 0;
++            let (guid, expected) = if car { (p.vehicle.guid(), s.vehicle) } else { (p.ped.guid(), model) };
++            pop.view.bind(*id, guid, expected, car, here.map(|h| h.distance(v3(s.pos))), now);
++        }
+         puppets().by_object.insert(*id, p);
+     }
++    pop.view.finish(m, here, now);
+     pop.finish(now);
+     puppets().pop = Some(pop);
+     JACKED.lock().unwrap_or_else(|e| e.into_inner()).see(jacked, now);
+diff --git a/mods/sixm/src/vehicle_looks.rs b/mods/sixm/src/vehicle_looks.rs
+index 16a9863..7125fd3 100644
+--- a/mods/sixm/src/vehicle_looks.rs
++++ b/mods/sixm/src/vehicle_looks.rs
+@@ -351,10 +351,26 @@ pub fn kit_matches(want: u32, have: u32) -> bool {
+     want != 0 && want != u32::MAX && want == have
+ }
+ 
++// An explicit zero asks for all equipment bits off. No mask makes no claim.
++fn equipment_gap(want: &VehicleLooks, have: &VehicleLooks) -> Option<exactness::NotExact> {
++    let desired = want.extras_mask?;
++    match have.extras_mask {
++        None => Some(exactness::NotExact::MaskUnknown),
++        Some(actual) if actual != desired => Some(exactness::NotExact::MaskDifferent),
++        Some(_) => None,
++    }
++}
++
+ /// `true` when `have` holds all of `want` and nothing else: the same kit, every
+ /// part, no extra part, and neither side truncated. The preset is compared only
+-/// when it is all `want` names.
++/// when it is all `want` names. Requested equipment needs positive readback.
+ pub fn holds_exactly(want: &VehicleLooks, have: &VehicleLooks) -> bool {
++    equipment_gap(want, have).is_none() && holds_parts(want, have)
++}
++
++// Only writable fields gate adoption. An unavailable equipment reader must
++// never trap ownership, dispatch extra writes or erase a working preset.
++fn holds_parts(want: &VehicleLooks, have: &VehicleLooks) -> bool {
+     if names_version(want) {
+         return want.preset == have.preset;
+     }
+@@ -763,7 +779,8 @@ fn fit_copy(
+             kit: have.kit,
+             siren_on,
+             converged: true,
+-            exact: true,
++            exact: holds_exactly(want, &have),
++            not_exact: equipment_gap(want, &have),
+             ..VehicleLooksApplyReport::default()
+         });
+     }
+@@ -887,6 +904,8 @@ fn not_exact_reason(
+         || (report.extra_before > MAX_EXTRA_REMOVALS && !removing && report.extra_kept > 0)
+     {
+         NotExact::TooManyExtras
++    } else if report.extra_kept == 0 && let Some(gap) = equipment_gap(want, after) {
++        gap
+     } else if removing || report.extra_kept == 0 {
+         NotExact::ExtrasRemain
+     } else if can_remove() {
+@@ -1348,6 +1367,7 @@ pub struct RemoteVehicleLooksState {
+     next_try_at: Option<Instant>,
+     done: bool,
+     exact: bool,
++    only_equipment: bool,
+     logged_terminal: bool,
+     /// The copy stayed moving or occupied through the fast checks (logged once).
+     logged_slow: bool,
+@@ -1458,6 +1478,7 @@ impl RemoteVehicleLooksState {
+         self.next_try_at = None;
+         self.done = false;
+         self.exact = false;
++        self.only_equipment = false;
+         self.logged_terminal = false;
+         self.logged_slow = false;
+         self.first_extras = None;
+@@ -1516,6 +1537,7 @@ impl RemoteVehicleLooksState {
+         match outcome {
+             VehicleLooksApplyOutcome::Skipped(reason) => {
+                 self.exact = false;
++                self.only_equipment = false;
+                 self.terminal(&mut res, || {
+                     format!("vehicle_looks: object {object_id} skipped ({want_summary}): {reason}")
+                 });
+@@ -1524,6 +1546,7 @@ impl RemoteVehicleLooksState {
+                 self.defer_tries = self.defer_tries.saturating_add(1);
+                 if self.defer_tries >= VEHICLE_LOOKS_MAX_DEFERS {
+                     self.exact = false;
++                    self.only_equipment = false;
+                     if !self.logged_slow {
+                         self.logged_slow = true;
+                         let tries = self.defer_tries;
+@@ -1545,6 +1568,7 @@ impl RemoteVehicleLooksState {
+                 self.not_ready_tries = self.not_ready_tries.saturating_add(1);
+                 if self.not_ready_tries >= VEHICLE_LOOKS_MAX_NOT_READY_TRIES {
+                     self.exact = false;
++                    self.only_equipment = false;
+                     let tries = self.not_ready_tries;
+                     self.terminal(&mut res, || {
+                         format!(
+@@ -1570,6 +1594,9 @@ impl RemoteVehicleLooksState {
+                 if report.converged && (!self.siren_on || out_of_tries) {
+                     self.done = true;
+                     self.exact = report.exact;
++                    self.only_equipment = matches!(
++                        why, Some(exactness::NotExact::MaskUnknown | exactness::NotExact::MaskDifferent)
++                    );
+                     self.applied_version = Some(ver);
+                     if !self.logged_terminal {
+                         self.logged_terminal = true;
+@@ -1593,6 +1620,7 @@ impl RemoteVehicleLooksState {
+                     }
+                 } else if out_of_tries {
+                     self.exact = false;
++                    self.only_equipment = false;
+                     let tries = self.apply_tries;
+                     if !self.logged_terminal {
+                         let why = Some(why.unwrap_or(exactness::NotExact::Missing));
+@@ -1729,7 +1757,7 @@ fn reconcile_step(
+     // and that is put right before the handover ends.
+     if !tracker.reconcile.owes_work()
+         && let Some(reading) = read()
+-        && holds_exactly(&stored, &reading)
++        && holds_parts(&stored, &reading)
+     {
+         tracker.finish_handover(object_id, Some(&reading), now);
+         return None;
+@@ -1744,10 +1772,10 @@ fn reconcile_step(
+     // A version the copy would not take is nobody's paint to keep: what the car
+     // became is sent instead.
+     let version = names_version(&stored);
+-    let reading = (version || tracker.reconcile.exact())
++    let reading = (version || tracker.reconcile.exact() || tracker.reconcile.only_equipment)
+         .then(&mut read)
+         .flatten()
+-        .filter(|r| version || holds_exactly(&stored, r));
++        .filter(|r| version || holds_parts(&stored, r));
+     tracker.finish_handover(object_id, reading.as_ref(), now);
+     reading.is_none().then_some(stored.version)
+ }
+@@ -3010,6 +3038,42 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn sync_lab_equipment_mask_unknown_zero_and_difference() {
++        let mut copy = plain_copy();
++        let mut want = copy.looks.clone();
++        want.version = 1;
++        assert!(holds_exactly(&want, &copy.looks));
++        want.extras_mask = Some(0);
++        for (observed, reason) in [
++            (None, Some(exactness::NotExact::MaskUnknown)),
++            (Some(1), Some(exactness::NotExact::MaskDifferent)),
++            (Some(0), None),
++        ] {
++            copy.looks.extras_mask = observed;
++            let VehicleLooksApplyOutcome::Applied(report) = fit(&mut copy, &want) else { panic!() };
++            assert!(report.converged && holds_parts(&want, &copy.looks));
++            assert_eq!(report.exact, reason.is_none());
++            assert_eq!(report.not_exact, reason);
++            assert_eq!(report.dispatched + report.remove_sent, 0);
++        }
++        want.extras_mask = None;
++        assert!(holds_exactly(&want, &copy.looks));
++    }
++
++    #[test]
++    fn sync_lab_equipment_named_preset_still_needs_mask_evidence() {
++        let mut copy = plain_copy();
++        let mut want = make_looks(0, copy.looks.preset, vec![]);
++        want.version = 1;
++        want.extras_mask = Some(2);
++        let VehicleLooksApplyOutcome::Applied(report) = fit(&mut copy, &want) else { panic!() };
++        assert!(!report.exact && report.converged);
++        assert_eq!(report.not_exact, Some(exactness::NotExact::MaskUnknown));
++        copy.looks.extras_mask = Some(2);
++        assert!(holds_exactly(&want, &copy.looks));
++    }
++
+     fn plain_copy() -> FakeCopy {
+         FakeCopy {
+             looks: make_looks(0x100, 0x10, vec![(VEHICLE_LOOKS_SLOT_PAINT_PRIMARY, 0xA2)]),
+diff --git a/mods/sixm/src/vehicle_looks/exactness.rs b/mods/sixm/src/vehicle_looks/exactness.rs
+index ec30fde..8b768ce 100644
+--- a/mods/sixm/src/vehicle_looks/exactness.rs
++++ b/mods/sixm/src/vehicle_looks/exactness.rs
+@@ -23,10 +23,12 @@ pub enum NotExact {
+     ExtrasRemain,
+     /// The copy's parts cannot be read here (a boat or aircraft version).
+     Unread,
++    MaskUnknown,
++    MaskDifferent,
+ }
+ 
+ impl NotExact {
+-    const ALL: [Self; 7] = [
++    const ALL: [Self; 9] = [
+         Self::Dropped,
+         Self::Incomplete,
+         Self::Missing,
+@@ -34,6 +36,8 @@ impl NotExact {
+         Self::TooManyExtras,
+         Self::ExtrasRemain,
+         Self::Unread,
++        Self::MaskUnknown,
++        Self::MaskDifferent,
+     ];
+ 
+     pub const fn label(self) -> &'static str {
+@@ -45,6 +49,8 @@ impl NotExact {
+             Self::TooManyExtras => "too_many_extras",
+             Self::ExtrasRemain => "extras_remain",
+             Self::Unread => "unread",
++            Self::MaskUnknown => "mask_unknown",
++            Self::MaskDifferent => "mask_different",
+         }
+     }
+ 
+@@ -58,6 +64,8 @@ impl NotExact {
+             }
+             Self::TooManyExtras => "more extra parts than one look may take off; they are left on",
+             Self::ExtrasRemain => "parts taken off still read back",
++            Self::MaskUnknown => "the requested equipment mask was not readable",
++            Self::MaskDifferent => "the equipment mask differs from the requested value",
+             Self::Unread => "a boat's or aircraft's parts cannot be read here",
+         }
+     }
+@@ -76,7 +84,7 @@ pub const SUMMARY_EVERY: Duration = Duration::from_secs(60);
+ pub struct Tally {
+     pub applied: u32,
+     pub exact: u32,
+-    pub not_exact: [u32; 7],
++    pub not_exact: [u32; 9],
+     pub partial: u32,
+     pub removed: u32,
+     pub reapplied: u32,
+@@ -133,7 +141,7 @@ static SUMMARY: Mutex<Summary> = Mutex::new(Summary {
+     tally: Tally {
+         applied: 0,
+         exact: 0,
+-        not_exact: [0; 7],
++        not_exact: [0; 9],
+         partial: 0,
+         removed: 0,
+         reapplied: 0,
+@@ -141,7 +149,7 @@ static SUMMARY: Mutex<Summary> = Mutex::new(Summary {
+     written: Tally {
+         applied: 0,
+         exact: 0,
+-        not_exact: [0; 7],
++        not_exact: [0; 9],
+         partial: 0,
+         removed: 0,
+         reapplied: 0,
+@@ -229,7 +237,7 @@ mod tests {
+         let full = Tally {
+             applied: u32::MAX,
+             exact: u32::MAX,
+-            not_exact: [u32::MAX; 7],
++            not_exact: [u32::MAX; 9],
+             partial: u32::MAX,
+             removed: u32::MAX,
+             reapplied: u32::MAX,
+diff --git a/mods/sixm/src/first_view.rs b/mods/sixm/src/first_view.rs
+new file mode 100644
+index 0000000..e3d8a98
+--- /dev/null
++++ b/mods/sixm/src/first_view.rs
+@@ -0,0 +1,340 @@
++//! Local first observations, never a claim about a rendered pixel.
++//! Only known live copies are sampled, round robin with a fixed native budget.
++use super::{Guid, Mod, Vector3, game, retired, world};
++use larp_mod_api::{Args, natives as n};
++use std::collections::BTreeMap;
++use std::time::{Duration, Instant};
++
++const CAP: usize = 256;
++const BUDGET: usize = 4;
++const INTERVAL: Duration = Duration::from_secs(15);
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(super) struct Source {
++    pub owner: u32,
++    pub epoch: u32,
++    pub model: u64,
++    pub car: bool,
++}
++#[derive(Default)]
++struct Counts {
++    admit: [u32; 5],
++    bound: [u32; 5],
++    screen: [u32; 5],
++    collision: [u32; 5],
++    wait: [u32; 4],
++    first_collision: [u32; 3],
++    overflow: bool,
++}
++fn band(d: Option<f32>) -> usize {
++    match d.filter(|d| d.is_finite() && *d >= 0.) {
++        Some(d) if d <= 5. => 0,
++        Some(d) if d <= 10. => 1,
++        Some(d) if d <= 20. => 2,
++        Some(_) => 3,
++        None => 4,
++    }
++}
++fn packed(v: &[u32]) -> String {
++    // The standard sixm:stats resource rejects commas.
++    v.iter().map(u32::to_string).collect::<Vec<_>>().join("_")
++}
++impl Counts {
++    fn emit(&self, kind: &str) {
++        if self.admit == [0; 5]
++            && self.bound == [0; 5]
++            && self.screen == [0; 5]
++            && self.collision == [0; 5]
++            && !self.overflow
++        {
++            return;
++        }
++        crate::stats::event(self.line(kind));
++    }
++
++    fn line(&self, kind: &str) -> String {
++        format!(
++            "ev=replica_first_{kind} admit={} bound={} screen={} coll={} delay={} at_screen={} cap={}",
++            packed(&self.admit),
++            packed(&self.bound),
++            packed(&self.screen),
++            packed(&self.collision),
++            packed(&self.wait),
++            packed(&self.first_collision),
++            u8::from(self.overflow)
++        )
++    }
++}
++
++struct Life {
++    src: Source,
++    start: Instant,
++    admitted: Instant,
++    bound: Option<(Guid, Instant)>,
++    screen: bool,
++    collision: bool,
++}
++impl Life {
++    fn new(src: Source, start: Instant) -> Self {
++        Self {
++            src,
++            start,
++            admitted: start,
++            bound: None,
++            screen: false,
++            collision: false,
++        }
++    }
++    fn sample(
++        &mut self,
++        data: &mut Counts,
++        now: Instant,
++        distance: Option<f32>,
++        shown: bool,
++        collision: Option<bool>,
++    ) {
++        if !self.screen && shown {
++            self.screen = true;
++            data.screen[band(distance)] += 1;
++            data.wait[match now.saturating_duration_since(self.start).as_millis() {
++                0..=249 => 0,
++                250..=999 => 1,
++                1000..=2999 => 2,
++                _ => 3,
++            }] += 1;
++            data.first_collision[match collision {
++                Some(true) => 0,
++                Some(false) => 1,
++                None => 2,
++            }] += 1;
++        }
++        if !self.collision && collision == Some(true) {
++            self.collision = true;
++            data.collision[band(distance)] += 1;
++        }
++    }
++}
++
++#[derive(Default)]
++pub(super) struct Meter {
++    tracks: BTreeMap<u32, Life>,
++    counts: [Counts; 2],
++    cursor: Option<u32>,
++    since: Option<Instant>,
++}
++impl Meter {
++    pub(super) fn start(&mut self, view: &super::View) {
++        self.tracks.retain(|id, t| {
++            view.objects.get(id).is_some_and(|o| {
++                o.kind == super::ObjectKind::Ped
++                    && !o.is_script_ped()
++                    && Some(o.owner) != view.id
++                    && o.owner == t.src.owner
++                    && o.owner_epoch == t.src.epoch
++            })
++        });
++    }
++    pub(super) fn admit(&mut self, id: u32, src: Source, d: Option<f32>, now: Instant) {
++        if let Some(t) = self.tracks.get_mut(&id)
++            && t.src == src
++        {
++            t.admitted = now;
++            return;
++        }
++        let data = &mut self.counts[src.car as usize];
++        if self.tracks.len() >= CAP && !self.tracks.contains_key(&id) {
++            data.overflow = true;
++            return;
++        }
++        data.admit[band(d)] += 1;
++        self.tracks.insert(id, Life::new(src, now));
++    }
++    pub(super) fn bind(
++        &mut self,
++        id: u32,
++        guid: Option<Guid>,
++        model: u64,
++        car: bool,
++        d: Option<f32>,
++        now: Instant,
++    ) {
++        let Some(t) = self.tracks.get_mut(&id) else {
++            return;
++        };
++        if t.admitted != now || t.src.model != model || t.src.car != car {
++            return;
++        }
++        if t.bound.is_some_and(|(old, _)| Some(old) != guid) {
++            *t = Life::new(t.src, now);
++            self.counts[car as usize].admit[band(d)] += 1;
++        }
++        if let Some(g) = guid {
++            if t.bound.is_none() {
++                self.counts[car as usize].bound[band(d)] += 1;
++            }
++            t.bound = Some((g, now));
++        }
++    }
++    fn probe(
++        &mut self,
++        now: Instant,
++        mut read: impl FnMut(Guid, u64) -> Option<(Option<f32>, bool, Option<bool>)>,
++    ) {
++        let first = self.cursor;
++        let mut budget = BUDGET;
++        let mut last = None;
++        // Two disjoint ranges guarantee rotation even if the last object disappeared.
++        let mut visit = |id: u32, t: &mut Life, budget: &mut usize| {
++            let Some((g, frame)) = t.bound else { return };
++            if frame != now || (t.screen && t.collision) {
++                return;
++            }
++            *budget -= 1;
++            last = Some(id);
++            if let Some((d, shown, col)) = read(g, t.src.model) {
++                t.sample(&mut self.counts[t.src.car as usize], now, d, shown, col);
++            }
++        };
++        use std::ops::Bound::{Excluded, Unbounded};
++        let lower = first.map_or(Unbounded, Excluded);
++        for (&id, t) in self.tracks.range_mut((lower, Unbounded)) {
++            visit(id, t, &mut budget);
++            if budget == 0 {
++                break;
++            }
++        }
++        if budget > 0
++            && let Some(stop) = first
++        {
++            for (&id, t) in self.tracks.range_mut(..=stop) {
++                visit(id, t, &mut budget);
++                if budget == 0 {
++                    break;
++                }
++            }
++        }
++        if last.is_some() {
++            self.cursor = last;
++        }
++    }
++    pub(super) fn finish(&mut self, m: &Mod, here: Option<Vector3>, now: Instant) {
++        self.probe(now, |g, model| {
++            if retired(g) || !world::exists(m, g) || world::model_of(m, g) != Some(model) {
++                return None;
++            }
++            let args = Args::new().guid(g);
++            let flag = |name| m.call(name, &args).map(|r| r.bool());
++            let shown = flag(n::IS_ENTITY_ON_SCREEN) == Some(true)
++                && flag(n::IS_ENTITY_VISIBLE) == Some(true);
++            let collision = flag(n::HAS_COLLISION_LOADED_AROUND_ENTITY);
++            let d = if shown || collision == Some(true) {
++                here.and_then(|h| game::coords(m, g).map(|at| h.distance(at)))
++            } else {
++                None
++            };
++            Some((d, shown, collision))
++        });
++        if now.saturating_duration_since(*self.since.get_or_insert(now)) >= INTERVAL {
++            self.since = Some(now);
++            let [foot, car] = std::mem::take(&mut self.counts);
++            foot.emit("ped");
++            car.emit("car");
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn sync_lab_view_fits_stats_filter() {
++        let c = Counts {
++            admit: [u32::MAX; 5],
++            bound: [u32::MAX; 5],
++            screen: [u32::MAX; 5],
++            collision: [u32::MAX; 5],
++            wait: [u32::MAX; 4],
++            first_collision: [u32::MAX; 3],
++            overflow: true,
++        };
++        let line = format!("{} skipped={}", c.line("car"), u32::MAX);
++        assert!(line.len() < 400, "{}", line.len());
++        assert!(
++            line.bytes()
++                .all(|b| b.is_ascii_alphanumeric() || b"_=. -".contains(&b))
++        );
++    }
++    const SOURCE: Source = Source {
++        owner: 5,
++        epoch: 2,
++        model: 11,
++        car: false,
++    };
++    #[test]
++    fn sync_lab_view_distance_uncertainty_and_late_collision() {
++        assert_eq!(
++            [5., 10., 20., 20.1, -1., f32::NAN].map(|d| band(Some(d))),
++            [0, 1, 2, 3, 4, 4]
++        );
++        let now = Instant::now();
++        let mut t = Life::new(SOURCE, now);
++        let mut data = Counts::default();
++        t.sample(&mut data, now, None, false, None);
++        t.sample(
++            &mut data,
++            now + Duration::from_secs(1),
++            Some(9.),
++            true,
++            Some(false),
++        );
++        t.sample(
++            &mut data,
++            now + Duration::from_secs(2),
++            None,
++            true,
++            Some(true),
++        );
++        t.sample(
++            &mut data,
++            now + Duration::from_secs(3),
++            Some(3.),
++            true,
++            Some(true),
++        );
++        assert_eq!(data.screen, [0, 1, 0, 0, 0]);
++        assert_eq!(data.collision, [0, 0, 0, 0, 1]);
++        assert_eq!(data.wait, [0, 0, 1, 0]);
++        assert_eq!(data.first_collision, [0, 1, 0]);
++    }
++    #[test]
++    fn sync_lab_view_budget_rotation_handoff_and_replacement() {
++        let now = Instant::now();
++        let mut meter = Meter::default();
++        let g = |id| Guid { low: id, high: 0 };
++        for id in 1..=6 {
++            meter.admit(id, SOURCE, Some(12.), now);
++            meter.bind(id, Some(g(id as _)), 11, false, Some(10.), now);
++        }
++        let mut seen = Vec::new();
++        for _ in 0..2 {
++            meter.probe(now, |g, _| {
++                seen.push(g.low);
++                None
++            });
++        }
++        assert_eq!(seen, vec![1, 2, 3, 4, 5, 6, 1, 2]);
++        meter.probe(now + Duration::from_millis(1), |_, _| {
++            panic!("stale binding")
++        });
++        meter.admit(2, Source { epoch: 3, ..SOURCE }, None, now);
++        assert!(meter.tracks[&2].bound.is_none());
++        meter.bind(1, Some(g(30)), 11, false, None, now);
++        assert_eq!(meter.counts[0].bound, [0, 6, 0, 0, 1]);
++        assert_eq!(meter.counts[0].admit, [0, 0, 6, 0, 2]);
++        for id in 7..=257 {
++            meter.admit(id, SOURCE, None, now);
++        }
++        assert!(meter.counts[0].overflow);
++        assert_eq!(meter.tracks.len(), CAP);
++    }
++}
+diff --git a/mods/sixm/src/melee_meter.rs b/mods/sixm/src/melee_meter.rs
+new file mode 100644
+index 0000000..ca5ba57
+--- /dev/null
++++ b/mods/sixm/src/melee_meter.rs
+@@ -0,0 +1,190 @@
++//! Visual swings, outgoing NPC hits and owner-side observations are different
++//! populations. Never turn an object id into a player id or infer a hit on aim.
++use crate::{npcs, puppets, script_peds};
++use larp_mod_api::Guid;
++use larp_net::{EntityRef, Impact, ImpactKind, ObjectKind, View};
++use std::sync::Mutex;
++use std::time::{Duration, Instant};
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub(super) enum Aim {
++    Peer(u32),
++    Shared {
++        id: u32,
++        owner: u32,
++        epoch: u32,
++        ped: Guid,
++    },
++    Unknown,
++}
++fn object(g: Guid) -> Option<u32> {
++    puppets::object_of(g)
++        .or_else(|| npcs::object_of(g))
++        .or_else(|| script_peds::object_of(g))
++}
++impl Aim {
++    pub(super) fn read(view: &View, g: Guid) -> Self {
++        if let Some(player) = puppets::player_of(g) {
++            return Self::Peer(player);
++        }
++        let Some(id) = object(g) else {
++            return Self::Unknown;
++        };
++        let Some(o) = view.objects.get(&id).filter(|o| o.kind == ObjectKind::Ped) else {
++            return Self::Unknown;
++        };
++        Self::Shared {
++            id,
++            owner: o.owner,
++            epoch: o.owner_epoch,
++            ped: g,
++        }
++    }
++    pub(super) fn player(self) -> Option<u32> {
++        if let Self::Peer(id) = self {
++            Some(id)
++        } else {
++            None
++        }
++    }
++    fn classify(self, current: impl FnOnce(Guid) -> Option<(u32, u32, u32)>) -> usize {
++        match self {
++            Self::Peer(_) => 0,
++            Self::Shared {
++                id,
++                owner,
++                epoch,
++                ped,
++            } if current(ped) == Some((id, owner, epoch)) => 1,
++            Self::Shared { .. } => 2,
++            Self::Unknown => 3,
++        }
++    }
++}
++
++#[derive(Default)]
++struct Counts {
++    since: Option<Instant>,
++    swings: [u32; 5],
++    proposed: u32,
++    owner: [u32; 5],
++}
++impl Counts {
++    fn drain(&mut self, now: Instant) -> Option<String> {
++        if now.saturating_duration_since(*self.since.get_or_insert(now)) < Duration::from_secs(15) {
++            return None;
++        }
++        let old = std::mem::take(self);
++        self.since = Some(now);
++        let [peer, npc, stale, unknown, empty] = old.swings;
++        let [drop, same, unread, failed, absent] = old.owner;
++        if old.swings == [0; 5] && old.proposed == 0 && old.owner == [0; 5] {
++            return None;
++        }
++        Some(format!(
++            "ev=melee_npc peer={peer} npc={npc} stale={stale} unknown={unknown} empty={empty} proposed={} hp_drop={drop} no_drop={same} unread={unread} call_failed={failed} absent={absent}",
++            old.proposed
++        ))
++    }
++}
++static DATA: std::sync::LazyLock<Mutex<Counts>> = std::sync::LazyLock::new(Default::default);
++fn counts() -> std::sync::MutexGuard<'static, Counts> {
++    DATA.lock().unwrap_or_else(|e| e.into_inner())
++}
++pub(super) fn reset() {
++    *counts() = Counts::default();
++}
++pub(super) fn tick() {
++    let line = counts().drain(Instant::now());
++    if let Some(line) = line {
++        crate::stats::event(line);
++    }
++}
++pub(super) fn swing(view: &View, target: Option<u32>, aim: Option<Aim>) {
++    let index = if target.is_some() {
++        0
++    } else {
++        aim.map_or(4, |a| {
++            a.classify(|ped| {
++                let id = object(ped)?;
++                let o = view
++                    .objects
++                    .get(&id)
++                    .filter(|o| o.kind == ObjectKind::Ped)?;
++                Some((id, o.owner, o.owner_epoch))
++            })
++        })
++    };
++    counts().swings[index] += 1;
++}
++fn relevant(i: &Impact) -> bool {
++    matches!(i.target, EntityRef::Object(_)) && i.kind == ImpactKind::Melee && i.damage > 0
++}
++pub(super) fn proposed(view: &View, i: &Impact) {
++    if relevant(i)
++        && let EntityRef::Object(id) = i.target
++        && view
++            .objects
++            .get(&id)
++            .is_some_and(|o| o.kind == ObjectKind::Ped && !o.is_script_ped())
++    {
++        counts().proposed += 1;
++    }
++}
++fn outcome(sample: Option<(bool, Option<i32>, Option<i32>)>) -> usize {
++    match sample {
++        Some((false, _, _)) => 3,
++        Some((true, Some(a), Some(b))) if b < a => 0,
++        Some((true, Some(_), Some(_))) => 1,
++        Some((true, _, _)) => 2,
++        None => 4,
++    }
++}
++pub(crate) fn owner(i: &Impact, sample: Option<(bool, Option<i32>, Option<i32>)>) {
++    if relevant(i) {
++        counts().owner[outcome(sample)] += 1;
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    #[test]
++    fn sync_lab_target_type_and_ownership_changes() {
++        let npc = Aim::Shared {
++            id: 7,
++            owner: 3,
++            epoch: 4,
++            ped: Guid { low: 17, high: 0 },
++        };
++        assert_eq!(npc.player(), None);
++        assert_eq!(Aim::Peer(7).player(), Some(7));
++        assert_eq!(npc.classify(|_| Some((7, 3, 4))), 1);
++        for changed in [None, Some((7, 3, 5)), Some((7, 2, 4)), Some((8, 3, 4))] {
++            assert_eq!(npc.classify(|_| changed), 2);
++        }
++    }
++    #[test]
++    fn sync_lab_owner_outcomes_and_independent_counters() {
++        let now = Instant::now();
++        let mut c = Counts::default();
++        for (index, s) in [
++            Some((true, Some(90), Some(80))),
++            Some((true, Some(90), Some(90))),
++            Some((true, None, Some(80))),
++            Some((false, Some(90), Some(80))),
++            None,
++        ]
++        .into_iter()
++        .enumerate()
++        {
++            assert_eq!(outcome(s), index);
++            c.owner[index] += 1;
++        }
++        c.swings[1] = 3;
++        assert!(c.drain(now).is_none());
++        let line = c.drain(now + Duration::from_secs(15)).unwrap();
++        assert!(line.contains("npc=3") && line.contains("proposed=0 hp_drop=1 no_drop=1"));
++        assert!(c.drain(now + Duration::from_secs(30)).is_none());
++    }
++}

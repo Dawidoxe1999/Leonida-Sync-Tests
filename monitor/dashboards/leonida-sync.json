@@ -1,0 +1,5882 @@
+{
+  "title": "Leonida RP · Synchronizacja",
+  "uid": "leonida-sync",
+  "tags": [
+    "Leonida",
+    "FasterMP",
+    "XEL"
+  ],
+  "description": "Leonida RP · synchronizacja ruchu, widoczność NPC, celowanie, walka i uszkodzenia pojazdów.",
+  "editable": false,
+  "schemaVersion": 39,
+  "version": 2,
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "15s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "Synchronizacja świata i graczy",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 4
+      },
+      "description": "",
+      "options": {
+        "mode": "markdown",
+        "content": "**Ostatnia pełna minuta** · Dane poniżej pochodzą z serwera oraz z dostępnych klientów. Zero przy liczbie porównań oznacza brak próbki do oceny. Kreska oznacza brak pomiaru. Ten sam wynik może powtórzyć się przy odświeżaniu co 30 sekund.\n\nNajpierw sprawdź liczbę porównań. Najedź na wykres, aby porównać ten sam moment w pozostałych panelach."
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Gracze online",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Ostatni odczyt liczby połączeń.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_players_online",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Gracze online",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Porównania aut",
+      "gridPos": {
+        "x": 4,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Poprawne próbki z różnicą wysokości poniżej 4 m.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_same",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Porównania aut",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Porównania szyb",
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Pary z odczytem car.windows po obu stronach.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_glass",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Porównania szyb",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Odczyty celowania",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Odpowiedzi z poprawnym punktem lub zgłoszonym brakiem punktu.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_aim",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odczyty celowania",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Gęstość ruchu",
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Ostatnia wartość parametru ruchu w minucie. 100% oznacza domyślną gęstość gry.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_density",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Gęstość ruchu",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Raporty serwera",
+      "gridPos": {
+        "x": 20,
+        "y": 4,
+        "w": 4,
+        "h": 3
+      },
+      "description": "Mniejsza z liczby raportów ruchu i raportów graczy. Zwykle 4 na minutę. Brak jednej serii daje kreskę.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "min({__name__=~\"leonida_sync_(view|road)_batches\"}) and on() leonida_sync_view_batches and on() leonida_sync_road_batches",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Raporty serwera",
+          "editorMode": "code",
+          "instant": true,
+          "range": false,
+          "format": "time_series"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "—",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FFB454"
+              },
+              {
+                "value": 4,
+                "color": "#42D6C1"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "horizontal",
+        "textMode": "value",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "01    /    Co widzą gracze",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Auta NPC · różnice pozycji",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Maksimum w minucie. Odczyt kopii mierzy odległość poziomą od odcinka między dwiema próbkami właściciela. Korekta silnika pochodzi z vehicle_recover. Oba pomiary mogą dotyczyć różnych aut. Brak danych zostawia przerwę.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthm",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_peak_m",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odczyt kopii",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_recovery_m",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Przed korektą silnika",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Bliskie rejestracje · w kadrze",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Liczba odczytów w kadrze po rejestracji blisko innego gracza. Przy aucie sprawdzamy kopię, przy pieszym punkt z serwera. Przeszkoda może zasłaniać obiekt. Wynik nie określa pierwszej wyrenderowanej klatki.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_frame",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Auta do 18 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_footframe",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Miejsca pieszych do 10 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Celowanie · punkt u obserwatora",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Próbki po dwóch odczytach celowania w odstępie pół sekundy, dla obserwatora do 35 m na zbliżonej wysokości. Odczyty obejmują odpowiedzi z punktem i bez niego. Nieczytelne pokazano osobno.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#98A7BC"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_aim",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odczyty",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_missing",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Brak punktu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_unknown",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Nieczytelne",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Uszkodzenia · różnice między siedzeniami",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Próbki kierowcy i pasażera różne dwukrotnie na tym samym elemencie lub o ≥8 punktów procentowych stanu nadwozia. Jedno uszkodzenie może wystąpić w kilku odczytach. Zmiana właściciela resetuje parę.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_bits",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Szyby",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_doors",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Drzwi",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_body",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Karoseria",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 13,
+      "type": "row",
+      "title": "02    /    Ruch uliczny i piesi",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Zacięcia i korekty aut NPC",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Raporty silnika na minutę. Kilka wpisów może dotyczyć tego samego pojazdu.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_stall_ambient_shared",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Współdzielone auta",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_stall_npc_copy",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kopie z kierowcą",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_persistent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Korekty persistent",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Pozycja i ruch kopii",
+      "gridPos": {
+        "x": 12,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Inna wysokość oznacza różnicę co najmniej 4 m i wyłącza pomiar z oceny ruchu. Zatrzymana kopia ma prędkość poniżej 1 m/s, potwierdzony ruch u źródła i co najmniej 12 m rozbieżności.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_far",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odchylenie ≥12 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_level",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Inna wysokość",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_stuck",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Stoi w kadrze",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Tworzenie aut · odroczenia",
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Suma liczników vehicle_window w minucie. Jedna kopia może czekać przez wiele cykli.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "symlog",
+              "log": 10,
+              "linearThreshold": 1
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_gate_budget",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Limit żądań",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_gate_site",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zajęte miejsce",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_requested",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Żądania",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 17,
+      "type": "timeseries",
+      "title": "Tworzenie postaci · przebieg",
+      "gridPos": {
+        "x": 12,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Raporty pedspawn. Model może zostać dopasowany w następnej minucie.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_begin",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Rozpoczęte",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_matched",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Dopasowane",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_discover_timeout",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Limit czasu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 18,
+      "type": "timeseries",
+      "title": "Kopie w pobliżu graczy",
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Sprawdzone bliskie rejestracje oraz osobno zmiany właściciela wspólnych aut na całym serwerze.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_near",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Auta do 18 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_foot",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Miejsca pieszych",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_handoffs",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zmiany właściciela",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 19,
+      "type": "timeseries",
+      "title": "Automatyczne odciążenie",
+      "gridPos": {
+        "x": 12,
+        "y": 41,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Potwierdzenia krótkiej pauzy tworzenia pieszych i obniżenia ruchu po potwierdzeniu rozbieżności przez serwer.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 1,
+            "fillOpacity": 78,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_holds",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Pauzy pieszych",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_relief",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Ograniczenia ruchu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 20,
+      "type": "row",
+      "title": "03    /    Walka i jakość pomiarów",
+      "gridPos": {
+        "x": 0,
+        "y": 49,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 21,
+      "type": "timeseries",
+      "title": "Walka wręcz · obrażenia po trafieniu",
+      "gridPos": {
+        "x": 0,
+        "y": 50,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Obejmuje zdarzenia walki graczy odebrane przez serwer. Pomiar zmian zdrowia pomija nakładające się trafienia, odmowy i spóźnione próbki. Brak rejestracji ciosu w silniku pozostaje niewidoczny.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_impacts",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zdarzenia",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_clean",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Czytelne",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_no_loss",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Bez spadku HP i pancerza",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 22,
+      "type": "timeseries",
+      "title": "Dostępność kopii aut",
+      "gridPos": {
+        "x": 12,
+        "y": 50,
+        "w": 12,
+        "h": 8
+      },
+      "description": "API kierowców ma limit 16 wpisów i wyklucza część aut. Brak wpisu nie przesądza, czy model został wyświetlony.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_shared",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Auta współdzielone",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_driver",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kierowcy NPC",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_unbound",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Brak odczytu kopii",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 23,
+      "type": "timeseries",
+      "title": "Próbki ruchu · jakość odpowiedzi",
+      "gridPos": {
+        "x": 0,
+        "y": 58,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Odpowiedź wygasa po 600 ms. Zmiana strefy, własności lub niespójny stan mogą zakończyć porównanie.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#98A7BC"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_asked",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Wysłane",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_timeout",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Po czasie",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_invalid",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odrzucone",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "leonida_sync_unavailable",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Brak API",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 24,
+      "type": "timeseries",
+      "title": "Zakres obserwacji",
+      "gridPos": {
+        "x": 12,
+        "y": 58,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Źródła statystyk dotyczą raportów silnika. Pary w autach oznaczają porównania kierowcy i pasażera w ostatniej pełnej minucie.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_players_online",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Gracze online",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_reporters",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Źródła statystyk",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_pairs",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Pary w autach",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 25,
+      "type": "row",
+      "title": "04    /    Historia silnika · przed wdrożeniem i po nim",
+      "gridPos": {
+        "x": 0,
+        "y": 66,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 26,
+      "type": "timeseries",
+      "title": "Ruch uliczny · raporty silnika",
+      "gridPos": {
+        "x": 0,
+        "y": 67,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Dane trafiały do monitora także przed zmianą zasobu. Obejmują wszystkie raportowane korekty pojazdów. Przerwy dotyczą ambient_shared.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_traffic_stalls",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zacięcia",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_vehicle_recoveries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Korekty",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_ambient_gaps",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Przerwy ruchu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 27,
+      "type": "timeseries",
+      "title": "Brakujące kopie · udział raportów",
+      "gridPos": {
+        "x": 12,
+        "y": 67,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Odsetek raportów o niepełnej widoczności wśród raportów oczekujących co najmniej jednej kopii. Brak próbki pozostawia przerwę.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "max": 100
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * leonida_foot_short / leonida_foot_checks and (leonida_foot_checks > 0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Piesi",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "100 * leonida_moving_short / leonida_moving_checks and (leonida_moving_checks > 0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "W ruchu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "100 * leonida_parked_short / leonida_parked_checks and (leonida_parked_checks > 0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zaparkowane",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 28,
+      "type": "row",
+      "title": "05    /    Ruch kopii · pomiary silnika",
+      "gridPos": {
+        "x": 0,
+        "y": 75,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 29,
+      "type": "timeseries",
+      "title": "Błąd pozycji · kopia i cel",
+      "gridPos": {
+        "x": 0,
+        "y": 76,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Najwyższe wartości z okien veh_trace z przynajmniej 20 ocenionymi próbkami ruchu NPC. Kopia i cel to niezależne maksima w minucie. Błąd nie oznacza skoku widocznego na ekranie.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "lengthm",
+          "decimals": 2,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "symlog",
+              "log": 10,
+              "linearThreshold": 1
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_trace_p95_peak",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kopia P95",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_target_p95_peak",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Cel P95",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_trace_peak",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Szczyt kopii",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 30,
+      "type": "timeseries",
+      "title": "Kopia odstaje mimo trafnego celu",
+      "gridPos": {
+        "x": 12,
+        "y": 76,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Liczby okien z błędem kopii P95 od 12 m. Pierwsza seria porównuje błędy z tego samego raportu. Druga zestawia średnią prędkość kopii z końcowym odczytem źródła. Kategorie mogą się pokrywać.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_body_behind",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Błąd kopii ≥12 m, celu ≤1 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_still_trace",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kopia <1 m/s, źródło ≥5 m/s",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 31,
+      "type": "timeseries",
+      "title": "Zacięcia · koncentracja u odbiorcy",
+      "gridPos": {
+        "x": 0,
+        "y": 84,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Zlicza wyłącznie bieżące wpisy ruchu ulicznego w STATS. Pomija powtórki z rejestratora awaryjnego. Odbiorca może zmieniać się między minutami.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_top_stalls",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Najwięcej u jednego",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Łącznie",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_stall_sources",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zgłaszający",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 32,
+      "type": "timeseries",
+      "title": "Bliskie auta i pomiar podczas odciążenia",
+      "gridPos": {
+        "x": 12,
+        "y": 84,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Okna silnika dotyczą całego obserwowanego ruchu. Podczas ograniczenia gęstości dodatkowo zliczamy wysłane zapytania diagnostyczne.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_trace_windows",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Okna silnika",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_range_during",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odczyty przy odciążeniu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_near",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Przydzielone do 18 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 33,
+      "type": "timeseries",
+      "title": "Pierwsze potwierdzenie kopii kierowcy",
+      "gridPos": {
+        "x": 0,
+        "y": 92,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Zdarzenia traffic_pop, jeśli klient je nadaje. Próg odległości to mniej niż 60 m. Zarejestrowano model z pozycją. To nie dowód pojawienia się w kadrze. Interpretacja przedziałów według publicznej wersji 213.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_pop_shown",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Razem",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_pop_close",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Do 60 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_pop_waittwo",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Po ≥2 s",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 34,
+      "type": "timeseries",
+      "title": "Zniknięcia i odchylenia kopii",
+      "gridPos": {
+        "x": 12,
+        "y": 92,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Raporty traffic_pop. Pierwsze dwie serie zliczają zakończenia śledzenia. Trzecia sumuje odczyty stanu. Brak raportu pozostawia pustą serię.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_pop_gone",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Koniec śledzenia",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_pop_lostnear",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Blisko gracza",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_pop_offtarget",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Ponad 8 m od celu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 35,
+      "type": "row",
+      "title": "06    /    Przesyłanie stanu i interakcje",
+      "gridPos": {
+        "x": 0,
+        "y": 100,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 36,
+      "type": "timeseries",
+      "title": "Luki numeracji według odległości",
+      "gridPos": {
+        "x": 0,
+        "y": 101,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Przerwy w sekwencji podzielone przez sumę odebranych i pominiętych numerów. Silnik może celowo rzadziej przesyłać stan. Odległość jest odczytywana w chwili nadejścia raportu, a nie dla każdej aktualizacji.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "max": 100
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * leonida_sync_range_neargap / (leonida_sync_range_neargap+leonida_sync_range_neargot) and ((leonida_sync_range_neargap+leonida_sync_range_neargot)>0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Do 60 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "100 * leonida_sync_range_midgap / (leonida_sync_range_midgap+leonida_sync_range_midgot) and ((leonida_sync_range_midgap+leonida_sync_range_midgot)>0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "60–150 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "100 * leonida_sync_range_fargap / (leonida_sync_range_fargap+leonida_sync_range_fargot) and ((leonida_sync_range_fargap+leonida_sync_range_fargot)>0)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Ponad 150 m",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 37,
+      "type": "timeseries",
+      "title": "Przerwy powyżej 250 ms",
+      "gridPos": {
+        "x": 12,
+        "y": 101,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Liczba raportów klienta z maksymalnym odstępem co najmniej 250 ms. Kilka raportów może opisywać tę samą pauzę.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_frame250",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Klatka obserwatora",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_wait250",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Oczekiwanie na stan",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 38,
+      "type": "timeseries",
+      "title": "Walka i interakcje XEL",
+      "gridPos": {
+        "x": 0,
+        "y": 109,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Odmowy są raportowane zbiorczo. Brak dopasowania celu przeszukania lub przerwanie interakcji może dać ten sam wpis. Odrzucenie nie identyfikuje konkretnego ciosu.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_unknown_player",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Nieznana broń · gracz",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_unknown_object",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Nieznana broń · pozostałe",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_street_retry",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Nieudana ponowna próba przeszukania",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "leonida_seat_stuck",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zablokowane wsiadanie",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 39,
+      "type": "timeseries",
+      "title": "Dostępność odczytów u klientów",
+      "gridPos": {
+        "x": 12,
+        "y": 109,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Ostatni odczyt w minucie. Sprawdzamy obecność potrzebnych funkcji. Powiązanie konkretnego auta może nadal być niedostępne.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_api_clients",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zgłoszeni",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_api_bridge",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Wspólne auta",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_api_nearby",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kierowcy",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "leonida_sync_api_camera",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kadr",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 40,
+      "type": "row",
+      "title": "07    /    Skuteczność korekt i obrażenia od pięści",
+      "gridPos": {
+        "x": 0,
+        "y": 117,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 41,
+      "type": "timeseries",
+      "title": "Pierwszy impuls · wynik i powody pominięcia",
+      "gridPos": {
+        "x": 0,
+        "y": 118,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Najczęstsze kody kick_gate w traffic_stall. Ograniczenia bezpieczeństwa mogą wstrzymać impuls. Pomijamy rzadsze kody, więc suma może być mniejsza od liczby zacięć.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#AD9CFF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "D"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "E"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_gate_kick_sent",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Wysłany",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_gate_kick_forward",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "forward",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_gate_kick_path_car",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "path_car",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "D",
+          "expr": "leonida_sync_gate_kick_collision",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "collision",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "E",
+          "expr": "leonida_sync_gate_kick_ahead",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "ahead",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 42,
+      "type": "timeseries",
+      "title": "Ruch auta po serii impulsów",
+      "gridPos": {
+        "x": 12,
+        "y": 118,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Porównanie gap_before_m i gap_after_m wewnątrz jednego traffic_burst_end. Zakończenia i początki mogą należeć do różnych minut lub zostać pominięte przez limit raportów.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_burst_ends",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Serie zakończone",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_burst_better",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Błąd zmalał",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_burst_worse_still",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Ruch <0,5 m i błąd wzrósł",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 43,
+      "type": "timeseries",
+      "title": "Prędkość kopii na końcu korekty",
+      "gridPos": {
+        "x": 0,
+        "y": 126,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Końcowy odczyt prędkości w vehicle_carry_end. Odczyt dotyczy jednej chwili i nie rozstrzyga o dalszym ruchu.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_carry_ends",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Źródło ≥5 m/s",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_carry_still",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "W tym kopia <1 m/s",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 44,
+      "type": "timeseries",
+      "title": "Pięści · największy spadek HP",
+      "gridPos": {
+        "x": 12,
+        "y": 126,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Maksymalna różnica między HP sprzed trafienia i minimum w krótkim oknie po nim. Tylko weapon=bare, bez nakładających się zdarzeń i pobliskiej odmowy. Pusta seria oznacza brak takiej próbki.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_bare_peak",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Utrata HP",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 45,
+      "type": "row",
+      "title": "08    /    Zacięcia aut NPC · ponowna kontrola kopii",
+      "gridPos": {
+        "x": 0,
+        "y": 134,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 46,
+      "type": "timeseries",
+      "title": "Czy kopia nadal pozostaje w tyle?",
+      "gridPos": {
+        "x": 0,
+        "y": 135,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Pierwsza próbka wymaga ruchu u źródła, błędu ≥12 m i kopii <1 m/s w promieniu 80 m. Kolejna kontrola następuje po 1,1–1,95 s. Zmiana warunków nie gwarantuje pełnej zgodności. Wynik może przypaść w innej minucie. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_replica_retry",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Ponowne kontrole",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_replica_repeatgap",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Utrzymany błąd",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_replica_clear",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Kryteria ustąpiły",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 47,
+      "type": "timeseries",
+      "title": "Kierowcy NPC · potwierdzenie obu klientów",
+      "gridPos": {
+        "x": 12,
+        "y": 135,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Tylko tymczasowi kierowcy uliczni po kolejnym zacięciu i przy błędzie co najmniej 24 m. Oba klienty muszą w ciągu 280 ms potwierdzić, że oba miejsca są poza kadrem. Brak potwierdzenia wstrzymuje działanie. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_replica_checks",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zapytania do pary",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_replica_confirmed",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Potwierdzone",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 48,
+      "type": "timeseries",
+      "title": "Wycofanie kierowcy z ruchu",
+      "gridPos": {
+        "x": 0,
+        "y": 143,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Wynik prośby o wycofanie tymczasowego kierowcy NPC. Nie mierzy odtworzenia auta ani jego pozycji na ekranie. Maksymalnie jedna próba co 45 s. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_replica_retired",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Silnik potwierdził",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_replica_refused",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odmowa lub błąd",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 49,
+      "type": "timeseries",
+      "title": "Zacięcia i korekty w tej samej minucie",
+      "gridPos": {
+        "x": 12,
+        "y": 143,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Zestawienie niezależnych liczników dla całego serwera. Kilka zacięć może dotyczyć jednego auta. Wspólna minuta nie oznacza wspólnego obiektu. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_stall_ambient_shared + leonida_sync_stall_npc_copy",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zacięcia ruchu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_vehicle_recoveries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Korekty silnika",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_replica_repeatgap",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Utrzymany błąd",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 50,
+      "type": "row",
+      "title": "09    /    Celowanie i pięści · odczyty po stronie graczy",
+      "gridPos": {
+        "x": 0,
+        "y": 151,
+        "w": 24,
+        "h": 1
+      },
+      "description": "",
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "id": 51,
+      "type": "timeseries",
+      "title": "Celowanie · drugi odczyt po 170 ms",
+      "gridPos": {
+        "x": 0,
+        "y": 152,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Dwa odczyty u tego samego obserwatora. Zanik punktu może być normalnym zakończeniem celowania. Brak punktu w obu próbkach wymaga porównania z liczbą kontroli celowania w sekcji 01. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_action_aimlate",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Punkt pojawił się",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_action_aimstillmissing",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Nadal brak punktu",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_action_aimended",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Punkt zniknął",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 52,
+      "type": "timeseries",
+      "title": "Nagłe zmiany kierunku celowania",
+      "gridPos": {
+        "x": 12,
+        "y": 152,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Najkrótszy kąt między dwoma kierunkami do punktu celowania po około 170 ms. Nie mierzy obrotu modelu. Pierwsze odczyty pochodzą z 15-sekundowych raportów, a zmiany kierunku mogą dotrzeć później. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_action_aimturn",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zmiana ≥100°",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_aim",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Pierwsze odczyty",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "max"
+          ]
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 53,
+      "type": "timeseries",
+      "title": "Pięści · wejście w walkę i reakcja gry",
+      "gridPos": {
+        "x": 0,
+        "y": 160,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Odseparowane w czasie sygnały nieuzbrojonego ataku pieszo w strefie 0. Gra jest pytana o stan walki w chwili wejścia i po około 110 ms. To nie jest liczba wymierzonych ciosów. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#64A9FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_action_attempt",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Sygnały ataku",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_action_native",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Stan walki aktywny",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_action_unknown",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Odczyt niedostępny",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    },
+    {
+      "id": 54,
+      "type": "timeseries",
+      "title": "Pięści · dopasowanie do zdarzenia trafienia",
+      "gridPos": {
+        "x": 12,
+        "y": 160,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Jedno dopasowanie czasowe na sygnał ataku, także przeciw obiektowi. Brak obejmuje chybienia i opóźnienia. Zgłoszenie dużych obrażeń gracza można porównać ze spadkiem HP w sekcji 07. Brak podstaw do wyliczenia skuteczności ciosów. Przyrost w minucie odebrania raportu. Powtórne odczyty statusu są pomijane. Po restarcie i przy braku danych mogą wystąpić przerwy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "leonida-prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2,
+            "fillOpacity": 13,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "gradientMode": "opacity",
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "A"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#42D6C1"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "B"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB454"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "C"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF737D"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "leonida_sync_action_paired",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zdarzenie w oknie",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "expr": "leonida_sync_action_noimpact",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Bez dopasowania",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "expr": "leonida_sync_action_large",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "leonida-prom"
+          },
+          "legendFormat": "Zgłoszono ≥100 obrażeń PvP",
+          "editorMode": "code",
+          "instant": false,
+          "range": true,
+          "format": "time_series"
+        }
+      ],
+      "options": {
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        },
+        "legend": {
+          "showLegend": true,
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": []
+        }
+      },
+      "maxDataPoints": 1800
+    }
+  ],
+  "links": [
+    {
+      "title": "Diagnostics",
+      "type": "link",
+      "url": "/d/leonida-live/diagnostics",
+      "keepTime": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    },
+    {
+      "title": "Diagnostyka 220",
+      "type": "link",
+      "url": "/d/leonida-sync220/diagnostyka-220",
+      "keepTime": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    },
+    {
+      "title": "Client activity",
+      "type": "link",
+      "url": "/d/leonida-clients/client-activity",
+      "keepTime": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    },
+    {
+      "title": "VPS capacity",
+      "type": "link",
+      "url": "/d/leonida-capacity/vps-capacity",
+      "keepTime": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    },
+    {
+      "title": "Monitoring health",
+      "type": "link",
+      "url": "/d/leonida-monitor/monitoring-health",
+      "keepTime": true,
+      "targetBlank": false,
+      "icon": "dashboard"
+    },
+    {
+      "title": "Alerts",
+      "type": "link",
+      "url": "http://127.0.0.1:9090/alerts",
+      "targetBlank": true,
+      "icon": "bell"
+    },
+    {
+      "title": "Prometheus",
+      "type": "link",
+      "url": "http://127.0.0.1:9090/query",
+      "targetBlank": true,
+      "icon": "external link"
+    }
+  ]
+}

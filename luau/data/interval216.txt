@@ -1,0 +1,638 @@
+-1 1 ev=gap src=ambient_shared id=101 secs=1.00 leap_m=0
+0 1 ev=gap src=ambient_shared id=102 secs=1.00 leap_m=0 skipped=1
+0 2 ev=vehicle_carry src=ambient_shared car=103 err_m=3.3 owner_mps=4.6 away_m=66 held=0
+1 1 ev=gap src=ambient_shared id=102 secs=1.02 leap_m=0 skipped=1
+2 1 ev=gap src=ambient_shared id=102 secs=1.02 leap_m=0 skipped=3
+3 2 ev=gap src=ambient_shared id=104 secs=1.03 leap_m=0
+3 1 ev=gap src=ambient_shared id=105 secs=1.02 leap_m=0 skipped=2
+4 1 ev=vehicle_carry src=npc_copy car=106 err_m=2.7 owner_mps=5.0 away_m=286 held=0
+7 1 ev=traffic_stall src=ambient_shared car=107 gap_m=8.3 owner_mps=19.2 cmd_mps=25.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+8 1 ev=vehicle_carry src=ambient_shared car=107 err_m=20.5 owner_mps=8.9 away_m=187 held=0
+10 2 ev=traffic_stall src=npc_copy car=108 gap_m=10.1 owner_mps=13.6 cmd_mps=18.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+10 2 ev=vehicle_carry src=npc_copy car=108 err_m=19.1 owner_mps=13.6 away_m=199 held=0
+11 2 ev=traffic_stall src=npc_copy car=109 gap_m=9.3 owner_mps=13.7 cmd_mps=19.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+12 2 ev=vehicle_carry src=npc_copy car=109 err_m=19.4 owner_mps=15.1 away_m=167 held=0 skipped=1
+13 2 ev=traffic_stall src=ambient_shared car=110 gap_m=8.7 owner_mps=21.3 cmd_mps=28.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+13 2 ev=vehicle_carry src=ambient_shared car=104 err_m=2.3 owner_mps=3.7 away_m=93 held=0
+13 2 ev=gap src=ambient_shared id=111 secs=0.46 leap_m=9 skipped=1
+14 2 ev=vehicle_carry src=ambient_shared car=111 err_m=20.3 owner_mps=10.8 away_m=157 held=0 skipped=1
+15 2 ev=traffic_stall src=ambient_shared car=112 gap_m=7.7 owner_mps=20.6 cmd_mps=27.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+16 2 ev=vehicle_carry src=ambient_shared car=112 err_m=23.4 owner_mps=21.5 away_m=158 held=0
+17 2 ev=traffic_stall src=ambient_shared car=113 gap_m=7.5 owner_mps=16.1 cmd_mps=21.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+17 2 ev=vehicle_recover src=ambient_shared car=113 why=frozen_far err_m=18.7 rtt_ms=37
+18 2 ev=traffic_stall src=ambient_shared car=114 gap_m=5.4 owner_mps=11.3 cmd_mps=16.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+19 2 ev=vehicle_recover src=ambient_shared car=114 why=frozen_far err_m=13.5 rtt_ms=37
+19 2 ev=traffic_stall src=ambient_shared car=115 gap_m=6.6 owner_mps=17.2 cmd_mps=23.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+20 2 ev=vehicle_recover src=ambient_shared car=115 why=frozen_far err_m=17.6 rtt_ms=37 skipped=2
+21 2 ev=traffic_stall src=ambient_shared car=114 gap_m=6.3 owner_mps=18.7 cmd_mps=24.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+21 2 ev=traffic_burst_end car=113 pulses=1 travel_m=29.2 gap_before_m=5.8 gap_after_m=0.5
+21 2 ev=vehicle_recover src=npc_copy car=116 why=frozen_far err_m=49.5 rtt_ms=0 skipped=1
+22 2 ev=vehicle_carry src=npc_copy car=116 err_m=23.3 owner_mps=24.0 away_m=173 held=0 skipped=1
+22 2 ev=vehicle_recover src=ambient_shared car=117 why=frozen_far err_m=13.6 rtt_ms=36 skipped=1
+22 2 ev=traffic_stall src=ambient_shared car=115 gap_m=7.1 owner_mps=19.7 cmd_mps=26.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=2
+23 1 ev=gap src=ambient_shared id=118 secs=1.01 leap_m=0 skipped=2
+24 2 ev=traffic_stall src=ambient_shared car=114 gap_m=33.9 owner_mps=27.1 cmd_mps=34.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=ahead skipped=1
+24 2 ev=vehicle_recover src=ambient_shared car=115 why=frozen_far err_m=41.4 rtt_ms=36 skipped=1
+26 2 ev=traffic_stall src=ambient_shared car=115 gap_m=31.2 owner_mps=23.5 cmd_mps=30.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=ahead skipped=1
+26 2 ev=vehicle_recover src=ambient_shared car=115 why=frozen_far err_m=46.9 rtt_ms=36 skipped=2
+27 1 ev=gap src=ambient_shared id=119 secs=1.02 leap_m=0
+27 2 ev=traffic_stall src=ambient_shared car=114 gap_m=9.0 owner_mps=26.3 cmd_mps=33.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+28 2 ev=vehicle_carry src=ambient_shared car=117 err_m=22.0 owner_mps=20.9 away_m=168 held=0
+28 2 ev=traffic_stall src=ambient_shared car=117 gap_m=7.4 owner_mps=20.9 cmd_mps=27.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+28 2 ev=vehicle_recover src=npc_copy car=120 why=frozen_far err_m=20.4 rtt_ms=0 skipped=2
+29 2 ev=traffic_stall src=ambient_shared car=121 gap_m=22.4 owner_mps=25.7 cmd_mps=32.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+30 2 ev=vehicle_recover src=ambient_shared car=121 why=frozen_far err_m=38.1 rtt_ms=37 skipped=3
+31 2 ev=vehicle_recover src=npc_copy car=120 why=frozen_far err_m=13.3 rtt_ms=0 skipped=1
+31 2 ev=traffic_stall src=npc_copy car=122 gap_m=8.7 owner_mps=12.9 cmd_mps=18.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+31 1 ev=gap src=ambient_shared id=123 secs=1.01 leap_m=0
+31 2 ev=vehicle_carry src=npc_copy car=124 err_m=10.4 owner_mps=20.5 away_m=199 held=0 skipped=1
+32 2 ev=traffic_stall src=npc_copy car=120 gap_m=4.8 owner_mps=5.3 cmd_mps=8.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=2
+32 2 ev=gap src=ambient_shared id=125 secs=1.00 leap_m=0
+33 2 ev=vehicle_recover src=ambient_shared car=117 why=frozen_far err_m=49.5 rtt_ms=36 skipped=2
+33 2 ev=vehicle_carry src=npc_copy car=120 err_m=12.0 owner_mps=8.5 away_m=175 held=0 skipped=1
+33 2 ev=gap src=ambient_shared id=125 secs=1.03 leap_m=0
+34 2 ev=traffic_stall src=npc_copy car=122 gap_m=5.1 owner_mps=13.3 cmd_mps=18.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=14.1 kick_gate=sent
+34 2 ev=gap src=ambient_shared id=125 secs=1.03 leap_m=0 skipped=2
+35 1 ev=gap src=ambient_shared id=126 secs=1.01 leap_m=0
+35 2 ev=vehicle_recover src=ambient_shared car=117 why=frozen_far err_m=51.8 rtt_ms=36 skipped=1
+35 2 ev=traffic_burst_end car=122 pulses=1 travel_m=20.2 gap_before_m=5.1 gap_after_m=0.4
+35 2 ev=gap src=ambient_shared id=127 secs=1.01 leap_m=0 skipped=1
+39 1 ev=gap src=ambient_shared id=128 secs=1.02 leap_m=0
+39 2 ev=gap src=ambient_shared id=129 secs=1.03 leap_m=0
+40 1 ev=vehicle_carry src=npc_copy car=106 err_m=2.3 owner_mps=3.1 away_m=67 held=0
+40 2 ev=traffic_stall src=ambient_shared car=130 gap_m=10.3 owner_mps=27.8 cmd_mps=34.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+40 2 ev=gap src=ambient_shared id=129 secs=1.03 leap_m=0 skipped=1
+41 2 ev=vehicle_carry src=ambient_shared car=130 err_m=29.4 owner_mps=28.2 away_m=192 held=0
+41 2 ev=gap src=ambient_shared id=113 secs=0.64 leap_m=0 skipped=1
+43 1 ev=gap src=ambient_shared id=131 secs=1.01 leap_m=0
+44 2 ev=traffic_stall src=ambient_shared car=132 gap_m=9.1 owner_mps=25.3 cmd_mps=32.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+45 2 ev=vehicle_carry src=ambient_shared car=132 err_m=25.5 owner_mps=25.8 away_m=198 held=0
+45 2 ev=gap src=ambient_shared id=113 secs=1.04 leap_m=0
+46 2 ev=gap src=ambient_shared id=113 secs=1.01 leap_m=0
+47 1 ev=gap src=ambient_shared id=133 secs=1.02 leap_m=0
+47 2 ev=gap src=ambient_shared id=113 secs=1.02 leap_m=0
+48 2 ev=vehicle_carry src=ambient_shared car=113 err_m=4.4 owner_mps=3.0 away_m=166 held=0
+48 2 ev=traffic_stall src=npc_copy car=134 gap_m=20.3 owner_mps=25.3 cmd_mps=32.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+51 1 ev=gap src=ambient_shared id=135 secs=1.02 leap_m=0
+51 2 ev=gap src=ambient_shared id=136 secs=1.03 leap_m=0 skipped=1
+53 2 ev=vehicle_carry src=ambient_shared car=113 err_m=2.2 owner_mps=3.4 away_m=185 held=0 skipped=1
+53 2 ev=gap src=ambient_shared id=136 secs=1.00 leap_m=0 skipped=2
+54 1 ev=gap src=ambient_shared id=137 secs=1.01 leap_m=0
+57 1 ev=traffic_stall src=ambient_shared car=138 gap_m=13.2 owner_mps=28.6 cmd_mps=35.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+58 1 ev=vehicle_carry src=ambient_shared car=138 err_m=29.9 owner_mps=26.1 away_m=199 held=0
+59 1 ev=gap src=ambient_shared id=139 secs=1.01 leap_m=0
+59 2 ev=gap src=ambient_shared id=140 secs=1.02 leap_m=0
+61 2 ev=gap src=ambient_shared id=141 secs=1.03 leap_m=0 skipped=1
+61 2 ev=vehicle_carry src=ambient_shared car=140 err_m=2.2 owner_mps=3.3 away_m=175 held=0 skipped=1
+62 2 ev=gap src=ambient_shared id=141 secs=1.02 leap_m=0
+62 2 ev=traffic_stall src=ambient_shared car=142 gap_m=9.6 owner_mps=17.1 cmd_mps=23.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+63 2 ev=gap src=ambient_shared id=141 secs=1.02 leap_m=0
+63 2 ev=vehicle_carry src=ambient_shared car=142 err_m=20.4 owner_mps=16.1 away_m=206 held=0
+63 1 ev=gap src=ambient_shared id=143 secs=1.01 leap_m=0
+63 2 ev=traffic_stall src=ambient_shared car=144 gap_m=11.6 owner_mps=26.2 cmd_mps=33.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+64 2 ev=vehicle_carry src=ambient_shared car=144 err_m=29.4 owner_mps=26.3 away_m=156 held=0
+66 2 ev=gap src=ambient_shared id=145 secs=1.02 leap_m=0
+67 1 ev=gap src=ambient_shared id=146 secs=1.01 leap_m=0
+67 2 ev=vehicle_carry src=ambient_shared car=141 err_m=2.2 owner_mps=3.4 away_m=89 held=0
+67 1 ev=traffic_stall src=npc_copy car=147 gap_m=22.8 owner_mps=28.3 cmd_mps=35.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+68 1 ev=vehicle_carry src=npc_copy car=147 err_m=42.4 owner_mps=29.0 away_m=209 held=0
+71 1 ev=gap src=ambient_shared id=148 secs=1.01 leap_m=0
+72 2 ev=traffic_stall src=npc_copy car=149 gap_m=18.1 owner_mps=24.2 cmd_mps=31.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+72 1 ev=vehicle_carry src=npc_copy car=106 err_m=2.4 owner_mps=3.2 away_m=159 held=0
+72 2 ev=vehicle_carry src=npc_copy car=149 err_m=34.2 owner_mps=23.6 away_m=176 held=0 skipped=1
+75 1 ev=gap src=ambient_shared id=150 secs=1.01 leap_m=0
+75 2 ev=traffic_stall src=ambient_shared car=151 gap_m=5.9 owner_mps=15.5 cmd_mps=21.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+76 2 ev=vehicle_carry src=ambient_shared car=151 err_m=16.5 owner_mps=15.8 away_m=151 held=0
+79 1 ev=gap src=ambient_shared id=152 secs=1.01 leap_m=0
+79 2 ev=gap src=ambient_shared id=140 secs=1.04 leap_m=0
+80 2 ev=gap src=ambient_shared id=140 secs=1.00 leap_m=0
+80 2 ev=traffic_stall src=ambient_shared car=153 gap_m=6.2 owner_mps=12.0 cmd_mps=16.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+81 2 ev=gap src=ambient_shared id=140 secs=1.03 leap_m=0
+81 2 ev=vehicle_carry src=ambient_shared car=153 err_m=14.8 owner_mps=13.9 away_m=203 held=0
+82 2 ev=gap src=ambient_shared id=140 secs=1.02 leap_m=0
+82 2 ev=traffic_stall src=ambient_shared car=154 gap_m=6.9 owner_mps=17.6 cmd_mps=23.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+83 1 ev=gap src=ambient_shared id=155 secs=1.01 leap_m=0
+83 2 ev=gap src=ambient_shared id=140 secs=1.03 leap_m=0
+84 2 ev=traffic_stall src=ambient_shared car=156 gap_m=7.5 owner_mps=10.8 cmd_mps=12.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+84 2 ev=gap src=ambient_shared id=140 secs=1.01 leap_m=0 skipped=1
+84 2 ev=vehicle_carry src=ambient_shared car=156 err_m=15.1 owner_mps=13.6 away_m=207 held=0
+85 2 ev=gap src=ambient_shared id=140 secs=1.03 leap_m=0
+85 2 ev=traffic_stall src=ambient_shared car=157 gap_m=9.0 owner_mps=18.7 cmd_mps=21.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+86 2 ev=vehicle_carry src=ambient_shared car=157 err_m=17.8 owner_mps=10.9 away_m=154 held=0
+86 2 ev=gap src=ambient_shared id=140 secs=1.00 leap_m=0 skipped=1
+87 2 ev=gap src=ambient_shared id=140 secs=1.02 leap_m=0 skipped=1
+87 1 ev=traffic_stall src=ambient_shared car=158 gap_m=13.9 owner_mps=31.9 cmd_mps=38.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+88 1 ev=vehicle_carry src=ambient_shared car=158 err_m=32.5 owner_mps=28.6 away_m=196 held=0
+91 2 ev=gap src=ambient_shared id=159 secs=1.00 leap_m=0
+92 2 ev=gap src=ambient_shared id=160 secs=0.56 leap_m=11
+93 2 ev=traffic_stall src=ambient_shared car=160 gap_m=14.7 owner_mps=15.1 cmd_mps=27.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+93 2 ev=vehicle_carry src=ambient_shared car=160 err_m=18.6 owner_mps=10.8 away_m=151 held=0
+94 2 ev=vehicle_carry src=ambient_shared car=140 err_m=2.2 owner_mps=3.5 away_m=89 held=0
+94 1 ev=vehicle_carry src=ambient_shared car=158 err_m=2.7 owner_mps=7.6 away_m=177 held=1
+94 2 ev=traffic_stall src=ambient_shared car=161 gap_m=7.5 owner_mps=15.9 cmd_mps=21.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+95 2 ev=gap src=ambient_shared id=162 secs=1.02 leap_m=0
+99 2 ev=gap src=ambient_shared id=163 secs=1.03 leap_m=0
+101 2 ev=traffic_stall src=ambient_shared car=140 gap_m=5.5 owner_mps=15.3 cmd_mps=20.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=path_car
+103 2 ev=gap src=ambient_shared id=164 secs=1.02 leap_m=0
+103 2 ev=traffic_stall src=npc_copy car=165 gap_m=5.3 owner_mps=11.8 cmd_mps=16.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+104 2 ev=vehicle_recover src=ambient_shared car=140 why=persistent xy_m=47.8 dz_m=0.2 err_m=47.8
+104 2 ev=vehicle_carry src=ambient_shared car=140 err_m=4.8 owner_mps=16.4 away_m=62 held=0 skipped=2
+107 2 ev=gap src=ambient_shared id=166 secs=1.02 leap_m=0
+107 1 ev=gap src=ambient_shared id=158 secs=1.03 leap_m=0
+108 1 ev=gap src=ambient_shared id=158 secs=1.01 leap_m=0 skipped=2
+109 1 ev=gap src=ambient_shared id=158 secs=1.00 leap_m=0 skipped=4
+110 1 ev=gap src=ambient_shared id=158 secs=1.00 leap_m=0 skipped=5
+111 2 ev=gap src=ambient_shared id=167 secs=1.01 leap_m=0
+111 1 ev=gap src=ambient_shared id=158 secs=1.01 leap_m=0 skipped=1
+112 1 ev=gap src=ambient_shared id=158 secs=1.02 leap_m=0 skipped=1
+112 2 ev=traffic_stall src=ambient_shared car=168 gap_m=7.1 owner_mps=15.1 cmd_mps=20.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side
+113 2 ev=vehicle_carry src=ambient_shared car=168 err_m=14.8 owner_mps=10.8 away_m=129 held=0 skipped=1
+113 1 ev=gap src=ambient_shared id=158 secs=1.01 leap_m=0 skipped=1
+114 2 ev=traffic_burst_end car=161 pulses=1 travel_m=23.1 gap_before_m=3.7 gap_after_m=0.3
+114 1 ev=gap src=ambient_shared id=158 secs=1.00 leap_m=0
+115 2 ev=gap src=ambient_shared id=169 secs=1.00 leap_m=0
+115 1 ev=gap src=ambient_shared id=158 secs=1.01 leap_m=0
+117 1 ev=gap src=ambient_shared id=170 secs=1.00 leap_m=0
+118 1 ev=gap src=ambient_shared id=171 secs=1.01 leap_m=0
+118 2 ev=traffic_stall src=ambient_shared car=172 gap_m=3.9 owner_mps=10.0 cmd_mps=14.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+120 2 ev=gap src=ambient_shared id=173 secs=1.01 leap_m=0
+121 1 ev=vehicle_carry src=ambient_shared car=158 err_m=2.2 owner_mps=3.3 away_m=91 held=0
+121 1 ev=gap src=ambient_shared id=174 secs=1.01 leap_m=0
+123 2 ev=traffic_stall src=ambient_shared car=173 gap_m=6.1 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.9 kick_gate=sent
+123 2 ev=gap src=ambient_shared id=175 secs=1.01 leap_m=0 skipped=1
+124 2 ev=traffic_burst_end car=173 pulses=1 travel_m=15.1 gap_before_m=6.1 gap_after_m=0.9
+124 2 ev=traffic_stall src=ambient_shared car=176 gap_m=6.4 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=6.0 kick_gate=sent skipped=1
+124 2 ev=gap src=ambient_shared id=177 secs=1.01 leap_m=0 skipped=1
+125 1 ev=gap src=ambient_shared id=178 secs=1.00 leap_m=0
+125 2 ev=vehicle_carry src=ambient_shared car=175 err_m=2.2 owner_mps=3.3 away_m=124 held=0
+126 2 ev=traffic_burst_end car=176 pulses=1 travel_m=15.6 gap_before_m=6.4 gap_after_m=1.1 skipped=1
+128 2 ev=traffic_stall src=npc_copy car=179 gap_m=14.1 owner_mps=18.5 cmd_mps=24.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+129 1 ev=gap src=ambient_shared id=180 secs=1.00 leap_m=0
+129 2 ev=vehicle_carry src=npc_copy car=179 err_m=26.5 owner_mps=18.5 away_m=134 held=0 skipped=1
+131 2 ev=gap src=ambient_shared id=177 secs=1.03 leap_m=0
+132 2 ev=vehicle_carry src=ambient_shared car=177 err_m=2.2 owner_mps=3.2 away_m=129 held=0
+133 1 ev=gap src=ambient_shared id=181 secs=1.01 leap_m=0
+134 2 ev=gap src=ambient_shared id=182 secs=1.00 leap_m=0
+135 2 ev=gap src=ambient_shared id=182 secs=1.01 leap_m=0
+135 1 ev=gap src=ambient_shared id=158 secs=0.70 leap_m=0
+135 2 ev=traffic_stall src=ambient_shared car=183 gap_m=15.7 owner_mps=30.6 cmd_mps=37.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+136 2 ev=gap src=ambient_shared id=182 secs=1.03 leap_m=0
+136 2 ev=vehicle_carry src=ambient_shared car=183 err_m=34.8 owner_mps=29.9 away_m=118 held=0
+137 1 ev=gap src=ambient_shared id=184 secs=1.00 leap_m=0
+137 2 ev=gap src=ambient_shared id=175 secs=1.01 leap_m=0
+138 2 ev=gap src=ambient_shared id=175 secs=1.02 leap_m=0
+139 2 ev=gap src=ambient_shared id=175 secs=1.00 leap_m=0
+140 2 ev=gap src=ambient_shared id=175 secs=1.02 leap_m=0
+141 1 ev=gap src=ambient_shared id=185 secs=1.02 leap_m=0
+141 2 ev=gap src=ambient_shared id=175 secs=1.03 leap_m=0
+143 2 ev=gap src=ambient_shared id=175 secs=1.02 leap_m=0 skipped=1
+144 2 ev=gap src=ambient_shared id=175 secs=1.02 leap_m=0 skipped=1
+145 2 ev=gap src=ambient_shared id=175 secs=1.00 leap_m=0 skipped=1
+145 1 ev=gap src=ambient_shared id=186 secs=1.01 leap_m=0
+146 2 ev=gap src=ambient_shared id=175 secs=1.01 leap_m=0 skipped=1
+148 2 ev=gap src=ambient_shared id=177 secs=1.00 leap_m=0 skipped=1
+149 2 ev=gap src=ambient_shared id=177 secs=1.03 leap_m=0
+149 1 ev=gap src=ambient_shared id=187 secs=1.00 leap_m=0
+149 2 ev=traffic_stall src=ambient_shared car=182 gap_m=5.4 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.8 kick_gate=sent
+151 2 ev=traffic_burst_end car=182 pulses=1 travel_m=13.8 gap_before_m=5.4 gap_after_m=0.8
+151 2 ev=gap src=ambient_shared id=188 secs=1.02 leap_m=0 skipped=1
+152 2 ev=vehicle_carry src=npc_copy car=189 err_m=7.8 owner_mps=8.5 away_m=150 held=0
+153 1 ev=gap src=ambient_shared id=190 secs=1.02 leap_m=0
+153 2 ev=vehicle_carry src=ambient_shared car=188 err_m=2.9 owner_mps=3.0 away_m=153 held=0
+154 1 ev=traffic_stall src=npc_copy car=191 gap_m=12.0 owner_mps=25.5 cmd_mps=32.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+154 2 ev=traffic_stall src=ambient_shared car=192 gap_m=16.1 owner_mps=31.1 cmd_mps=38.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+154 1 ev=vehicle_carry src=npc_copy car=191 err_m=30.0 owner_mps=25.9 away_m=365 held=0
+154 2 ev=vehicle_carry src=ambient_shared car=192 err_m=34.8 owner_mps=28.4 away_m=211 held=0
+155 2 ev=gap src=ambient_shared id=193 secs=0.47 leap_m=6
+155 2 ev=traffic_stall src=ambient_shared car=193 gap_m=5.8 owner_mps=8.1 cmd_mps=10.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+155 2 ev=vehicle_carry src=ambient_shared car=193 err_m=11.7 owner_mps=8.9 away_m=222 held=0
+156 2 ev=traffic_stall src=ambient_shared car=194 gap_m=9.2 owner_mps=13.7 cmd_mps=18.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+157 1 ev=gap src=ambient_shared id=195 secs=1.02 leap_m=0
+157 2 ev=vehicle_carry src=ambient_shared car=194 err_m=16.6 owner_mps=13.7 away_m=220 held=0
+159 2 ev=traffic_stall src=ambient_shared car=196 gap_m=11.4 owner_mps=15.7 cmd_mps=21.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+159 2 ev=vehicle_carry src=ambient_shared car=193 err_m=8.3 owner_mps=15.8 away_m=167 held=1
+161 2 ev=traffic_stall src=npc_copy car=197 gap_m=16.9 owner_mps=23.0 cmd_mps=30.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=2
+161 2 ev=vehicle_carry src=npc_copy car=198 err_m=22.1 owner_mps=15.9 away_m=148 held=0 skipped=1
+161 1 ev=gap src=ambient_shared id=199 secs=1.01 leap_m=0
+162 2 ev=vehicle_carry src=npc_copy car=198 err_m=5.3 owner_mps=15.9 away_m=134 held=1 skipped=6
+163 2 ev=vehicle_carry src=npc_copy car=198 err_m=5.4 owner_mps=15.9 away_m=119 held=1 skipped=5
+164 2 ev=vehicle_carry src=npc_copy car=198 err_m=5.4 owner_mps=15.9 away_m=105 held=1 skipped=5
+164 2 ev=traffic_stall src=ambient_shared car=200 gap_m=11.4 owner_mps=28.6 cmd_mps=35.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+165 2 ev=vehicle_carry src=npc_copy car=198 err_m=5.2 owner_mps=15.9 away_m=90 held=1 skipped=5
+165 1 ev=gap src=ambient_shared id=201 secs=1.01 leap_m=0
+165 2 ev=gap src=ambient_shared id=192 secs=1.00 leap_m=0
+166 2 ev=vehicle_carry src=ambient_shared car=193 err_m=5.1 owner_mps=15.9 away_m=75 held=1 skipped=7
+166 2 ev=traffic_stall src=ambient_shared car=202 gap_m=6.3 owner_mps=13.5 cmd_mps=18.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side
+167 2 ev=vehicle_recover src=ambient_shared car=202 why=frozen_far err_m=13.9 rtt_ms=37
+168 2 ev=vehicle_carry src=ambient_shared car=202 err_m=13.5 owner_mps=12.6 away_m=153 held=0 skipped=5
+168 2 ev=traffic_stall src=ambient_shared car=194 gap_m=6.4 owner_mps=18.4 cmd_mps=24.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=2
+169 1 ev=gap src=ambient_shared id=203 secs=1.02 leap_m=0
+169 2 ev=vehicle_carry src=ambient_shared car=204 err_m=26.4 owner_mps=17.9 away_m=194 held=0
+169 2 ev=traffic_stall src=ambient_shared car=202 gap_m=5.1 owner_mps=15.7 cmd_mps=21.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+170 2 ev=vehicle_recover src=npc_copy car=205 why=frozen_far err_m=34.1 rtt_ms=0 skipped=1
+171 2 ev=traffic_stall src=ambient_shared car=206 gap_m=6.6 owner_mps=14.9 cmd_mps=20.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side skipped=1
+172 2 ev=vehicle_recover src=ambient_shared car=206 why=frozen_far err_m=13.8 rtt_ms=36 skipped=2
+172 2 ev=traffic_stall src=npc_copy car=205 gap_m=9.5 owner_mps=27.0 cmd_mps=34.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+172 2 ev=vehicle_carry src=npc_copy car=205 err_m=19.8 owner_mps=26.9 away_m=176 held=0
+173 1 ev=gap src=ambient_shared id=207 secs=1.00 leap_m=0
+173 2 ev=traffic_burst_end car=194 pulses=1 travel_m=19.2 gap_before_m=6.6 gap_after_m=1.0 skipped=1
+173 2 ev=traffic_stall src=ambient_shared car=208 gap_m=7.1 owner_mps=18.4 cmd_mps=24.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+174 2 ev=vehicle_recover src=ambient_shared car=202 why=frozen_far err_m=41.9 rtt_ms=36 skipped=2
+174 1 ev=gap src=ambient_shared id=209 secs=1.02 leap_m=0
+174 2 ev=gap src=ambient_shared id=210 secs=0.51 leap_m=14
+175 2 ev=traffic_stall src=ambient_shared car=210 gap_m=18.5 owner_mps=19.6 cmd_mps=30.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+175 1 ev=gap src=ambient_shared id=209 secs=1.00 leap_m=0 skipped=1
+175 2 ev=vehicle_carry src=ambient_shared car=193 err_m=3.1 owner_mps=3.6 away_m=61 held=0 skipped=1
+175 2 ev=vehicle_recover src=ambient_shared car=210 why=frozen_far err_m=26.2 rtt_ms=36
+176 2 ev=traffic_stall src=ambient_shared car=211 gap_m=10.5 owner_mps=23.2 cmd_mps=30.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+176 1 ev=gap src=ambient_shared id=209 secs=1.02 leap_m=0 skipped=3
+176 2 ev=gap src=ambient_shared id=212 secs=0.99 leap_m=29
+177 2 ev=traffic_stall src=ambient_shared car=212 gap_m=35.4 owner_mps=25.9 cmd_mps=37.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=ahead skipped=2
+177 2 ev=vehicle_recover src=ambient_shared car=210 why=frozen_far err_m=28.6 rtt_ms=36 skipped=3
+178 1 ev=gap src=ambient_shared id=213 secs=1.02 leap_m=0 skipped=2
+178 2 ev=traffic_stall src=ambient_shared car=210 gap_m=5.9 owner_mps=17.0 cmd_mps=22.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+178 2 ev=vehicle_carry src=ambient_shared car=210 err_m=16.8 owner_mps=18.5 away_m=147 held=0
+179 2 ev=traffic_stall src=ambient_shared car=211 gap_m=8.5 owner_mps=23.7 cmd_mps=30.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=3
+179 2 ev=vehicle_recover src=ambient_shared car=214 why=frozen_far err_m=15.4 rtt_ms=36 skipped=6
+180 2 ev=vehicle_carry src=ambient_shared car=214 err_m=10.7 owner_mps=16.0 away_m=146 held=0 skipped=1
+180 2 ev=traffic_stall src=ambient_shared car=212 gap_m=7.9 owner_mps=23.1 cmd_mps=30.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=2
+180 2 ev=traffic_burst_end car=198 pulses=1 travel_m=25.5 gap_before_m=4.9 gap_after_m=0.4
+180 2 ev=vehicle_recover src=ambient_shared car=211 why=frozen_far err_m=49.3 rtt_ms=36 skipped=2
+181 2 ev=traffic_burst_end car=192 pulses=1 travel_m=26.0 gap_before_m=4.7 gap_after_m=0.4
+182 2 ev=vehicle_recover src=ambient_shared car=212 why=frozen_far err_m=47.0 rtt_ms=36
+182 2 ev=traffic_stall src=ambient_shared car=193 gap_m=46.5 owner_mps=14.6 cmd_mps=19.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=height skipped=1
+183 2 ev=traffic_stall src=ambient_shared car=212 gap_m=30.3 owner_mps=22.0 cmd_mps=28.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=ahead skipped=1
+183 1 ev=vehicle_carry src=npc_copy car=215 err_m=2.4 owner_mps=4.3 away_m=380 held=0
+183 2 ev=vehicle_carry src=ambient_shared car=212 err_m=40.5 owner_mps=22.0 away_m=167 held=0
+184 2 ev=vehicle_carry src=ambient_shared car=216 err_m=25.7 owner_mps=23.1 away_m=158 held=0
+185 2 ev=gap src=ambient_shared id=217 secs=1.02 leap_m=0
+185 2 ev=traffic_stall src=npc_copy car=198 gap_m=3.3 owner_mps=10.5 cmd_mps=15.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+185 2 ev=vehicle_recover src=ambient_shared car=193 why=persistent xy_m=74.7 dz_m=-2.2 err_m=74.8 skipped=1
+186 2 ev=vehicle_carry src=npc_copy car=198 err_m=4.2 owner_mps=12.1 away_m=150 held=0
+187 2 ev=traffic_stall src=npc_copy car=218 gap_m=16.4 owner_mps=24.4 cmd_mps=31.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+188 2 ev=vehicle_recover src=npc_copy car=218 why=frozen_far err_m=34.1 rtt_ms=0 skipped=1
+188 2 ev=vehicle_carry src=npc_copy car=218 err_m=7.7 owner_mps=25.4 away_m=151 held=0 skipped=1
+188 2 ev=traffic_stall src=npc_copy car=219 gap_m=9.0 owner_mps=26.5 cmd_mps=33.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+189 2 ev=gap src=ambient_shared id=220 secs=1.03 leap_m=0
+190 2 ev=vehicle_carry src=ambient_shared car=193 err_m=61.1 owner_mps=18.3 away_m=147 held=0
+190 2 ev=traffic_stall src=ambient_shared car=221 gap_m=7.7 owner_mps=17.4 cmd_mps=23.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side skipped=1
+191 2 ev=vehicle_recover src=ambient_shared car=221 why=frozen_far err_m=15.9 rtt_ms=39
+192 2 ev=traffic_stall src=ambient_shared car=193 gap_m=42.8 owner_mps=21.7 cmd_mps=28.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=ahead
+193 2 ev=vehicle_recover src=ambient_shared car=221 why=frozen_far err_m=25.2 rtt_ms=36
+193 2 ev=gap src=ambient_shared id=222 secs=1.02 leap_m=0
+193 2 ev=traffic_stall src=ambient_shared car=221 gap_m=4.9 owner_mps=13.9 cmd_mps=19.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+194 2 ev=gap src=ambient_shared id=223 secs=0.63 leap_m=15
+195 2 ev=traffic_stall src=ambient_shared car=193 gap_m=112.2 owner_mps=23.5 cmd_mps=30.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=height skipped=1
+195 2 ev=vehicle_carry src=ambient_shared car=221 err_m=30.0 owner_mps=14.8 away_m=144 held=0 skipped=2
+195 2 ev=vehicle_recover src=ambient_shared car=223 why=persistent xy_m=41.6 dz_m=-1.0 err_m=41.6
+197 2 ev=traffic_stall src=ambient_shared car=223 gap_m=20.1 owner_mps=16.9 cmd_mps=22.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+197 2 ev=vehicle_carry src=ambient_shared car=223 err_m=30.4 owner_mps=17.7 away_m=146 held=0 skipped=1
+198 2 ev=gap src=ambient_shared id=224 secs=1.01 leap_m=0
+199 2 ev=traffic_stall src=ambient_shared car=193 gap_m=8.0 owner_mps=23.7 cmd_mps=30.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+199 2 ev=gap src=ambient_shared id=224 secs=1.03 leap_m=0
+199 2 ev=vehicle_carry src=npc_copy car=198 err_m=7.5 owner_mps=23.6 away_m=280 held=1 skipped=1
+200 2 ev=gap src=ambient_shared id=224 secs=1.01 leap_m=0
+200 2 ev=traffic_stall src=ambient_shared car=225 gap_m=6.5 owner_mps=17.1 cmd_mps=22.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side
+201 2 ev=vehicle_carry src=ambient_shared car=225 err_m=14.9 owner_mps=12.2 away_m=149 held=0 skipped=1
+202 2 ev=gap src=ambient_shared id=226 secs=1.02 leap_m=0
+203 2 ev=traffic_stall src=ambient_shared car=227 gap_m=5.4 owner_mps=15.8 cmd_mps=21.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+203 2 ev=gap src=ambient_shared id=226 secs=1.02 leap_m=0
+203 2 ev=vehicle_recover src=ambient_shared car=227 why=frozen_far err_m=16.6 rtt_ms=36 skipped=1
+204 2 ev=traffic_stall src=ambient_shared car=228 gap_m=6.0 owner_mps=13.1 cmd_mps=18.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side
+204 2 ev=vehicle_recover src=ambient_shared car=228 why=frozen_far err_m=14.1 rtt_ms=36
+205 2 ev=vehicle_carry src=ambient_shared car=227 err_m=29.6 owner_mps=15.9 away_m=108 held=0
+206 2 ev=traffic_stall src=ambient_shared car=226 gap_m=6.0 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+206 2 ev=vehicle_recover src=ambient_shared car=224 why=frozen_far err_m=12.4 rtt_ms=36
+207 2 ev=gap src=ambient_shared id=229 secs=1.02 leap_m=0
+207 2 ev=vehicle_carry src=ambient_shared car=224 err_m=9.9 owner_mps=10.3 away_m=173 held=0 skipped=1
+207 2 ev=traffic_stall src=ambient_shared car=223 gap_m=9.1 owner_mps=25.7 cmd_mps=32.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+208 2 ev=gap src=ambient_shared id=226 secs=1.05 leap_m=0
+210 2 ev=vehicle_recover src=ambient_shared car=226 why=frozen_far err_m=12.0 rtt_ms=36
+210 2 ev=vehicle_carry src=ambient_shared car=226 err_m=2.2 owner_mps=3.7 away_m=170 held=0
+211 2 ev=gap src=ambient_shared id=230 secs=1.02 leap_m=0
+212 2 ev=traffic_stall src=ambient_shared car=225 gap_m=9.8 owner_mps=29.2 cmd_mps=36.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+212 2 ev=vehicle_carry src=ambient_shared car=225 err_m=10.8 owner_mps=29.2 away_m=277 held=1
+214 2 ev=gap src=ambient_shared id=227 secs=0.75 leap_m=0
+215 2 ev=vehicle_carry src=ambient_shared car=226 err_m=3.1 owner_mps=3.1 away_m=173 held=0
+216 1 ev=vehicle_carry src=npc_copy car=215 err_m=10.4 owner_mps=3.0 away_m=318 held=0
+216 2 ev=traffic_stall src=ambient_shared car=227 gap_m=5.4 owner_mps=5.0 cmd_mps=14.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.8 kick_gate=sent
+216 2 ev=gap src=ambient_shared id=231 secs=1.00 leap_m=17 skipped=2
+218 2 ev=traffic_burst_end car=227 pulses=1 travel_m=15.2 gap_before_m=5.4 gap_after_m=0.6
+218 2 ev=gap src=ambient_shared id=224 secs=1.01 leap_m=0 skipped=1
+219 2 ev=vehicle_carry src=ambient_shared car=232 err_m=24.0 owner_mps=14.4 away_m=305 held=0
+220 2 ev=gap src=ambient_shared id=233 secs=1.00 leap_m=0 skipped=4
+221 2 ev=gap src=ambient_shared id=233 secs=1.03 leap_m=0 skipped=1
+222 2 ev=gap src=ambient_shared id=233 secs=1.01 leap_m=0 skipped=1
+223 2 ev=gap src=ambient_shared id=234 secs=1.03 leap_m=0 skipped=2
+224 2 ev=gap src=ambient_shared id=224 secs=1.01 leap_m=0 skipped=2
+225 2 ev=gap src=ambient_shared id=224 secs=1.01 leap_m=0 skipped=1
+227 2 ev=gap src=ambient_shared id=235 secs=1.03 leap_m=0
+228 1 ev=traffic_stall src=ambient_shared car=236 gap_m=5.5 owner_mps=12.2 cmd_mps=17.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+228 2 ev=gap src=ambient_shared id=237 secs=1.02 leap_m=0 skipped=2
+228 1 ev=vehicle_carry src=ambient_shared car=236 err_m=12.9 owner_mps=12.3 away_m=208 held=0
+229 2 ev=gap src=ambient_shared id=237 secs=1.01 leap_m=0
+229 2 ev=traffic_stall src=ambient_shared car=233 gap_m=3.9 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.6 kick_gate=sent
+230 2 ev=gap src=ambient_shared id=238 secs=1.01 leap_m=0 skipped=2
+231 2 ev=traffic_burst_end car=233 pulses=1 travel_m=14.8 gap_before_m=3.9 gap_after_m=0.3
+231 2 ev=gap src=ambient_shared id=238 secs=1.01 leap_m=0 skipped=3
+231 2 ev=traffic_stall src=ambient_shared car=237 gap_m=5.9 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.9 kick_gate=sent skipped=1
+232 2 ev=vehicle_carry src=ambient_shared car=224 err_m=2.2 owner_mps=3.1 away_m=84 held=0
+232 1 ev=gap src=ambient_shared id=239 secs=1.01 leap_m=0
+232 2 ev=gap src=ambient_shared id=227 secs=1.01 leap_m=0 skipped=2
+233 2 ev=traffic_burst_end car=237 pulses=1 travel_m=15.1 gap_before_m=5.9 gap_after_m=0.9 skipped=1
+233 1 ev=gap src=ambient_shared id=239 secs=1.01 leap_m=0
+233 2 ev=vehicle_carry src=ambient_shared car=238 err_m=3.4 owner_mps=3.0 away_m=92 held=0
+234 1 ev=gap src=ambient_shared id=239 secs=1.01 leap_m=0
+234 2 ev=vehicle_carry src=ambient_shared car=227 err_m=2.2 owner_mps=3.7 away_m=159 held=0 skipped=1
+235 2 ev=gap src=ambient_shared id=240 secs=1.01 leap_m=0 skipped=3
+236 2 ev=traffic_stall src=ambient_shared car=241 gap_m=13.4 owner_mps=25.6 cmd_mps=27.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+236 1 ev=gap src=ambient_shared id=242 secs=1.01 leap_m=0 skipped=1
+236 2 ev=vehicle_carry src=ambient_shared car=241 err_m=29.4 owner_mps=29.1 away_m=152 held=0
+237 1 ev=gap src=ambient_shared id=242 secs=1.01 leap_m=0
+238 2 ev=traffic_stall src=npc_copy car=243 gap_m=18.1 owner_mps=25.1 cmd_mps=32.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+238 1 ev=gap src=ambient_shared id=244 secs=1.00 leap_m=0 skipped=2
+239 2 ev=vehicle_carry src=npc_copy car=243 err_m=35.7 owner_mps=25.9 away_m=162 held=0
+239 2 ev=gap src=ambient_shared id=245 secs=1.02 leap_m=0 skipped=1
+240 1 ev=gap src=ambient_shared id=244 secs=1.01 leap_m=0 skipped=1
+240 2 ev=gap src=ambient_shared id=246 secs=0.56 leap_m=17
+240 2 ev=traffic_stall src=ambient_shared car=246 gap_m=15.1 owner_mps=26.5 cmd_mps=28.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+241 2 ev=vehicle_carry src=ambient_shared car=246 err_m=29.4 owner_mps=28.5 away_m=152 held=0
+243 2 ev=gap src=ambient_shared id=247 secs=1.00 leap_m=0
+245 2 ev=traffic_stall src=npc_copy car=248 gap_m=3.0 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+245 2 ev=gap src=ambient_shared id=237 secs=1.10 leap_m=0
+245 2 ev=vehicle_carry src=npc_copy car=248 err_m=4.9 owner_mps=5.6 away_m=342 held=0
+246 1 ev=gap src=ambient_shared id=236 secs=0.68 leap_m=0 skipped=1
+246 2 ev=gap src=ambient_shared id=249 secs=1.02 leap_m=0 skipped=1
+247 1 ev=vehicle_carry src=ambient_shared car=236 err_m=2.2 owner_mps=3.5 away_m=61 held=0
+248 2 ev=gap src=ambient_shared id=237 secs=1.00 leap_m=0 skipped=1
+249 2 ev=gap src=ambient_shared id=237 secs=1.02 leap_m=0
+249 1 ev=gap src=ambient_shared id=236 secs=1.00 leap_m=0
+250 1 ev=gap src=ambient_shared id=236 secs=1.02 leap_m=0
+251 2 ev=gap src=ambient_shared id=250 secs=1.00 leap_m=0 skipped=1
+251 1 ev=gap src=ambient_shared id=236 secs=1.02 leap_m=0
+251 2 ev=traffic_stall src=ambient_shared car=251 gap_m=10.0 owner_mps=28.4 cmd_mps=35.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+252 2 ev=vehicle_carry src=ambient_shared car=251 err_m=28.9 owner_mps=27.5 away_m=152 held=0
+252 1 ev=gap src=ambient_shared id=236 secs=1.02 leap_m=0
+252 2 ev=gap src=ambient_shared id=237 secs=1.02 leap_m=0 skipped=1
+253 1 ev=gap src=ambient_shared id=236 secs=1.00 leap_m=0
+254 2 ev=gap src=ambient_shared id=224 secs=1.12 leap_m=0
+254 1 ev=gap src=ambient_shared id=236 secs=1.01 leap_m=0
+255 1 ev=traffic_stall src=ambient_shared car=252 gap_m=5.3 owner_mps=13.7 cmd_mps=18.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+255 2 ev=gap src=ambient_shared id=224 secs=1.00 leap_m=0 skipped=1
+255 2 ev=traffic_stall src=ambient_shared car=237 gap_m=6.3 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision skipped=1
+255 2 ev=vehicle_carry src=ambient_shared car=237 err_m=8.1 owner_mps=5.7 away_m=158 held=0 skipped=1
+255 1 ev=gap src=ambient_shared id=236 secs=1.01 leap_m=0
+255 1 ev=vehicle_carry src=ambient_shared car=252 err_m=14.8 owner_mps=13.7 away_m=211 held=0
+257 2 ev=gap src=ambient_shared id=224 secs=1.02 leap_m=0 skipped=1
+257 1 ev=vehicle_carry src=ambient_shared car=236 err_m=2.2 owner_mps=3.7 away_m=63 held=0 skipped=1
+257 1 ev=traffic_stall src=ambient_shared car=253 gap_m=5.3 owner_mps=14.3 cmd_mps=19.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+258 2 ev=gap src=ambient_shared id=226 secs=0.91 leap_m=0 skipped=3
+259 2 ev=vehicle_carry src=ambient_shared car=224 err_m=2.2 owner_mps=3.1 away_m=174 held=0
+260 2 ev=gap src=ambient_shared id=254 secs=1.02 leap_m=0 skipped=1
+260 2 ev=vehicle_carry src=ambient_shared car=226 err_m=3.4 owner_mps=3.0 away_m=164 held=0
+262 2 ev=gap src=ambient_shared id=255 secs=1.02 leap_m=0
+263 2 ev=gap src=ambient_shared id=255 secs=1.02 leap_m=0
+265 1 ev=vehicle_carry src=npc_copy car=215 err_m=2.5 owner_mps=8.0 away_m=141 held=1 skipped=1
+268 2 ev=vehicle_carry src=ambient_shared car=255 err_m=10.8 owner_mps=3.0 away_m=169 held=0
+268 1 ev=gap src=ambient_shared id=256 secs=1.00 leap_m=0 skipped=1
+268 2 ev=gap src=ambient_shared id=257 secs=1.02 leap_m=0 skipped=1
+269 1 ev=gap src=ambient_shared id=256 secs=1.02 leap_m=0
+270 1 ev=gap src=ambient_shared id=256 secs=1.01 leap_m=0
+270 2 ev=traffic_stall src=ambient_shared car=254 gap_m=5.3 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.8 kick_gate=sent
+271 1 ev=traffic_stall src=ambient_shared car=253 gap_m=4.2 owner_mps=12.2 cmd_mps=17.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=12.8 kick_gate=sent
+272 2 ev=traffic_burst_end car=254 pulses=1 travel_m=14.8 gap_before_m=5.3 gap_after_m=0.7
+273 1 ev=traffic_burst_end car=253 pulses=1 travel_m=22.3 gap_before_m=4.2 gap_after_m=0.4
+273 2 ev=gap src=ambient_shared id=258 secs=1.00 leap_m=0
+273 2 ev=traffic_stall src=npc_copy car=259 gap_m=19.0 owner_mps=25.8 cmd_mps=32.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+274 2 ev=vehicle_carry src=npc_copy car=259 err_m=34.9 owner_mps=22.6 away_m=151 held=0
+276 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0
+277 2 ev=gap src=ambient_shared id=260 secs=1.01 leap_m=0
+277 1 ev=gap src=ambient_shared id=253 secs=1.00 leap_m=0 skipped=1
+278 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0 skipped=2
+279 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0 skipped=1
+280 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0 skipped=1
+281 2 ev=gap src=ambient_shared id=261 secs=1.01 leap_m=0
+281 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0 skipped=1
+282 2 ev=gap src=ambient_shared id=255 secs=0.74 leap_m=0 skipped=1
+282 2 ev=traffic_stall src=npc_copy car=262 gap_m=11.9 owner_mps=16.0 cmd_mps=21.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+282 1 ev=gap src=ambient_shared id=253 secs=1.01 leap_m=0 skipped=1
+283 2 ev=vehicle_carry src=npc_copy car=262 err_m=22.7 owner_mps=15.6 away_m=167 held=0
+283 1 ev=vehicle_carry src=ambient_shared car=252 err_m=2.2 owner_mps=3.2 away_m=64 held=0
+284 2 ev=traffic_stall src=ambient_shared car=263 gap_m=8.2 owner_mps=16.4 cmd_mps=22.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+284 2 ev=vehicle_carry src=ambient_shared car=263 err_m=14.8 owner_mps=11.2 away_m=149 held=0 skipped=1
+285 2 ev=gap src=ambient_shared id=264 secs=1.01 leap_m=0
+285 1 ev=traffic_stall src=ambient_shared car=253 gap_m=5.7 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.9 kick_gate=sent
+286 2 ev=traffic_burst_end car=265 pulses=1 travel_m=15.1 gap_before_m=5.9 gap_after_m=0.9
+286 1 ev=traffic_burst_end car=253 pulses=1 travel_m=14.0 gap_before_m=5.7 gap_after_m=0.9
+287 1 ev=vehicle_carry src=ambient_shared car=236 err_m=7.6 owner_mps=24.7 away_m=269 held=1
+289 2 ev=gap src=ambient_shared id=266 secs=1.01 leap_m=0
+293 2 ev=gap src=ambient_shared id=267 secs=1.00 leap_m=0
+293 2 ev=traffic_stall src=npc_copy car=268 gap_m=14.9 owner_mps=20.5 cmd_mps=27.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+293 2 ev=vehicle_carry src=npc_copy car=268 err_m=29.0 owner_mps=21.9 away_m=150 held=0
+297 2 ev=gap src=ambient_shared id=269 secs=1.00 leap_m=0
+300 2 ev=gap src=ambient_shared id=270 secs=0.49 leap_m=12
+300 2 ev=traffic_stall src=ambient_shared car=270 gap_m=15.4 owner_mps=14.5 cmd_mps=26.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+301 2 ev=vehicle_carry src=ambient_shared car=270 err_m=19.0 owner_mps=11.3 away_m=145 held=0
+302 1 ev=gap src=ambient_shared id=271 secs=1.02 leap_m=0 skipped=1
+302 2 ev=gap src=ambient_shared id=272 secs=1.01 leap_m=0 skipped=1
+303 2 ev=traffic_stall src=ambient_shared car=273 gap_m=7.5 owner_mps=14.3 cmd_mps=19.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+303 1 ev=gap src=ambient_shared id=271 secs=1.00 leap_m=0
+303 2 ev=gap src=ambient_shared id=272 secs=1.03 leap_m=0
+304 2 ev=vehicle_carry src=ambient_shared car=273 err_m=15.1 owner_mps=11.1 away_m=148 held=0
+304 1 ev=gap src=ambient_shared id=271 secs=1.02 leap_m=0 skipped=1
+304 2 ev=gap src=ambient_shared id=272 secs=1.01 leap_m=0
+306 1 ev=gap src=ambient_shared id=274 secs=1.02 leap_m=0 skipped=1
+306 2 ev=traffic_stall src=npc_copy car=275 gap_m=5.8 owner_mps=15.9 cmd_mps=21.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+307 2 ev=vehicle_carry src=npc_copy car=275 err_m=19.2 owner_mps=17.4 away_m=146 held=0
+308 2 ev=vehicle_carry src=ambient_shared car=273 err_m=5.8 owner_mps=19.1 away_m=147 held=1 skipped=6
+309 2 ev=gap src=ambient_shared id=276 secs=1.02 leap_m=0 skipped=1
+310 2 ev=vehicle_carry src=ambient_shared car=273 err_m=6.7 owner_mps=21.0 away_m=155 held=1 skipped=5
+311 2 ev=traffic_stall src=ambient_shared car=272 gap_m=4.7 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.7 kick_gate=sent
+311 2 ev=vehicle_carry src=ambient_shared car=273 err_m=5.8 owner_mps=19.3 away_m=165 held=1 skipped=5
+312 2 ev=vehicle_carry src=npc_copy car=275 err_m=5.4 owner_mps=17.8 away_m=177 held=1 skipped=7
+312 2 ev=traffic_burst_end car=272 pulses=1 travel_m=14.5 gap_before_m=4.7 gap_after_m=0.5
+313 2 ev=gap src=ambient_shared id=277 secs=1.03 leap_m=0 skipped=1
+313 2 ev=vehicle_carry src=ambient_shared car=273 err_m=5.5 owner_mps=17.8 away_m=191 held=1 skipped=6
+314 1 ev=gap src=ambient_shared id=278 secs=1.00 leap_m=0
+314 2 ev=vehicle_carry src=npc_copy car=275 err_m=5.9 owner_mps=19.8 away_m=207 held=1 skipped=6
+315 1 ev=gap src=ambient_shared id=278 secs=1.01 leap_m=0
+316 1 ev=gap src=ambient_shared id=278 secs=1.01 leap_m=0
+316 2 ev=vehicle_carry src=npc_copy car=275 err_m=6.6 owner_mps=22.0 away_m=242 held=1 skipped=6
+317 2 ev=gap src=ambient_shared id=279 secs=1.03 leap_m=30
+319 2 ev=gap src=ambient_shared id=280 secs=1.01 leap_m=0
+319 1 ev=gap src=ambient_shared id=281 secs=1.02 leap_m=0
+320 2 ev=traffic_stall src=npc_copy car=282 gap_m=14.9 owner_mps=20.9 cmd_mps=27.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+320 1 ev=gap src=ambient_shared id=281 secs=1.01 leap_m=0
+320 2 ev=vehicle_carry src=npc_copy car=282 err_m=28.9 owner_mps=20.4 away_m=148 held=0 skipped=4
+321 1 ev=gap src=ambient_shared id=281 secs=1.01 leap_m=0
+321 2 ev=gap src=ambient_shared id=283 secs=0.45 leap_m=7
+321 2 ev=traffic_stall src=ambient_shared car=283 gap_m=6.2 owner_mps=13.6 cmd_mps=15.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+322 2 ev=vehicle_carry src=ambient_shared car=283 err_m=20.7 owner_mps=16.0 away_m=145 held=0
+323 2 ev=traffic_stall src=npc_copy car=282 gap_m=9.8 owner_mps=19.1 cmd_mps=25.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+323 2 ev=gap src=ambient_shared id=284 secs=1.01 leap_m=0
+323 2 ev=vehicle_recover src=npc_copy car=282 why=frozen_far err_m=19.9 rtt_ms=0
+323 1 ev=gap src=ambient_shared id=281 secs=2.02 leap_m=0
+323 2 ev=vehicle_carry src=npc_copy car=282 err_m=6.1 owner_mps=18.8 away_m=159 held=1
+327 2 ev=gap src=ambient_shared id=285 secs=1.02 leap_m=0
+327 2 ev=traffic_stall src=ambient_shared car=286 gap_m=7.6 owner_mps=18.1 cmd_mps=24.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=side
+327 2 ev=vehicle_carry src=ambient_shared car=287 err_m=11.3 owner_mps=21.5 away_m=276 held=1
+328 2 ev=traffic_stall src=npc_copy car=288 gap_m=16.5 owner_mps=21.5 cmd_mps=28.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+329 2 ev=vehicle_carry src=npc_copy car=288 err_m=29.9 owner_mps=18.3 away_m=162 held=0 skipped=1
+331 2 ev=gap src=ambient_shared id=289 secs=1.02 leap_m=0
+334 2 ev=traffic_stall src=ambient_shared car=290 gap_m=7.9 owner_mps=16.9 cmd_mps=22.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+334 2 ev=vehicle_carry src=ambient_shared car=290 err_m=14.8 owner_mps=9.5 away_m=150 held=0
+335 2 ev=gap src=ambient_shared id=291 secs=1.01 leap_m=0
+337 2 ev=gap src=ambient_shared id=292 secs=0.47 leap_m=11
+337 2 ev=traffic_stall src=ambient_shared car=292 gap_m=15.0 owner_mps=18.9 cmd_mps=30.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+338 2 ev=vehicle_carry src=ambient_shared car=292 err_m=24.2 owner_mps=20.2 away_m=148 held=0
+338 2 ev=traffic_stall src=ambient_shared car=293 gap_m=6.4 owner_mps=16.5 cmd_mps=22.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+339 2 ev=vehicle_carry src=ambient_shared car=293 err_m=17.1 owner_mps=16.0 away_m=149 held=0
+341 2 ev=gap src=ambient_shared id=294 secs=1.02 leap_m=0
+341 2 ev=vehicle_carry src=ambient_shared car=295 err_m=19.5 owner_mps=15.9 away_m=175 held=0 skipped=1
+343 2 ev=vehicle_carry src=ambient_shared car=295 err_m=4.8 owner_mps=16.0 away_m=214 held=1
+343 2 ev=traffic_stall src=npc_copy car=296 gap_m=18.8 owner_mps=25.9 cmd_mps=32.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward skipped=1
+344 2 ev=vehicle_recover src=npc_copy car=296 why=frozen_far err_m=37.2 rtt_ms=0
+345 1 ev=gap src=ambient_shared id=297 secs=1.00 leap_m=0
+345 2 ev=vehicle_carry src=npc_copy car=296 err_m=43.1 owner_mps=26.0 away_m=168 held=0
+346 1 ev=gap src=ambient_shared id=297 secs=1.02 leap_m=0 skipped=1
+347 1 ev=gap src=ambient_shared id=298 secs=1.02 leap_m=0 skipped=2
+348 2 ev=gap src=ambient_shared id=299 secs=1.00 leap_m=0
+349 2 ev=traffic_stall src=ambient_shared car=300 gap_m=6.6 owner_mps=15.9 cmd_mps=21.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+349 2 ev=vehicle_carry src=ambient_shared car=290 err_m=6.5 owner_mps=20.5 away_m=281 held=1
+349 2 ev=gap src=ambient_shared id=299 secs=1.01 leap_m=0
+349 2 ev=vehicle_recover src=ambient_shared car=300 why=frozen_far err_m=17.2 rtt_ms=36
+350 2 ev=gap src=ambient_shared id=301 secs=1.02 leap_m=0
+351 2 ev=traffic_stall src=ambient_shared car=299 gap_m=4.8 owner_mps=5.0 cmd_mps=14.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.7 kick_gate=sent
+351 2 ev=vehicle_carry src=ambient_shared car=300 err_m=9.6 owner_mps=4.5 away_m=167 held=0
+352 2 ev=gap src=ambient_shared id=301 secs=1.02 leap_m=0 skipped=1
+353 2 ev=traffic_burst_end car=299 pulses=1 travel_m=14.2 gap_before_m=4.8 gap_after_m=0.5
+355 2 ev=gap src=ambient_shared id=302 secs=1.03 leap_m=0 skipped=1
+355 2 ev=traffic_stall src=npc_copy car=303 gap_m=14.1 owner_mps=20.0 cmd_mps=26.4 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+356 2 ev=vehicle_recover src=npc_copy car=303 why=frozen_far err_m=28.4 rtt_ms=0
+357 2 ev=traffic_stall src=ambient_shared car=301 gap_m=3.1 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+357 2 ev=vehicle_carry src=npc_copy car=303 err_m=31.4 owner_mps=23.0 away_m=168 held=0
+359 2 ev=gap src=ambient_shared id=304 secs=1.00 leap_m=34
+360 2 ev=traffic_stall src=ambient_shared car=305 gap_m=8.6 owner_mps=19.7 cmd_mps=26.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+360 1 ev=vehicle_carry src=npc_copy car=303 err_m=2.2 owner_mps=4.1 away_m=201 held=0
+361 2 ev=vehicle_carry src=ambient_shared car=305 err_m=21.5 owner_mps=19.4 away_m=156 held=0 skipped=1
+361 2 ev=gap src=ambient_shared id=306 secs=1.00 leap_m=0 skipped=1
+362 2 ev=gap src=ambient_shared id=306 secs=1.02 leap_m=0
+363 2 ev=vehicle_carry src=ambient_shared car=307 err_m=2.8 owner_mps=4.0 away_m=171 held=0
+364 2 ev=vehicle_carry src=ambient_shared car=306 err_m=2.4 owner_mps=3.0 away_m=166 held=0
+364 2 ev=gap src=ambient_shared id=299 secs=1.10 leap_m=0 skipped=1
+366 2 ev=gap src=ambient_shared id=299 secs=1.02 leap_m=0 skipped=1
+366 2 ev=traffic_stall src=ambient_shared car=305 gap_m=6.8 owner_mps=19.4 cmd_mps=25.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+367 2 ev=vehicle_carry src=ambient_shared car=305 err_m=9.7 owner_mps=19.5 away_m=283 held=1
+367 2 ev=gap src=ambient_shared id=299 secs=1.01 leap_m=0
+368 2 ev=gap src=ambient_shared id=306 secs=1.00 leap_m=0 skipped=2
+369 2 ev=gap src=ambient_shared id=306 secs=1.01 leap_m=0
+370 2 ev=gap src=ambient_shared id=306 secs=1.02 leap_m=0 skipped=1
+371 2 ev=gap src=ambient_shared id=306 secs=1.01 leap_m=0
+372 2 ev=gap src=ambient_shared id=308 secs=1.02 leap_m=0 skipped=1
+373 2 ev=vehicle_carry src=ambient_shared car=306 err_m=2.2 owner_mps=3.1 away_m=168 held=0
+374 1 ev=gap src=ambient_shared id=309 secs=1.00 leap_m=0 skipped=1
+375 2 ev=gap src=ambient_shared id=310 secs=1.02 leap_m=0
+375 1 ev=gap src=ambient_shared id=309 secs=1.01 leap_m=0
+376 2 ev=gap src=ambient_shared id=310 secs=1.03 leap_m=0
+376 1 ev=gap src=ambient_shared id=309 secs=1.01 leap_m=0
+377 2 ev=gap src=ambient_shared id=307 secs=1.03 leap_m=0 skipped=3
+378 2 ev=gap src=ambient_shared id=307 secs=1.01 leap_m=0 skipped=2
+379 2 ev=gap src=ambient_shared id=307 secs=1.03 leap_m=0 skipped=3
+380 2 ev=vehicle_carry src=ambient_shared car=310 err_m=2.2 owner_mps=3.1 away_m=161 held=0
+380 2 ev=gap src=ambient_shared id=307 secs=1.02 leap_m=0 skipped=2
+382 2 ev=gap src=ambient_shared id=310 secs=1.01 leap_m=0 skipped=3
+383 2 ev=gap src=ambient_shared id=310 secs=1.01 leap_m=0 skipped=3
+384 2 ev=vehicle_carry src=ambient_shared car=310 err_m=2.2 owner_mps=3.5 away_m=166 held=0 skipped=1
+384 2 ev=gap src=ambient_shared id=307 secs=1.02 leap_m=0 skipped=1
+385 2 ev=gap src=ambient_shared id=311 secs=1.00 leap_m=0
+385 2 ev=vehicle_carry src=ambient_shared car=312 err_m=3.9 owner_mps=3.0 away_m=168 held=0
+387 2 ev=vehicle_carry src=ambient_shared car=313 err_m=2.2 owner_mps=3.5 away_m=176 held=0
+387 2 ev=traffic_stall src=ambient_shared car=314 gap_m=14.8 owner_mps=19.2 cmd_mps=25.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+388 2 ev=vehicle_carry src=ambient_shared car=314 err_m=22.5 owner_mps=11.3 away_m=144 held=0
+391 2 ev=gap src=ambient_shared id=315 secs=1.03 leap_m=15 skipped=1
+391 2 ev=vehicle_carry src=ambient_shared car=307 err_m=2.2 owner_mps=3.5 away_m=84 held=0
+392 2 ev=gap src=ambient_shared id=306 secs=1.02 leap_m=0 skipped=1
+393 2 ev=vehicle_carry src=ambient_shared car=306 err_m=2.2 owner_mps=3.3 away_m=104 held=0 skipped=2
+397 2 ev=gap src=ambient_shared id=316 secs=1.03 leap_m=0 skipped=1
+397 2 ev=vehicle_carry src=ambient_shared car=317 err_m=3.0 owner_mps=10.2 away_m=63 held=1
+401 2 ev=gap src=ambient_shared id=318 secs=1.01 leap_m=0
+401 2 ev=vehicle_carry src=ambient_shared car=313 err_m=9.0 owner_mps=25.9 away_m=254 held=1
+403 2 ev=gap src=ambient_shared id=319 secs=1.02 leap_m=27
+405 2 ev=gap src=ambient_shared id=320 secs=1.00 leap_m=24
+405 2 ev=vehicle_carry src=ambient_shared car=320 err_m=32.2 owner_mps=17.9 away_m=295 held=0
+406 1 ev=gap src=ambient_shared id=321 secs=1.02 leap_m=0 skipped=1
+406 2 ev=traffic_stall src=ambient_shared car=322 gap_m=7.4 owner_mps=12.3 cmd_mps=17.2 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+407 2 ev=vehicle_carry src=ambient_shared car=322 err_m=14.3 owner_mps=10.3 away_m=146 held=0
+407 1 ev=gap src=ambient_shared id=321 secs=1.01 leap_m=0 skipped=1
+407 2 ev=traffic_stall src=ambient_shared car=323 gap_m=10.1 owner_mps=19.3 cmd_mps=25.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+408 2 ev=gap src=ambient_shared id=312 secs=1.06 leap_m=0 skipped=2
+408 1 ev=gap src=ambient_shared id=321 secs=1.01 leap_m=0 skipped=1
+408 2 ev=vehicle_carry src=ambient_shared car=323 err_m=23.2 owner_mps=19.4 away_m=263 held=0
+409 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0
+410 2 ev=gap src=ambient_shared id=312 secs=1.02 leap_m=0 skipped=1
+411 2 ev=traffic_stall src=ambient_shared car=324 gap_m=6.7 owner_mps=18.7 cmd_mps=25.0 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+411 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0 skipped=1
+411 2 ev=vehicle_carry src=ambient_shared car=324 err_m=17.9 owner_mps=16.2 away_m=211 held=0
+412 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0
+413 2 ev=traffic_stall src=ambient_shared car=325 gap_m=3.6 owner_mps=11.0 cmd_mps=15.7 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+413 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0 skipped=1
+414 2 ev=vehicle_carry src=ambient_shared car=325 err_m=11.5 owner_mps=12.4 away_m=147 held=0
+414 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0
+415 2 ev=gap src=ambient_shared id=312 secs=1.01 leap_m=0
+416 2 ev=traffic_stall src=ambient_shared car=326 gap_m=8.1 owner_mps=20.6 cmd_mps=27.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+416 2 ev=gap src=ambient_shared id=327 secs=1.01 leap_m=0 skipped=1
+416 2 ev=vehicle_carry src=ambient_shared car=326 err_m=16.4 owner_mps=10.4 away_m=149 held=0
+418 2 ev=vehicle_carry src=ambient_shared car=312 err_m=2.2 owner_mps=3.6 away_m=84 held=0
+419 2 ev=traffic_stall src=ambient_shared car=327 gap_m=5.8 owner_mps=5.0 cmd_mps=8.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.9 kick_gate=sent
+421 2 ev=gap src=ambient_shared id=328 secs=1.01 leap_m=0 skipped=2
+421 2 ev=traffic_burst_end car=327 pulses=1 travel_m=14.8 gap_before_m=5.8 gap_after_m=0.8
+422 2 ev=traffic_stall src=ambient_shared car=329 gap_m=7.8 owner_mps=22.3 cmd_mps=28.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+423 2 ev=vehicle_recover src=ambient_shared car=329 why=frozen_far err_m=21.6 rtt_ms=38 skipped=1
+425 2 ev=gap src=ambient_shared id=330 secs=1.01 leap_m=0
+425 2 ev=vehicle_recover src=ambient_shared car=329 why=frozen_far err_m=38.7 rtt_ms=38
+425 2 ev=traffic_stall src=ambient_shared car=329 gap_m=6.6 owner_mps=19.3 cmd_mps=25.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+425 2 ev=vehicle_carry src=ambient_shared car=329 err_m=12.9 owner_mps=19.3 away_m=238 held=0
+427 2 ev=gap src=ambient_shared id=324 secs=1.00 leap_m=0
+428 1 ev=traffic_stall src=npc_copy car=331 gap_m=3.0 owner_mps=5.6 cmd_mps=9.3 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=collision
+428 2 ev=gap src=ambient_shared id=324 secs=1.02 leap_m=0
+428 1 ev=vehicle_carry src=npc_copy car=331 err_m=6.5 owner_mps=7.4 away_m=284 held=0
+430 2 ev=gap src=ambient_shared id=324 secs=1.02 leap_m=0 skipped=1
+431 2 ev=gap src=ambient_shared id=332 secs=1.02 leap_m=0
+432 2 ev=gap src=ambient_shared id=332 secs=1.02 leap_m=0
+432 2 ev=traffic_stall src=ambient_shared car=324 gap_m=3.9 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.6 kick_gate=sent
+433 2 ev=gap src=ambient_shared id=332 secs=1.03 leap_m=0
+433 2 ev=traffic_burst_end car=324 pulses=1 travel_m=13.8 gap_before_m=3.9 gap_after_m=0.4
+435 2 ev=gap src=ambient_shared id=333 secs=1.02 leap_m=0 skipped=1
+436 2 ev=gap src=ambient_shared id=333 secs=1.01 leap_m=0
+437 2 ev=gap src=ambient_shared id=333 secs=1.00 leap_m=0 skipped=1
+439 1 ev=gap src=ambient_shared id=334 secs=1.02 leap_m=0 skipped=1
+440 2 ev=traffic_stall src=ambient_shared car=335 gap_m=9.5 owner_mps=23.5 cmd_mps=29.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across
+440 1 ev=gap src=ambient_shared id=334 secs=1.02 leap_m=0 skipped=1
+440 2 ev=vehicle_carry src=ambient_shared car=335 err_m=18.7 owner_mps=11.1 away_m=145 held=0
+441 2 ev=gap src=ambient_shared id=336 secs=1.02 leap_m=0
+441 1 ev=gap src=ambient_shared id=334 secs=1.02 leap_m=0 skipped=1
+443 2 ev=traffic_stall src=ambient_shared car=337 gap_m=8.5 owner_mps=17.7 cmd_mps=23.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across skipped=1
+444 2 ev=vehicle_carry src=ambient_shared car=337 err_m=16.1 owner_mps=11.6 away_m=149 held=0 skipped=1
+445 2 ev=vehicle_carry src=ambient_shared car=333 err_m=2.3 owner_mps=4.1 away_m=84 held=0 skipped=1
+445 2 ev=gap src=ambient_shared id=338 secs=1.02 leap_m=0
+446 2 ev=traffic_stall src=ambient_shared car=332 gap_m=5.1 owner_mps=5.1 cmd_mps=8.6 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=5.8 kick_gate=sent
+447 2 ev=traffic_burst_end car=332 pulses=1 travel_m=15.3 gap_before_m=5.1 gap_after_m=0.5
+449 2 ev=gap src=ambient_shared id=339 secs=1.02 leap_m=0
+453 2 ev=gap src=ambient_shared id=340 secs=1.01 leap_m=0
+455 2 ev=traffic_stall src=ambient_shared car=341 gap_m=6.1 owner_mps=17.5 cmd_mps=22.1 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=18.0 kick_gate=sent
+455 2 ev=vehicle_carry src=ambient_shared car=341 err_m=9.1 owner_mps=16.1 away_m=146 held=0
+457 2 ev=gap src=ambient_shared id=342 secs=1.02 leap_m=0
+458 2 ev=gap src=ambient_shared id=343 secs=0.60 leap_m=11
+458 2 ev=traffic_stall src=ambient_shared car=343 gap_m=15.9 owner_mps=19.7 cmd_mps=31.9 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=forward
+458 2 ev=vehicle_carry src=ambient_shared car=343 err_m=21.9 owner_mps=19.8 away_m=172 held=0
+461 2 ev=gap src=ambient_shared id=344 secs=1.00 leap_m=0
+463 2 ev=traffic_stall src=ambient_shared car=345 gap_m=12.2 owner_mps=16.6 cmd_mps=22.5 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=1 kick_mps=18.0 kick_gate=sent
+465 2 ev=gap src=ambient_shared id=346 secs=1.00 leap_m=0
+465 2 ev=vehicle_carry src=ambient_shared car=347 err_m=14.3 owner_mps=14.1 away_m=145 held=0
+465 2 ev=traffic_burst_end car=345 pulses=1 travel_m=26.8 gap_before_m=12.2 gap_after_m=4.8
+466 1 ev=gap src=ambient_shared id=348 secs=1.00 leap_m=0 skipped=1
+467 1 ev=gap src=ambient_shared id=348 secs=1.00 leap_m=0 skipped=1
+468 1 ev=gap src=ambient_shared id=348 secs=1.01 leap_m=0 skipped=1
+469 2 ev=gap src=ambient_shared id=349 secs=1.01 leap_m=0
+469 2 ev=traffic_stall src=ambient_shared car=350 gap_m=7.2 owner_mps=15.3 cmd_mps=20.8 known=7 latch=0 release=0 wake=1 immediate_mps=0.0 kick=0 kick_mps=-1.0 kick_gate=across skipped=1
+471 2 ev=gap src=ambient_shared id=351 secs=1.02 leap_m=18

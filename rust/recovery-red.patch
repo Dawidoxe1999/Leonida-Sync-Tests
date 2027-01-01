@@ -1,0 +1,416 @@
+diff --git a/mods/sixm/src/damage.rs b/mods/sixm/src/damage.rs
+index d7be0c2..4b8ecd8 100644
+--- a/mods/sixm/src/damage.rs
++++ b/mods/sixm/src/damage.rs
+@@ -29,6 +29,8 @@ use crate::world;
+ pub(crate) mod tools;
+ #[cfg(test)]
+ mod condition_tests;
++#[cfg(test)]
++mod part_tests;
+ 
+ pub(crate) fn alive(m: &Mod, car: Guid) -> bool {
+     world::exists(m, car) && m.call(n::IS_ENTITY_DEAD, &Args::new().guid(car)).is_some_and(|r| !r.bool())
+@@ -445,8 +447,11 @@ fn copy_broken(broken: u32, d: Damage) -> u32 {
+ 
+ /// Brings our copy `car` to the damage in its sender's state `s`.
+ pub(crate) fn follow(m: &Mod, car: Guid, s: &PlayerState) {
++    follow_at(m, car, s, Instant::now());
++}
++
++fn follow_at(m: &Mod, car: Guid, s: &PlayerState, now: Instant) {
+     let damage = Damage::unpack(s);
+-    let now = Instant::now();
+     let (was, mut broken, direct, due) = with(|cars| {
+         let c = cars.entry(car).or_default();
+         c.parts = None;
+diff --git a/mods/sixm/src/damage/part_tests.rs b/mods/sixm/src/damage/part_tests.rs
+new file mode 100644
+index 0000000..e6ca479
+--- /dev/null
++++ b/mods/sixm/src/damage/part_tests.rs
+@@ -0,0 +1,111 @@
++use super::*;
++use crate::vehicle_lights::tests::fake_host as host;
++
++fn calls(hash: u64) -> usize {
++    let calls = host::take_calls();
++    assert!(
++        !calls
++            .iter()
++            .any(|(h, _)| *h == n::SET_VEHICLE_BODY_HEALTH || *h == n::SET_VEHICLE_FIXED)
++    );
++    calls.iter().filter(|(h, _)| *h == hash).count()
++}
++
++fn state(parts: u32) -> PlayerState {
++    PlayerState {
++        vehicle: 77,
++        aim: Damage { body: 1.0, parts }.pack(),
++        ..Default::default()
++    }
++}
++
++fn host_car() -> Mod {
++    let m = host::test_mod();
++    host::answer(n::GET_VEHICLE_BODY_HEALTH, u64::from(1f32.to_bits()));
++    host::answer(n::GET_ENTITY_MODEL, 77);
++    host::answer(n::DOES_ENTITY_EXIST, 1);
++    host::answer(n::IS_VEHICLE_WINDOW_INTACT, 1);
++    m
++}
++
++#[test]
++fn sync_recovery_failed_read_retries_only_the_missing_pane() {
++    let m = host_car();
++    let car = Guid {
++        low: 19332,
++        high: 14,
++    };
++    let t = Instant::now();
++    let s = state(4);
++    host::fail(n::IS_VEHICLE_WINDOW_INTACT, true);
++    follow_at(&m, car, &s, t);
++    assert_eq!(calls(n::REMOVE_VEHICLE_WINDOW), 0);
++    host::fail(n::IS_VEHICLE_WINDOW_INTACT, false);
++    for ms in 1..=15 {
++        follow_at(&m, car, &s, t + Duration::from_millis(ms * 10));
++    }
++    assert!(host::take_calls().is_empty());
++    follow_at(&m, car, &s, t + Duration::from_millis(300));
++    assert_eq!(calls(n::REMOVE_VEHICLE_WINDOW), 1);
++    host::answer(n::IS_VEHICLE_WINDOW_INTACT, 0);
++    follow_at(&m, car, &s, t + Duration::from_millis(600));
++    assert_eq!(calls(n::IS_VEHICLE_WINDOW_INTACT), 1);
++    follow_at(&m, car, &s, t + Duration::from_millis(900));
++    assert!(host::take_calls().is_empty());
++    with(|cars| cars.remove(&car));
++}
++
++#[test]
++fn sync_recovery_failed_part_writes_have_a_budget() {
++    for (i, (bit, hash)) in [
++        (2, n::REMOVE_VEHICLE_WINDOW),
++        (9, n::SET_VEHICLE_DOOR_BROKEN),
++    ]
++    .into_iter()
++    .enumerate()
++    {
++        let car = Guid {
++            low: 19333,
++            high: 101 + i as u64,
++        };
++        let m = host_car();
++        let t = Instant::now();
++        let s = state(1 << bit);
++        host::fail(hash, true);
++        follow_at(&m, car, &s, t);
++        assert_eq!(calls(hash), 1);
++        host::fail(hash, false);
++        for k in 1..=10 {
++            follow_at(&m, car, &s, t + Duration::from_millis(k * 300));
++            assert_eq!(calls(hash), usize::from(k <= 2));
++        }
++        with(|cars| cars.remove(&car));
++    }
++}
++
++#[test]
++fn sync_recovery_cancel_on_repair_or_change_of_source() {
++    for i in 0..5 {
++        let car = Guid {
++            low: 19334,
++            high: 20 + i,
++        };
++        let m = host_car();
++        let t = Instant::now();
++        let s = state(4);
++        owned_by(car, 7);
++        follow_at(&m, car, &s, t);
++        assert_eq!(calls(n::REMOVE_VEHICLE_WINDOW), 1);
++        let mut next = state(4);
++        match i {
++            0 => next = state(0),
++            1 => owned_by(car, 8),
++            2 => next.seat_parent = 53,
++            3 => next.vehicle = 78,
++            _ => host::answer(n::GET_ENTITY_MODEL, 78),
++        }
++        follow_at(&m, car, &next, t + Duration::from_millis(300));
++        assert_eq!(calls(n::REMOVE_VEHICLE_WINDOW), 0);
++        with(|cars| cars.remove(&car));
++    }
++}
+diff --git a/mods/sixm/src/door_probe.rs b/mods/sixm/src/door_probe.rs
+index a07d5d0..eb8e887 100644
+--- a/mods/sixm/src/door_probe.rs
++++ b/mods/sixm/src/door_probe.rs
+@@ -106,6 +106,11 @@ pub(crate) struct Handle {
+     handle: u32,
+ }
+ 
++#[cfg(test)]
++pub(crate) fn test_handle(id: u64) -> Handle {
++    Handle { id, door: 0, handle: 0 }
++}
++
+ /// What [`unlock`] changed: the script layer's lock before it, and whether the
+ /// movement block was lifted.
+ pub(crate) struct Undo {
+diff --git a/mods/sixm/src/door_watch_tests.rs b/mods/sixm/src/door_watch_tests.rs
+new file mode 100644
+index 0000000..d568c18
+--- /dev/null
++++ b/mods/sixm/src/door_watch_tests.rs
+@@ -0,0 +1,89 @@
++use super::*;
++use crate::{forced_doors::Reading, vehicle_lights::tests::fake_host};
++
++fn trace(close: u64, missing: &[u64], bounce: bool, far: bool) -> (usize, bool) {
++    let m = fake_host::test_mod();
++    let t = Instant::now();
++    let door = door_probe::test_handle(55334);
++    let at = Vector3::new(1.0, 0.0, 0.0);
++    let mut s = State::default();
++    let d = MapDoor {
++        id: door.id,
++        at: [1.0, 0.0, 0.0],
++        ratio: 1.0,
++        forced: false,
++    };
++    s.remote_doors.insert(d.id, (d, t));
++    s.applied_doors.insert(
++        d.id,
++        AppliedDoor {
++            done: true,
++            handle: Some(door),
++            last_ratio: 1.0,
++            ..Default::default()
++        },
++    );
++    s.suppressed_doors.insert(d.id, t + DOOR_SUPPRESS);
++    s.near_doors = vec![(door, at)];
++    let mut sent = Vec::new();
++    for ms in (1200..=5000).step_by(200) {
++        let now = t + Duration::from_millis(ms);
++        s.door_find_at = Some(now);
++        s.suppressed_doors.retain(|_, until| now < *until);
++        let closed = (!missing.contains(&ms)).then_some(ms >= close && (!bounce || ms == close));
++        let here = if far && ms >= close {
++            Vector3::new(7.0, 0.0, 0.0)
++        } else {
++            at
++        };
++        tick_doors(
++            &m,
++            &mut s,
++            Guid::NONE,
++            here,
++            false,
++            now,
++            &mut sent,
++            |_, _| {
++                Some(Reading {
++                    locked: false,
++                    flags: 0,
++                    closed,
++                })
++            },
++        );
++    }
++    assert!(
++        sent.iter()
++            .all(|e| matches!(e,ClientWorldMsg::MapDoor(v) if !v.is_open()))
++    );
++    (sent.len(), s.remote_doors[&door.id].0.is_open())
++}
++
++#[test]
++fn sync_recovery_close_inside_suppression() {
++    assert_eq!(trace(1600, &[], false, false), (1, false));
++    assert_eq!(trace(2400, &[], false, false), (1, false));
++    assert_eq!(trace(2800, &[], false, false), (1, false));
++}
++
++#[test]
++fn sync_recovery_short_unknown_read_is_not_a_new_baseline() {
++    assert_eq!(trace(2800, &[2600], false, false), (1, false));
++    assert_eq!(
++        trace(2800, &[2000, 2200, 2400, 2600], false, false),
++        (0, true)
++    );
++}
++
++#[test]
++fn sync_recovery_no_echo_bounce_or_distant_close() {
++    for (ms, bounce, far) in [
++        (1200, false, false),
++        (1600, true, false),
++        (1600, false, true),
++        (6000, false, false),
++    ] {
++        assert_eq!(trace(ms, &[], bounce, far), (0, true));
++    }
++}
+diff --git a/mods/sixm/src/plate.rs b/mods/sixm/src/plate.rs
+index bd8d092..45ee947 100644
+--- a/mods/sixm/src/plate.rs
++++ b/mods/sixm/src/plate.rs
+@@ -424,6 +424,10 @@ pub(crate) const GIVE_UP: u8 = 3;
+ /// A drawn plate is read back this often: the game may reset it.
+ pub(crate) const CHECK: Duration = Duration::from_secs(5);
+ 
++#[cfg(test)]
++#[path = "plate_tests.rs"]
++mod plate_tests;
++
+ /// The apply-on-change rule for one shared car with `plate` data.
+ pub(crate) fn step(drawn: Option<&Drawn>, car: Guid, text: &[u8; LEN], now: Instant) -> Step {
+     let Some(d) = drawn else { return Step::Draw };
+@@ -478,6 +482,16 @@ thread_local! {
+ /// car here (`cars`, by object id) shows its `plate` data as `plate_of` gives it. Each game
+ /// draws its own copies; a re-created copy is drawn again.
+ pub(crate) fn sync(m: &Mod, cars: impl FnOnce() -> Vec<(u32, Guid)>, plate_of: impl Fn(u32) -> Option<[u8; LEN]>, now: Instant) {
++    sync_with(m, cars, plate_of, now, |car, text| write(m, car, text).is_ok());
++}
++
++fn sync_with(
++    m: &Mod,
++    cars: impl FnOnce() -> Vec<(u32, Guid)>,
++    plate_of: impl Fn(u32) -> Option<[u8; LEN]>,
++    now: Instant,
++    mut draw: impl FnMut(Guid, &[u8; LEN]) -> bool,
++) {
+     SYNC.with_borrow_mut(|s| {
+         if s.last.is_some_and(|t| now.saturating_duration_since(t) < ROUND) {
+             return;
+@@ -527,7 +541,7 @@ pub(crate) fn sync(m: &Mod, cars: impl FnOnce() -> Vec<(u32, Guid)>, plate_of: i
+                 }
+             };
+             budget = budget.saturating_sub(1);
+-            let ok = write(m, car, &text).is_ok();
++            let ok = draw(car, &text);
+             let tries = tries_after(prior.as_ref(), car, &text, ok);
+             if tries >= GIVE_UP
+                 && let Some(model) = world::model_of(m, car)
+diff --git a/mods/sixm/src/plate_tests.rs b/mods/sixm/src/plate_tests.rs
+new file mode 100644
+index 0000000..e4a3e82
+--- /dev/null
++++ b/mods/sixm/src/plate_tests.rs
+@@ -0,0 +1,74 @@
++use super::*;
++use crate::vehicle_lights::tests::fake_host as host;
++
++#[test]
++fn sync_recovery_one_failed_copy_does_not_disable_its_model() {
++    let m = host::test_mod();
++    host::answer(n::GET_ENTITY_MODEL, 333);
++    let start = Instant::now();
++    let car = Guid { low: 71, high: 3 };
++    let other = Guid { low: 72, high: 3 };
++    let text = *b"ABCD1234";
++    let mut writes = Vec::new();
++    forget();
++    for (ms, g) in [
++        (0, car),
++        (250, car),
++        (2000, car),
++        (4000, car),
++        (4250, car),
++        (4500, other),
++        (4750, other),
++    ] {
++        sync_with(
++            &m,
++            || vec![(5, g)],
++            |_| Some(text),
++            start + Duration::from_millis(ms),
++            |guid, plate| {
++                writes.push((guid, *plate));
++                guid == other
++            },
++        );
++    }
++    forget();
++    assert_eq!(
++        writes,
++        [(car, text), (car, text), (car, text), (other, text)]
++    );
++}
++
++#[test]
++fn sync_recovery_plate_budget_and_data_removal() {
++    let m = host::test_mod();
++    let t = Instant::now();
++    let mut writes = Vec::new();
++    forget();
++    for ms in [0, 100, 250] {
++        sync_with(
++            &m,
++            || {
++                (1..=6)
++                    .map(|id| {
++                        (
++                            id,
++                            Guid {
++                                low: id as u64,
++                                high: 7,
++                            },
++                        )
++                    })
++                    .collect()
++            },
++            |_| Some(*b"ABCD1234"),
++            t + Duration::from_millis(ms),
++            |car, _| {
++                writes.push(car.low);
++                true
++            },
++        );
++        assert_eq!(writes.len(), if ms < 250 { 4 } else { 6 });
++    }
++    forget();
++    assert_eq!(writes, [1, 2, 3, 4, 5, 6]);
++}
+diff --git a/mods/sixm/src/world_sync.rs b/mods/sixm/src/world_sync.rs
+index 83f9de6..407a2c9 100644
+--- a/mods/sixm/src/world_sync.rs
++++ b/mods/sixm/src/world_sync.rs
+@@ -476,7 +476,7 @@ pub(crate) fn tick(m: &Mod, client: &Client, view: &View) {
+         s.suppressed_keys.retain(|_, until| now < *until);
+ 
+         // 2. Map doors first so `known_door_spots` is populated before CObject scanning.
+-        tick_doors(m, s, player, here_v, empty_world, now, &mut outgoing);
++        tick_doors(m, s, player, here_v, empty_world, now, &mut outgoing, door_probe::reading);
+ 
+         // 3. Ambient CObject sync runs only when `!empty_world` (in empty worlds resources own props).
+         if !empty_world {
+@@ -567,6 +567,10 @@ fn record_local_door_update(
+     }
+ }
+ 
++#[cfg(test)]
++#[path = "door_watch_tests.rs"]
++mod door_watch_tests;
++
+ fn tick_doors(
+     m: &Mod,
+     s: &mut State,
+@@ -575,6 +579,7 @@ fn tick_doors(
+     empty_world: bool,
+     now: Instant,
+     outgoing: &mut Vec<ClientWorldMsg>,
++    read: impl Fn(&Mod, Handle) -> Option<crate::forced_doors::Reading>,
+ ) {
+     // Gate all door polling and dirty rescans behind DOOR_POLL_EVERY (200 ms).
+     if s.door_poll_at
+@@ -630,7 +635,7 @@ fn tick_doors(
+         if door_probe::has_script_rule(door.id) {
+             continue;
+         }
+-        let Some(is) = door_probe::reading(m, door) else {
++        let Some(is) = read(m, door) else {
+             s.watched_doors.remove(&door.id);
+             continue;
+         };

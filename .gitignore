@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+target/
+*.log
+.env*
+*.key
+*.cert
+*.pem
+wynik.txt
+proba.luau

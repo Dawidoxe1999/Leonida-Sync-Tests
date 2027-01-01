@@ -1,0 +1,226 @@
+--- a/mods/sixm/src/damage.rs
++++ b/mods/sixm/src/damage.rs
+@@ -641,3 +641,48 @@
+     s.seat = 0;
+     assert!(!whole_driver(&s, true));
+ }
++
++
++#[cfg(test)]
++mod audit11 {
++    use super::*;
++    use crate::vehicle_lights::tests::fake_host as f;
++    fn probe(failure: u64, part: u8) -> (usize,usize,usize,usize) {
++        clear();
++        let m=f::test_mod();
++        let car=Guid{low:6121,high:4};
++        let d=Damage{body:1.0,parts:1<<part};
++        let mut s=PlayerState{vehicle:15,aim:d.pack(),..Default::default()};
++        f::answer(n::IS_VEHICLE_WINDOW_INTACT,1);
++        let count=|| f::take_calls().iter().filter(|(hash,_)| *hash==if part<8 {n::REMOVE_VEHICLE_WINDOW}else{n::SET_VEHICLE_DOOR_BROKEN}).count();
++        f::fail(failure,true);
++        follow(&m,car,&s);
++        let first=count();
++        f::fail(failure,false);
++        for _ in 0..15 { follow(&m,car,&s); }
++        let repeated=count();
++        s.aim=Damage{body:0.87,parts:d.parts}.pack();
++        follow(&m,car,&s);
++        let changed=count();
++        follow(&m,Guid{low:6140,high:3},&s);
++        let other=count();
++        clear();
++        (first,repeated,changed,other)
++    }
++    #[test] fn glass_read() {
++        let v=probe(n::IS_VEHICLE_WINDOW_INTACT,2);
++        println!("glass_read first,15_repeats,body_change,new_car = {:?}",v);
++        assert_eq!(v,(0,0,0,1));
++    }
++    #[test] fn glass_write() {
++        let v=probe(n::REMOVE_VEHICLE_WINDOW,3);
++        println!("glass_write first,15_repeats,body_change,new_car = {:?}",v);
++        assert_eq!(v,(1,0,0,1));
++    }
++    #[test] fn broken_door_write() {
++        let v=probe(n::SET_VEHICLE_DOOR_BROKEN,9);
++        println!("door_write first,15_repeats,body_change,new_car = {:?}",v);
++        assert_eq!(v,(1,0,0,1));
++    }
++}
++
+--- a/mods/sixm/src/plate.rs
++++ b/mods/sixm/src/plate.rs
+@@ -504,7 +504,7 @@
+                 Step::Leave => continue,
+                 Step::Check => {
+                     budget -= 1;
+-                    let shown = read(m, car).and_then(|t| normalize(&t));
++                    let shown = audit_read(m, car).and_then(|t| normalize(&t));
+                     if let Some(d) = prior
+                         && shown == Some(text)
+                     {
+@@ -522,12 +522,12 @@
+                     }
+                     match prior {
+                         Some(d) if d.car == car => d.original,
+-                        _ => read(m, car).and_then(|t| normalize(&t)),
++                        _ => audit_read(m, car).and_then(|t| normalize(&t)),
+                     }
+                 }
+             };
+             budget = budget.saturating_sub(1);
+-            let ok = write(m, car, &text).is_ok();
++            let ok = audit_write(m, car, &text).is_ok();
+             let tries = tries_after(prior.as_ref(), car, &text, ok);
+             if tries >= GIVE_UP
+                 && let Some(model) = world::model_of(m, car)
+@@ -712,3 +712,37 @@
+         assert_eq!(checks.get(), 1);
+     }
+ }
++
++
++#[cfg(test)]
++thread_local!{static AUDIT_WRITES:RefCell<Vec<Guid>>=RefCell::new(Vec::new());}
++#[cfg(test)]
++fn audit_read(_: &Mod,_: Guid)->Option<String>{Some("OLD00123".to_string())}
++#[cfg(test)]
++fn audit_write(_: &Mod, car:Guid,_:&[u8;LEN])->Result<(),Refused>{
++    AUDIT_WRITES.with_borrow_mut(|v|v.push(car));
++    if car.low==7721 {Err(Refused::NoPlate)}else{Ok(())}
++}
++#[test]
++fn audit11_plate_model(){
++    use crate::vehicle_lights::tests::fake_host as f;
++    let m=f::test_mod();
++    let t=Instant::now();
++    forget();
++    let text=*b"ABCD1234";
++    let at=|ms,low,model| {
++        let car=Guid{low,high:1};
++        f::answer(n::GET_ENTITY_MODEL,model);
++        sync(&m,||vec![(99,car)],|_|Some(text),t+Duration::from_millis(ms));
++    };
++    for ms in [0,2000,4000]{at(ms,7721,333);}
++    at(4500,7722,333);
++    at(5000,7723,444);
++    forget();
++    at(5500,7722,333);
++    let writes=AUDIT_WRITES.with_borrow(|v|v.iter().map(|g|g.low).collect::<Vec<_>>());
++    println!("attempts A=7721 B=7722 same model C=7723 other, then clear+B {:?}",writes);
++    assert_eq!(writes,[7721,7721,7721,7723,7722]);
++    forget();
++}
++
+--- a/mods/sixm/src/door_probe.rs
++++ b/mods/sixm/src/door_probe.rs
+@@ -2226,3 +2226,8 @@
+         Apply(1.0)
+     );
+ }
++
++
++#[cfg(test)]
++pub(crate) fn audit_handle(id:u64)->Handle{Handle{id,door:0,handle:0}}
++
+--- a/mods/sixm/src/world_sync.rs
++++ b/mods/sixm/src/world_sync.rs
+@@ -630,7 +630,7 @@
+         if door_probe::has_script_rule(door.id) {
+             continue;
+         }
+-        let Some(is) = door_probe::reading(m, door) else {
++        let Some(is) = audit_reading() else {
+             s.watched_doors.remove(&door.id);
+             continue;
+         };
+@@ -1797,3 +1797,38 @@
+         ));
+     }
+ }
++
++
++#[cfg(test)]
++thread_local! { static AUDIT_DOOR:std::cell::Cell<Option<bool>>=std::cell::Cell::new(None); }
++#[cfg(test)]
++fn audit_reading()->Option<crate::forced_doors::Reading>{
++    Some(crate::forced_doors::Reading{locked:false,flags:0,closed:AUDIT_DOOR.with(|x|x.get())})
++}
++#[test]
++fn audit11_map_close(){
++    let m=crate::vehicle_lights::tests::fake_host::test_mod();
++    let start=Instant::now();
++    let door=door_probe::audit_handle(55334);
++    let at=Vector3::new(1.0,0.0,0.0);
++    for (close_ms,unknown,expected) in [(1600,false,0),(2800,false,1),(2800,true,0)]{
++        let mut s=State::default();
++        let d=MapDoor{id:door.id,at:[1.0,0.0,0.0],ratio:1.0,forced:false};
++        s.remote_doors.insert(d.id,(d,start));
++        s.applied_doors.insert(d.id,AppliedDoor{done:true,handle:Some(door),last_ratio:1.0,..Default::default()});
++        s.suppressed_doors.insert(d.id,start+DOOR_SUPPRESS);
++        s.near_doors=vec![(door,at)];
++        let mut sent=Vec::new();
++        for ms in (1200..=5000).step_by(200){
++            let t=start+Duration::from_millis(ms);
++            s.door_find_at=Some(t); // Keep the same handle loaded, without a pool scan.
++            s.suppressed_doors.retain(|_,until|t<*until);
++            AUDIT_DOOR.with(|v|v.set(if unknown && ms==close_ms-200{None}else{Some(ms>=close_ms)}));
++            tick_doors(&m,&mut s,Guid::NONE,at,false,t,&mut sent);
++        }
++        let closed=sent.iter().filter(|e|matches!(e,ClientWorldMsg::MapDoor(v) if !v.is_open())).count();
++        println!("close_ms={} gap={} reports={} stored_open={}",close_ms,unknown,closed,s.remote_doors[&door.id].0.is_open());
++        assert_eq!(closed,expected);
++    }
++}
++
+--- a/mods/sixm/src/vehicle_looks.rs
++++ b/mods/sixm/src/vehicle_looks.rs
+@@ -3871,3 +3871,19 @@
+         assert_eq!(copy.1, vec![128.0 / 255.0]);
+     }
+ }
++
++
++#[test]
++fn audit11_optional_extras(){
++    let a=VehicleLooks{version:1,model:0x1234,kit:22,preset:3,
++        parts:vec![(0x100,0x200)],parts_complete:true,extras_mask:Some(1),
++        ..Default::default()};
++    let mut b=a.clone();
++    b.extras_mask=Some(2);
++    println!("different masks exact={} no_work={}",holds_exactly(&a,&b),plan_vehicle_looks_fit(&a,&b,false).is_done());
++    assert!(holds_exactly(&a,&b));
++    assert!(plan_vehicle_looks_fit(&a,&b,false).is_done());
++    b.parts.clear();
++    assert!(!holds_exactly(&a,&b));
++}
++
+--- a/mods/sixm/src/puppets.rs
++++ b/mods/sixm/src/puppets.rs
+@@ -15524,3 +15524,25 @@
+     assert_eq!(seat_plan(6), (true, true));
+     assert_eq!(seat_plan(255), (true, true));
+ }
++
++
++#[test]
++fn audit11_melee_npc_target() {
++    let ped=Guid{low:9986,high:17};
++    let human=Guid{low:9987,high:17};
++    let mut p=Puppet::new();
++    let mut q=Puppet::new();
++    p.ped=Slot::Have{guid:ped,model:77};
++    q.ped=Slot::Have{guid:human,model:77};
++    puppets().by_object.insert(813,p);
++    puppets().by_player.insert(814,q);
++    let aimed=Some(ped);
++    let target=aimed.and_then(player_of);
++    let npc=aimed.and_then(object_of);
++    let control=Some(human).and_then(player_of);
++    println!("shared NPC in object table={:?} swing target={:?} human control={:?}",npc,target,control);
++    puppets().by_object.remove(&813);
++    puppets().by_player.remove(&814);
++    assert_eq!((npc,target,control),(Some(813),None,Some(814)));
++}
++

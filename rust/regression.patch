@@ -1,0 +1,538 @@
+diff --git a/mods/sixm/src/aim_replication_tests.rs b/mods/sixm/src/aim_replication_tests.rs
+new file mode 100644
+index 0000000..eefad73
+--- /dev/null
++++ b/mods/sixm/src/aim_replication_tests.rs
+@@ -0,0 +1,73 @@
++use super::*;
++use crate::vehicle_lights::tests::fake_host::{answer, fail, test_mod};
++use larp_net::flags;
++
++fn targeting() -> Mod {
++    let m = test_mod();
++    answer(n::IS_PLAYER_TARGETTING_ANYTHING, 1);
++    answer(n::IS_AIM_CAM_ACTIVE, 1);
++    answer(n::_GET_PED_CURRENT_HELD_WEAPON, 0x7eef_1001);
++    answer(n::GET_WEAPONTYPE_GROUP, u64::from(GUN_GROUPS[0]));
++    m
++}
++
++#[test]
++fn sync_regression_locked_gun_has_a_point_before_the_first_shot() {
++    let m = targeting();
++    let (bits, point) = aim_state(&m, Guid::NONE, false);
++    assert_eq!(bits, flags::AIMING);
++    assert_eq!(point, [0.0, AIM_REACH, 0.0]);
++    answer(n::IS_PLAYER_FREE_AIMING, 1);
++    assert_eq!(aim_state(&m, Guid::NONE, false), (bits, point));
++}
++
++#[test]
++fn sync_regression_lock_requires_camera_live_gun_and_valid_view() {
++    for (hash, value) in [
++        (n::IS_AIM_CAM_ACTIVE, 0),
++        (n::IS_PLAYER_TARGETTING_ANYTHING, 0),
++        (n::_GET_PED_CURRENT_HELD_WEAPON, 0),
++        (n::_GET_PED_CURRENT_HELD_WEAPON, UNARMED),
++        (n::_GET_PED_CURRENT_HELD_WEAPON, 0x7eef_1002),
++        (n::IS_PED_DEAD_OR_DYING, 1),
++        (n::IS_PED_RELOADING, 1),
++    ] {
++        let m = targeting();
++        if value == 0x7eef_1002 {
++            answer(n::GET_WEAPONTYPE_GROUP, 0);
++        }
++        answer(hash, value);
++        let (bits, point) = aim_state(&m, Guid::NONE, false);
++        assert_eq!(bits & flags::AIMING, 0);
++        assert_eq!(point, [0.0; 3]);
++    }
++    for hash in [
++        n::IS_AIM_CAM_ACTIVE,
++        n::IS_PED_DEAD_OR_DYING,
++        n::IS_PED_RELOADING,
++        n::IS_PLAYER_TARGETTING_ANYTHING,
++        n::GET_FINAL_RENDERED_CAM_ROT,
++    ] {
++        let m = targeting();
++        fail(hash, true);
++        assert_eq!(aim_state(&m, Guid::NONE, false), (0, [0.0; 3]));
++    }
++}
++
++#[test]
++fn sync_regression_bad_camera_never_poison_shot_or_aim_point() {
++    for hash in [
++        n::GET_FINAL_RENDERED_CAM_COORD,
++        n::GET_FINAL_RENDERED_CAM_ROT,
++    ] {
++        let m = targeting();
++        answer(hash, u64::from(f32::NAN.to_bits()));
++        assert_eq!(aim_state(&m, Guid::NONE, false), (0, [0.0; 3]));
++        answer(n::IS_PLAYER_FREE_AIMING, 1);
++        answer(hash, u64::from(f32::NAN.to_bits()));
++        assert_eq!(
++            aim_state(&m, Guid::NONE, true),
++            (flags::AIMING | flags::SHOOTING, [0.0; 3])
++        );
++    }
++}
+diff --git a/mods/sixm/src/fight_contacts.rs b/mods/sixm/src/fight_contacts.rs
+index 79a7f58..b241317 100644
+--- a/mods/sixm/src/fight_contacts.rs
++++ b/mods/sixm/src/fight_contacts.rs
+@@ -14,6 +14,7 @@ pub(super) struct Contacts {
+     sent: bool,
+     pub(super) seen: bool,
+     interrupted: bool,
++    observed_again: Option<(Instant, Instant)>,
+     wait_fall: bool,
+     last: Option<Instant>,
+     melee: Option<Sum>,
+@@ -72,11 +73,31 @@ impl Contacts {
+ 
+     pub(super) fn missing(&mut self) {
+         self.interrupted |= self.last.is_some();
++        self.observed_again = None;
+         self.wait_fall = false;
+     }
+ 
+     pub(super) fn finish_frame(&mut self, now: Instant, action: Option<u64>, hp: i32, hits: &mut Vec<Impact>) {
+-        if !std::mem::take(&mut self.seen) { self.missing(); }
++        if !std::mem::take(&mut self.seen) {
++            self.missing();
++        } else if self.interrupted && action == self.action {
++            // A missing health read is not a pause between blows. Require
++            // a new stretch of observed frames and a quiet contact window.
++            // Never replay the sample on the frame that restores tracking.
++            let start = match self.observed_again {
++                Some((start, prev)) if now.saturating_duration_since(prev) <= PAUSE / 2 => start,
++                _ => now,
++            };
++            self.observed_again = Some((start, now));
++            if now.saturating_duration_since(start) >= PAUSE
++                && self
++                    .last
++                    .is_some_and(|last| now.saturating_duration_since(last) >= PAUSE)
++            {
++                self.interrupted = false;
++                self.observed_again = None;
++            }
++        }
+         self.record(now, action, hp, None, false, hits);
+     }
+ 
+@@ -99,6 +120,7 @@ impl Contacts {
+             self.sent = false;
+             self.last = None;
+             self.interrupted = false;
++            self.observed_again = None;
+             self.wait_fall = false;
+         }
+         let age = |s: &Sum| now.saturating_duration_since(s.at);
+@@ -349,6 +371,71 @@ mod tests {
+         assert_eq!(out.len(), 1);
+     }
+ 
++    #[test]
++    fn sync_regression_resume_combo_only_after_continuous_observation_and_quiet() {
++        let t = Instant::now();
++        let mut c = Contacts::default();
++        let mut hits = Vec::new();
++        for ms in (0..=1200).step_by(20) {
++            let now = t + Duration::from_millis(ms);
++            c.seen = !matches!(ms, 40 | 320);
++            if matches!(ms, 0 | 60 | 340 | 720 | 860) {
++                let i = hit(ImpactKind::Melee, if ms == 720 { 13 } else { 6 });
++                let start = c.record(now, Some(5), 80, Some(i), false, &mut hits);
++                assert_eq!(start, matches!(ms, 0 | 720), "at {ms} ms");
++            }
++            c.finish_frame(now, Some(5), 80, &mut hits);
++        }
++        assert_eq!(
++            hits,
++            [hit(ImpactKind::Melee, 6), hit(ImpactKind::Melee, 13)]
++        );
++    }
++
++    #[test]
++    fn sync_regression_time_without_samples_cannot_rearm_an_interrupted_blow() {
++        let t = Instant::now();
++        let mut c = Contacts::default();
++        let mut hits = Vec::new();
++        for ms in [0, 40, 100, 120, 600, 620, 640, 1000, 1020, 1040] {
++            let now = t + Duration::from_millis(ms);
++            c.seen = ms != 40;
++            if matches!(ms, 0 | 620 | 1020) {
++                let i = hit(ImpactKind::Melee, 8);
++                assert_eq!(
++                    c.record(now, Some(5), 80, Some(i), false, &mut hits),
++                    ms == 0
++                );
++            }
++            c.finish_frame(now, Some(5), 80, &mut hits);
++        }
++        assert_eq!(hits, [hit(ImpactKind::Melee, 8)]);
++    }
++
++    #[test]
++    fn sync_regression_restoring_frame_cannot_replay_damage_or_block_a_new_action() {
++        let t = Instant::now();
++        let mut c = Contacts::default();
++        let mut hits = Vec::new();
++        for ms in [0, 50, 200, 300, 400, 450, 470, 600] {
++            let at = t + Duration::from_millis(ms);
++            let action = Some(if ms < 470 { 5 } else { 6 });
++            c.seen = ms != 50;
++            if matches!(ms, 0 | 400 | 450 | 470) {
++                let i = hit(ImpactKind::Melee, if ms == 470 { 11 } else { 7 });
++                assert_eq!(
++                    c.record(at, action, 80, Some(i), false, &mut hits),
++                    matches!(ms, 0 | 470)
++                );
++            }
++            c.finish_frame(at, action, 80, &mut hits);
++        }
++        assert_eq!(
++            hits,
++            [hit(ImpactKind::Melee, 7), hit(ImpactKind::Melee, 11)]
++        );
++    }
++
+     #[test]
+     fn owner_window_survives_missing_and_replaced_replica() {
+         let now = Instant::now();
+diff --git a/mods/sixm/src/puppets.rs b/mods/sixm/src/puppets.rs
+index cecafc7..8316bb2 100644
+--- a/mods/sixm/src/puppets.rs
++++ b/mods/sixm/src/puppets.rs
+@@ -12252,7 +12252,14 @@ fn follow_road(m: &Mod, p: &mut Puppet, veh: Guid, s: &PlayerState, at: Vector3,
+     let want = if owner < 0.1 && dx.hypot(dy) < 0.6 { 0.0 } else { along(h, v.x, v.y).0 };
+     let from_us = crate::far_cars::from_us(place).zip(crate::far_cars::from_us(at)).map(|(a, b)| a.min(b));
+     let seen = roads::Seen { ahead, across, up: place.z - at.z, turn: ((s.heading - h + 540.0) % 360.0) - 180.0, read, want, from_us, person, aboard };
+-    let did = p.road_follow.next(veh, &seen, now, || roads::on_screen(m, veh), || roads::ground(m, veh));
++    let did = p.road_follow.next_checked(
++        veh,
++        &seen,
++        now,
++        || roads::on_screen(m, veh),
++        || roads::ground(m, veh),
++        || roads::discreet_move(m, veh, at, place),
++    );
+     roads::note(id, veh, [s.pos[0], s.pos[1], s.pos[2], s.heading], &seen, owner, &p.road_follow, did, now);
+     match did {
+         Do::Put if roads::free(m, veh, place, crate::far_cars::from_us(place)) => {
+@@ -12694,6 +12701,12 @@ fn steer_vehicle(m: &Mod, place: Option<&mut bool>, p: &mut Puppet, veh: Guid, s
+     // Observe the actual body before extrapolation, gliding or traffic carrying
+     // can consume this tick. A coordinate write is only an attempt, not proof.
+     let street = matches!(source, "ambient_shared" | "npc_copy");
++    let visibility = std::cell::OnceCell::new();
++    let discreet = || {
++        !street
++            || *visibility
++                .get_or_init(|| crate::road_copies::discreet_move(m, veh, observed_at, target))
++    };
+     let dz = observed_at.z - target.z;
+     let horizontal = (target.x - observed_at.x).hypot(target.y - observed_at.y);
+     let eligible = !road && !protect && local_driver == Some(false) && fresh_owner
+@@ -12704,7 +12717,7 @@ fn steer_vehicle(m: &Mod, place: Option<&mut bool>, p: &mut Puppet, veh: Guid, s
+         && reliable_velocity.is_some_and(|v| v.x.hypot(v.y) <= 1.0);
+     if p.drift.due(now, veh, eligible, horizontal, dz, s.speed, s.velocity[2], moving.z, settled)
+         && p.freed_at.is_none_or(|t| now.saturating_duration_since(t) >= Duration::from_secs(2))
+-        && !retired(veh) && place_clear(m, veh, driver, target)
++        && !retired(veh) && discreet() && place_clear(m, veh, driver, target)
+         && crate::far_cars::from_us(target).is_some_and(|d| d > 4.0)
+     {
+         let ground = crate::ground::under(m, target.x, target.y, Some(target.z + 1.0));
+@@ -12828,7 +12841,11 @@ fn steer_vehicle(m: &Mod, place: Option<&mut bool>, p: &mut Puppet, veh: Guid, s
+         }
+         // Never onto another car or someone: what is within a car's width of
+         // the place but this car and who is in it.
+-        if step == Carry::Place && !place_clear(m, veh, driver, target) { step = Carry::Leave; }
++        // Only a placement needs a visibility query. A veto gives control
++        // back to the normal wake and steering paths.
++        if step == Carry::Place && ((traffic && !discreet()) || !place_clear(m, veh, driver, target)) {
++            step = Carry::Leave;
++        }
+         match step {
+             Carry::Leave => {
+                 if let (Some(i), Some(c)) = (known, carried) {
+@@ -12894,7 +12911,11 @@ fn steer_vehicle(m: &Mod, place: Option<&mut bool>, p: &mut Puppet, veh: Guid, s
+     let standing = place.is_some() && authority_parked && fresh_owner && cooled && s.speed.abs() < 0.3
+         && far > DESYNC_M && error <= 35.0 && still_for >= Duration::from_secs(2)
+         && distance.is_some_and(|d| d.is_finite() && d > 4.0);
+-    if !protect && !road && (standing || frozen_far_due(distance, far, s.speed, still_for, fresh_owner, cooled)) {
++    if !protect
++        && !road
++        && (standing || frozen_far_due(distance, far, s.speed, still_for, fresh_owner, cooled))
++        && discreet()
++    {
+         // Taken or not to be read: looked at again at the next turn.
+         p.freed_at = Some(now);
+         if !known_clear(crate::far_cars::from_us(target), || world::closest_vehicle_read(m, target, 4.0, 0),
+@@ -12928,7 +12949,7 @@ fn steer_vehicle(m: &Mod, place: Option<&mut bool>, p: &mut Puppet, veh: Guid, s
+         && m.call(larp_mod_api::natives::GET_ENTITY_SPEED, &larp_mod_api::Args::new().guid(veh))
+             .is_some_and(|r| r.float().abs() < 1.0)
+         && vehicle_recovery_due(error, s.speed, still_for,
+-        p.freed_at.is_none_or(|t| t.elapsed() >= Duration::from_secs(5))) {
++        p.freed_at.is_none_or(|t| t.elapsed() >= Duration::from_secs(5))) && discreet() {
+         p.freed_at = Some(now);
+         let clear = !someone_at(m, target, 4.0, driver)
+             && world::closest_vehicle_read(m, target, 4.0, 0) == Some(None);
+diff --git a/mods/sixm/src/road_copies.rs b/mods/sixm/src/road_copies.rs
+index b3ac1c8..32ab5a3 100644
+--- a/mods/sixm/src/road_copies.rs
++++ b/mods/sixm/src/road_copies.rs
+@@ -15,8 +15,8 @@
+ //!   free road ahead, as each game has other cars there: 106 of the 110 were refused for that.
+ //! - One the game does not move all the same (no ground loaded so far off) is moved along the
+ //!   lane every tick, and the game asked again each second.
+-//! - One that is well off its place is put there: at once where nobody sees it or it is far off,
+-//!   else after a second.
++//! - A large horizontal reset is requested on persistent drift. The driver
++//!   checks the view at both ends before applying it.
+ 
+ use std::collections::VecDeque;
+ use std::sync::{Mutex, MutexGuard};
+@@ -43,7 +43,7 @@ const OFF_HEIGHT: f32 = 1.5;
+ const OFF_TURN: f32 = 50.0;
+ /// Asleep, a car turned this far (degrees) from its lane would be pushed off it.
+ const PUSH_TURN: f32 = 20.0;
+-/// Farther off than this it is put in place at once, seen or not; so is one this far from us.
++/// Beyond these distances request recovery immediately. Visibility is checked at placement.
+ const FAR_OFF: f32 = 25.0;
+ const FAR_FROM_US: f32 = 60.0;
+ /// Seen and near, it is given this long to get there by itself.
+@@ -137,8 +137,29 @@ pub(crate) struct Follow {
+ }
+ 
+ impl Follow {
+-    /// `on_screen`, `ground` (whether it is loaded there): read only when they matter.
+-    pub(crate) fn next(&mut self, car: Guid, seen: &Seen, now: Instant, on_screen: impl FnOnce() -> Option<bool>, ground: impl FnOnce() -> Option<bool>) -> Do {
++    #[cfg(test)]
++    fn next(
++        &mut self,
++        car: Guid,
++        seen: &Seen,
++        now: Instant,
++        on_screen: impl FnOnce() -> Option<bool>,
++        ground: impl FnOnce() -> Option<bool>,
++    ) -> Do {
++        self.next_checked(car, seen, now, on_screen, ground, || true)
++    }
++
++    /// Check visibility only when placement is due. A refused reset must
++    /// not arm the under-road glide for the following game tick.
++    pub(crate) fn next_checked(
++        &mut self,
++        car: Guid,
++        seen: &Seen,
++        now: Instant,
++        on_screen: impl FnOnce() -> Option<bool>,
++        ground: impl FnOnce() -> Option<bool>,
++        may_put: impl FnOnce() -> bool,
++    ) -> Do {
+         if self.car != Some(car) { *self = Follow { car: Some(car), since: Some(now), ..Follow::default() }; }
+         let after = |t: Option<Instant>, d: Duration| t.is_none_or(|t| now.saturating_duration_since(t) >= d);
+         if !after(self.since, NEW) { return Do::Steer; }
+@@ -156,6 +177,9 @@ impl Follow {
+                     || after(Some(since), OFF_FOR) || on_screen() == Some(false);
+                 if due && after(self.put, PUT_AGAIN) {
+                     self.put = Some(now);
++                    if !may_put() {
++                        return Do::Steer;
++                    }
+                     // Under the road: there is nothing there to stand on.
+                     if seen.up > OFF_HEIGHT { self.fell = Some(now); self.glide = Some(now); }
+                     return Do::Put;
+@@ -286,6 +310,25 @@ pub(crate) fn report(reset: bool) -> String {
+     out
+ }
+ 
++/// Large horizontal corrections can make a passing car vanish or appear
++/// ahead of us. Keep steering until both ends are positively out of view.
++/// Small lane adjustments and vertical rescue retain their own rules.
++pub(crate) fn discreet_move(m: &Mod, car: Guid, at: Vector3, to: Vector3) -> bool {
++    if ![at.x, at.y, at.z, to.x, to.y, to.z]
++        .iter()
++        .all(|v| v.is_finite())
++    {
++        return false;
++    }
++    if (to.x - at.x).hypot(to.y - at.y) <= OFF {
++        return true;
++    }
++    on_screen(m, car) == Some(false)
++        && m.native_exists(n::IS_SPHERE_VISIBLE)
++        && m.call(n::IS_SPHERE_VISIBLE, &Args::new().vector(to).float(4.0))
++            .is_some_and(|r| !r.bool())
++}
++
+ /// Whether the game says it draws `car` now.
+ pub(crate) fn on_screen(m: &Mod, car: Guid) -> Option<bool> {
+     m.call(n::IS_ENTITY_ON_SCREEN, &Args::new().guid(car)).map(|r| r.bool())
+diff --git a/mods/sixm/src/road_copies/drive_tests.rs b/mods/sixm/src/road_copies/drive_tests.rs
+index 17da13e..685a1b9 100644
+--- a/mods/sixm/src/road_copies/drive_tests.rs
++++ b/mods/sixm/src/road_copies/drive_tests.rs
+@@ -83,6 +83,90 @@ impl Body {
+     }
+ }
+ 
++#[test]
++fn sync_regression_traffic_reset_fails_closed_but_leaves_vertical_rescue() {
++    let m = fake_host::test_mod();
++    let car = Guid { low: 9402, high: 1 };
++    let to = Vector3::new(0.0, 0.0, 0.0);
++    let may = |x, z| crate::road_copies::discreet_move(&m, car, Vector3::new(x, 0.0, z), to);
++    for native in [n::IS_ENTITY_ON_SCREEN, n::IS_SPHERE_VISIBLE] {
++        fake_host::fail(native, true);
++        assert!(!may(12.0, 0.0));
++        assert!(may(0.0, -8.0));
++        fake_host::fail(native, false);
++    }
++    assert!(!may(f32::NAN, 0.0));
++    assert!(may(12.0, 0.0));
++    fake_host::answer(n::IS_ENTITY_ON_SCREEN, 1);
++    assert!(may(6.0, 0.0));
++    for gap in [6.01, 12.0, 25.1, 31.4, 269.24] {
++        assert!(!may(gap, 0.0));
++    }
++}
++
++#[test]
++fn sync_regression_large_road_error_waits_for_both_ends_to_leave_view() {
++    let m = fake_host::test_mod();
++    let car = Guid { low: 9401, high: 1 };
++    let mut p = Puppet::new();
++    let at = Vector3::new(0.0, 40.0, 1.0);
++    // A height difference also tries to arm the glide path after a reset.
++    let s = PlayerState {
++        pos: [0.0, 72.0, 4.0],
++        velocity: [0.0, 8.0, 0.0],
++        speed: 8.0,
++        vehicle: MODEL,
++        ..Default::default()
++    };
++    let t = Instant::now();
++    fake_host::answer(n::PLAYER_PED_ID, US.low);
++    let mut moved = Vec::new();
++    for (ms, visible, arrival) in [
++        (0, true, true),
++        (2000, true, false),
++        (2016, true, false),
++        (3000, false, true),
++        (3016, false, true),
++        (4000, false, false),
++    ] {
++        fake_host::answer(n::IS_ENTITY_ON_SCREEN, u64::from(visible));
++        fake_host::answer(n::IS_SPHERE_VISIBLE, u64::from(arrival));
++        crate::far_cars::observe(
++            &m,
++            car,
++            MODEL,
++            at,
++            (EntityRef::Object(9401), 0),
++            crate::far_cars::Tier::Traffic,
++            None,
++        );
++        fake_host::take_calls();
++        follow_road(
++            &m,
++            &mut p,
++            car,
++            &s,
++            at,
++            v3(s.velocity),
++            Some(v3(s.velocity)),
++            false,
++            false,
++            true,
++            9401,
++            0.016,
++            t + Duration::from_millis(ms),
++        );
++        if fake_host::take_calls()
++            .iter()
++            .any(|(h, _)| *h == n::SET_ENTITY_COORDS_NO_OFFSET)
++        {
++            moved.push(ms);
++        }
++        crate::far_cars::finish_frame(&m);
++    }
++    assert_eq!(moved, [4000]);
++}
++
+ /// A car of the server's traffic that stops for somebody just before a corner and goes on round
+ /// it when they are gone: its states, and the lanes.
+ fn tape() -> (Vec<PlayerState>, Lanes) {
+diff --git a/mods/sixm/src/world.rs b/mods/sixm/src/world.rs
+index 311fecd..7170900 100644
+--- a/mods/sixm/src/world.rs
++++ b/mods/sixm/src/world.rs
+@@ -1920,6 +1920,30 @@ pub fn set_clip(m: &Mod, ped: Guid, amount: i32) -> bool {
+ /// How far along the camera's view the aim point is taken to be (m).
+ pub(crate) const AIM_REACH: f32 = 60.0;
+ 
++#[cfg(test)]
++#[path = "aim_replication_tests.rs"]
++mod aim_replication_tests;
++
++// A lock on a person can be reported without free aim. Targeting
++// alone doesn't establish a gun is raised. Require the aiming camera and
++// a live shooter with a known gun before publishing that additional case.
++fn locked_gun(m: &Mod, ped: Guid) -> bool {
++    if !m
++        .call(n::IS_PLAYER_TARGETTING_ANYTHING, &Args::new().int(0))
++        .is_some_and(|r| r.bool())
++        || !m
++            .call(n::IS_AIM_CAM_ACTIVE, &Args::new())
++            .is_some_and(|r| r.bool())
++        || !m
++            .call(n::IS_PED_DEAD_OR_DYING, &Args::new().guid(ped).bool(true))
++            .is_some_and(|r| !r.bool())
++    {
++        return false;
++    }
++    let held = weapon(m, ped);
++    held != 0 && held != UNARMED && is_gun(m, held as u32)
++}
++
+ /// The player's weapon bits (aiming, shooting, reloading) and, while aiming
+ /// or shooting, the point aimed at: along the rendered camera's view.
+ pub fn aim_state(m: &Mod, ped: Guid, shot: bool) -> (u16, [f32; 3]) {
+@@ -1931,15 +1955,31 @@ pub fn aim_state(m: &Mod, ped: Guid, shot: bool) -> (u16, [f32; 3]) {
+     if shot || shooting(m, ped) {
+         bits |= f::SHOOTING;
+     }
+-    if m.call(n::IS_PED_RELOADING, &Args::new().guid(ped)).is_some_and(|r| r.bool()) {
++    let reloading = m
++        .call(n::IS_PED_RELOADING, &Args::new().guid(ped))
++        .map(|r| r.bool());
++    if reloading == Some(true) {
+         bits |= f::RELOADING;
+     }
+-    if bits & (f::AIMING | f::SHOOTING) == 0 {
++    let needs_lock = bits & (f::AIMING | f::SHOOTING) == 0;
++    if needs_lock && (reloading != Some(false) || !locked_gun(m, ped)) {
+         return (bits, [0.0; 3]);
+     }
+     let Some((from, pitch, heading)) = view(m) else { return (bits, [0.0; 3]) };
+     let ahead = forward(pitch, heading);
+-    (bits, [from.x + ahead[0] * AIM_REACH, from.y + ahead[1] * AIM_REACH, from.z + ahead[2] * AIM_REACH])
++    let point = [
++        from.x + ahead[0] * AIM_REACH,
++        from.y + ahead[1] * AIM_REACH,
++        from.z + ahead[2] * AIM_REACH,
++    ];
++    if !point.iter().all(|v| v.is_finite()) {
++        return (bits, [0.0; 3]);
++    }
++    // A lock alone is ambiguous. Only publish it with a usable camera ray.
++    if needs_lock {
++        bits |= f::AIMING;
++    }
++    (bits, point)
+ }
+ 
+ /// Where the rendered camera is and which way it looks: radians (x pitch, z

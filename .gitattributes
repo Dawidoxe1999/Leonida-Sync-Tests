@@ -1,0 +1,3 @@
+# Preserve SHA256SUMS when checking out on Windows or Linux.
+* -text
+*.exe binary
