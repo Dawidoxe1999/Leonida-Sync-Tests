@@ -4,12 +4,11 @@ import tempfile,sys,subprocess,re
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root.parent/'monitor'))
 from probe import new_bucket,add,finish
-from harness import tool
+from harness import resource as read, tool
 if not __debug__:
  raise SystemExit("Use Python without -O")
 base=(root/"shared.luau").read_text(encoding="utf-8")
 base=base.replace("timers[ms]=f return ms","local prev=timers[ms] timers[ms]=function() if prev then prev() end f() end return ms")
-read=lambda f:(root/"work"/f).read_text(encoding="utf-8")
 script=base+'''
 local obj,clients={},{}
 local function object(id) return obj[id] end

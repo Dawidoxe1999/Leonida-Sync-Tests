@@ -2,6 +2,7 @@ for path, size in [('data/interval216.txt', 638), ('data/observed.txt', 795)]:
  rows=collect(path)
  assert len(rows)==size
  for folder,meta in [('base',False),('work',False),('work',True),('base','moving'),('work','moving')]:
+  source = luau("lrp_sync_diag/traffic") if folder == "work" else Path("base/lrp_sync_diag/traffic.luau").read_text(encoding="utf-8")
   sim=shared+'''
 local who,by,types=0,{},{}
 local function object(id)
@@ -11,7 +12,7 @@ end
 local density,edits=0.3,0
 local world={get=function() return {traffic=density} end,set_traffic=function(n) density=n edits+=1 return true end}
 do
-'''.replace('HAS_META',str(bool(meta)).lower()).replace('mockVelocity','10' if meta=='moving' else '0')+Path(folder+'/lrp_sync_diag/traffic.luau').read_text(encoding="utf-8")+'''
+'''.replace('HAS_META',str(bool(meta)).lower()).replace('mockVelocity','10' if meta=='moving' else '0')+source+'''
 end
 local w=0.25
 local function replay(at,id,msg)

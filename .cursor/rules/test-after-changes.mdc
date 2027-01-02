@@ -1,0 +1,6 @@
+---
+description: Run the Leonida checks after every user or agent change
+alwaysApply: true
+---
+
+Follow [AGENTS.md](../../AGENTS.md). Run `python -B run.py check --json` from the suite root after each change and again after fixes. When checking a host project, include `--project <project-root>`. Add behavior tests for new scripts. Report failures, stale results and skipped coverage.

@@ -306,7 +306,7 @@ assert(count("observer=P2 stableFreePairs=3 missingPoint=2 invalidPoint=1 bodyPa
 assert(count("observer=P1 stableFreePairs=0")==1)
 ''')
 for file in Path('work').rglob("*.luau"):
- code=file.read_text(encoding="utf-8")
+ code=resource(file.relative_to("work"))
  assert 'sync212' not in code.lower() and 'lrp212:' not in code
 verify("slash command names, role checks and status",server+'''
 assert(commands.sync and not commands.sync212)
@@ -402,7 +402,7 @@ local function IsNuiFocused() return focus end
 local function SendNUIMessage(msg) if msg.kind=="state" then session=msg.session end return true end
 local function RegisterNUICallback(k,f) action=f end
 do
-'''+Path("work/lrp_vehicle_menu/client.luau").read_text(encoding="utf-8")+'''
+'''+resource("lrp_vehicle_menu/client.luau")+'''
 end
 local function tick(n)
  for i=1,n do T+=0.101 timers[100]() end

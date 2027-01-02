@@ -28,6 +28,8 @@ The confirmation window in this version lasts 280 ms. Both early replies should 
 
 ## How the harness works
 
+For a self-contained Luau test, save a file such as `luau/extensions/test_inventory.luau` with its assertions. Its file stem becomes the test name. The harness runs it in a separate VM on the next check. Use a Python extension to build scenarios around actual application code. For example, with `--project ../MyServer`, call `resource("inventory/client.luau")` to read the new resource. Provide its dependencies as stubs and register the combined program with `verify`. Add tests only from sources you trust.
+
 [The Luau harness](luau/harness.py) loads `regression.py`, `tests.py`, `cases.py`, `cases6.py`, `cases7.py`, `cases8.py` and `replay.py` in that order. Later files build on fixtures defined earlier. Each extension then receives its own shallow copy of the available names. Keep extensions independent of variables created by other extensions.
 
 `verify(name, code)` registers a complete Luau program under a unique name. The harness selects cases by name, checks source syntax and runs each selected program in a separate Luau process with a 30-second timeout. If one case fails at runtime, the remaining cases still run. Syntax errors, registration errors and filters that match no cases cause a nonzero exit. Review unfamiliar extensions before running them because they execute Python with your account’s permissions.
@@ -42,6 +44,7 @@ The confirmation window in this version lasts 280 ms. Both early replies should 
 | `v5`, `observing`, `replica8` | Vehicle movement, second-client observations and operation acknowledgments. Use `trigger()` to start a scenario, `ack()` to supply a response and `removed` to check removals. |
 | `client216`, `local8` | Client readings, visibility, aiming, combat and delayed calls. |
 | `luau("resource/file")` | Reads `luau/work/resource/file.luau`. To test a new resource, stub its API, load the source inside a `do ... end` block and add assertions. |
+| `resource("resource/file.lua")` | Reads the exact relative filename, including its extension. Both resource loaders prefer a matching directory in the project selected with `--project`. |
 
 Advancing `T` alone does not run timers. Call the timer explicitly, for example `timers[250]()`. Check the expected result and verify that unrelated state stays unchanged. The [permission examples](luau/extensions/test_permissions.py) start in the opposite state to the requested one, then verify denial for a regular player and success for an administrator.
 

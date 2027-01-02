@@ -92,7 +92,7 @@ local traffic={nearby=function(radius)
 end}
 local car={windows=function()return {0,3,7} end,health=function()return {parts=5,body=0.9} end,seats=function()return {[-1]=1,[0]=2} end}
 do
-'''+Path('work/lrp_sync_pose/client.lua').read_text(encoding="utf-8")+'''
+'''+resource('lrp_sync_pose/client.lua')+'''
 end
 do
 '''+luau("lrp_sync_diag/client")+'''

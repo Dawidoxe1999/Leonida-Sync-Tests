@@ -2,7 +2,7 @@
 
 This suite tests how clients and the server handle traffic, vehicle damage, aiming, melee combat and delayed updates. It includes a Luau test harness, replay data, a simulation with 32 clients, Python monitoring tests, Grafana dashboards and patches for testing the FasterMP engine in Rust.
 
-[Getting started](#getting-started) · [Extending the suite](EXTENDING.md) · [Rust tests](#rust-tests) · [Data and limitations](#data-and-limitations)
+[Getting started](#getting-started) · [Automatic checks](#automatic-checks) · [Extending the suite](EXTENDING.md) · [Rust tests](#rust-tests) · [Data and limitations](#data-and-limitations)
 
 ## Getting started
 
@@ -15,6 +15,41 @@ python run.py
 The default suite runs offline with the Python standard library and the Windows Luau tools in `bin`. It requires no game installation, server account or additional Python packages. Keep Python assertions enabled. To use your own Luau tools, set `LUAU_BIN` to the directory containing `luau` and `luau-compile`. On other operating systems, provide native versions of both tools.
 
 A successful default run prints `Luau: 91/91 passed`, two `PASS` lines from the client simulation and replay checks, `Ran 29 tests` with one optional service check skipped, and `Ran 3 tests` for the preview. The process exits with code 0 on success. To save a report in PowerShell, run `python run.py *> results.txt` and check `$LASTEXITCODE`.
+
+## Automatic checks
+
+Open the repository as the AI workspace. [AGENTS.md](AGENTS.md), [Claude Code instructions](CLAUDE.md) and the [Cursor rule](.cursor/rules/test-after-changes.mdc) tell coding agents to run checks after every change, including changes you make and new files. They also require behavior tests for new logic. Agents only act during a session in which they load the instructions.
+
+For continuous local checks, double-click **WATCH.cmd** or leave the following command running in a terminal. Stop it with Ctrl+C.
+
+```powershell
+python -B run.py watch
+```
+
+The watcher runs immediately and checks for file changes every half second. It groups rapid saves into one run once the files settle. Saving during a run marks the old result as `stale` and queues a fresh run. Failures do not stop the watcher. It tracks new, modified, renamed and deleted files even before Git sees them. It ignores Git metadata, build and dependency caches, linked directories, secrets with common file extensions, logs, `case.luau` and `results.txt`. Write custom reports outside the watched directories to avoid triggering more runs.
+
+For a single check with machine-readable output, run `python -B run.py check --json`. Both modes run the default offline suite plus the automation tests. With `--json`, standard output contains a JSON object per run. Detailed logs go to standard error. A one-shot check exits successfully only if all selected tests passed and the files stayed current. A failed or stale run requires another check.
+
+### Testing another project
+
+Keep the suite beside the project, then run these commands from the suite directory. Use the first command for an AI task and the second for an ongoing editing session.
+
+```powershell
+python -B run.py check --project ..\MyServer --json
+python -B run.py watch --project ..\MyServer
+```
+
+The runner watches both directories and checks additional `.luau` and `.lua` files with the Luau compiler. Point it at a Luau-compatible project. The compiler checks syntax without starting new application scripts. When a matching resource directory exists in `MyServer/resources/` or directly under `MyServer/` if there is no resources directory, the scenarios read that resource from the project. Missing files inside a selected resource fail the run. Other resources use bundled fixtures. The `resource_overrides` field identifies which bundled resource directories were replaced.
+
+For a new resource, add a [behavior scenario](EXTENDING.md) with its API stubs and assertions. The watcher can rerun tests but cannot write them. If you open a separate project as the AI workspace, add the following rule to its existing agent instructions and adjust the relative path.
+
+> After every user or agent edit, including new scripts, run `python -B ../Leonida-Sync-Tests/run.py check --project . --json` and this project's own tests. Follow `../Leonida-Sync-Tests/AGENTS.md`. Cover new behavior, rerun after fixes and report any failure or missing coverage.
+
+Add `--tree ..\test-core` to either mode to include a [prepared Rust tree](#rust-tests). This also watches that directory. Use `--offline` to require cached Cargo dependencies. Prepare a new tree after editing a patch. The watcher does not reapply patches to your working tree.
+
+### GitHub checks
+
+[GitHub Actions](.github/workflows/tests.yml) runs the full `check` command on Windows for pushes and pull requests, including new commits on an open pull request. The workflow uses read-only repository access. It tests the checked-out suite and its bundled fixtures. External projects, optional Rust profiles, Prometheus tooling, running services and in-game checks require their own environments.
 
 ## Commands
 

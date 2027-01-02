@@ -51,7 +51,9 @@ def rust(args, env, fixture):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", nargs="?", default="offline",
-                        choices=["offline", "luau", "flow", "monitor", "preview", "live", "rust", "promql"])
+                        choices=["offline", "check", "watch", "luau", "flow", "monitor", "preview", "live", "rust", "promql"])
+    parser.add_argument("--project", type=Path, help="Project to check alongside the suite (check/watch)")
+    parser.add_argument("--json", action="store_true", help="Write one JSON result per check to stdout")
     parser.add_argument("--list", action="store_true", help="List Luau tests")
     parser.add_argument("--filter", default="", help="Select Luau tests by name")
     parser.add_argument("--dump", type=Path, help="Export one matching Luau case")
@@ -63,6 +65,18 @@ def main():
         parser.error("Tests require Python assertions. Remove -O and PYTHONOPTIMIZE.")
     if args.suite == "rust" and not args.tree:
         parser.error("rust requires --tree")
+    if args.suite in ("check", "watch"):
+        if args.filter or args.list or args.dump:
+            parser.error("check and watch always run the full offline suite")
+        if args.profile != "core" and not args.tree:
+            parser.error("--profile requires --tree")
+        for folder in (args.tree, args.project):
+            if folder and not folder.is_dir():
+                parser.error(f"Directory does not exist: {folder}")
+        from automation import execute
+        return execute(args)
+    if args.project or args.json:
+        parser.error("--project and --json require check or watch")
     extra = []
     if args.filter:
         extra += ["--filter", args.filter]

@@ -23,8 +23,22 @@ def tool(name):
     raise FileNotFoundError(f"Set LUAU_BIN to the directory containing {exe}")
 
 
+def resource_path(name):
+    name = Path(name)
+    if name.anchor or not name.parts or ".." in name.parts:
+        raise ValueError(f"Expected a relative resource path: {name}")
+    external = os.environ.get("LEONIDA_TEST_RESOURCES")
+    if external and (Path(external) / name.parts[0]).is_dir():
+        return Path(external) / name
+    return ROOT / "work" / name
+
+
+def resource(name):
+    return resource_path(name).read_text(encoding="utf-8")
+
+
 def luau(name):
-    return (ROOT / "work" / (name + ".luau")).read_text(encoding="utf-8")
+    return resource(name + ".luau")
 
 
 def collect(path):
@@ -45,13 +59,15 @@ def verify(name, code):
 
 
 def load():
-    scope = dict(Path=Path, luau=luau, verify=verify, collect=collect, re=re)
+    scope = dict(Path=Path, luau=luau, resource=resource, verify=verify, collect=collect, re=re)
     for name in ("regression", "tests", "cases", "cases6", "cases7", "cases8", "replay"):
         file = ROOT / (name + ".py")
         exec(compile(file.read_text(encoding="utf-8"), str(file), "exec"), scope)
     for file in sorted((ROOT / "extensions").glob("test_*.py")):
         # Keep each extension's globals separate while reusing the original builders.
         exec(compile(file.read_text(encoding="utf-8"), str(file), "exec"), scope.copy())
+    for file in sorted((ROOT / "extensions").glob("test_*.luau")):
+        verify(file.stem, file.read_text(encoding="utf-8"))
 
 
 def run(name, code, exe):
